@@ -250,8 +250,13 @@
 
 .invite[data-theme='adventure'] .invite-station {
   position: relative;
+  margin: 0;
   padding: clamp(30px, 5vw, 58px) 0;
   color: var(--th-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .invite[data-theme='adventure'] .invite-kicker {
@@ -464,7 +469,9 @@
   box-shadow: 0 18px 42px -26px rgb(243 207 114 / .5);
 }
 
-.invite[data-theme='adventure'] .invite-rsvp :where(h2, .eyebrow, .ok) {
+.invite[data-theme='adventure'] .invite-rsvp h2,
+.invite[data-theme='adventure'] .invite-rsvp .eyebrow,
+.invite[data-theme='adventure'] .invite-rsvp .ok {
   color: var(--quest-gold-ink);
 }
 
@@ -513,6 +520,101 @@
   color: var(--th-muted);
 }
 
+.invite[data-theme='adventure'] .shopping-receipt {
+  --receipt-paper: #10192b;
+  --receipt-red: #f3cf72;
+  --receipt-pine: #9fcbd0;
+  --receipt-ink: #f1f3f7;
+  --receipt-muted: #bdc8d8;
+  --receipt-rule: #35445d;
+  margin: 0;
+  background: var(--quest-panel);
+  border: 1px solid #5c5133;
+  border-radius: var(--th-radius);
+  box-shadow: none;
+}
+
+.invite[data-theme='adventure'] .shopping-receipt::after {
+  display: none;
+}
+
+.invite[data-theme='adventure'] .shopping-receipt-stamp {
+  color: var(--quest-gold);
+  transform: none;
+}
+
+.invite[data-theme='adventure'] .shopping-receipt-summary span {
+  color: #dcebd8;
+  background: #264837;
+}
+
+/* Inline station illustration styles require scoped, explicit theme overrides. */
+.invite[data-theme='adventure'] .invite-station > article,
+.invite[data-theme='adventure'] .invite-station > figure {
+  color: var(--th-ink) !important;
+  background: var(--quest-panel) !important;
+  border: 1px solid var(--th-rule) !important;
+  border-radius: var(--th-radius) !important;
+  box-shadow: none !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article {
+  margin-block: 0 !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article h3 {
+  color: var(--quest-gold) !important;
+  font-family: var(--th-font-display) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article header p {
+  color: var(--th-muted) !important;
+  border-color: var(--th-rule) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article header p:first-child,
+.invite[data-theme='adventure'] .invite-station > article h4 {
+  color: var(--quest-gold) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article li,
+.invite[data-theme='adventure'] .invite-station > article li span {
+  color: #c6d0df !important;
+  border-color: var(--th-rule) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article li strong {
+  color: var(--th-accent-2) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article > p:last-child {
+  color: #dcebd8 !important;
+  background: #17372f !important;
+  border: 1px solid #37634c !important;
+  border-radius: 8px;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure {
+  margin-block: 0 !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure figcaption,
+.invite[data-theme='adventure'] .invite-station > figure small {
+  color: var(--th-muted) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure strong {
+  color: #fff2c2 !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure > div > strong {
+  color: var(--quest-gold) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure ul,
+.invite[data-theme='adventure'] .invite-station > figure span[aria-hidden='true'] {
+  border-color: #5c5133 !important;
+}
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
   .invite[data-theme='adventure'] .btn.parcel-cta:hover {
     background: #ffe29a;
@@ -613,6 +715,11 @@
 
   .invite[data-theme='adventure'] .giftee :where(p, .name) {
     max-width: calc(100% - 58px);
+  }
+
+  .invite[data-theme='adventure'] .giftee .name {
+    font-size: clamp(1.8rem, 8.5vw, 2.6rem);
+    overflow-wrap: break-word;
   }
 
   .invite[data-theme='adventure'] .gift {
