@@ -85,21 +85,19 @@ export async function addPersonAction(orgToken: string, _prev: FormState, formDa
   const err = validateNameList([...family.people.map((p) => p.name), name]);
   if (err) return { error: err };
 
-  let changed: string[] = [];
-  let newcomer = '';
+  let giverId = '';
   await updateFamily(family.id, async (f) => {
     const person = makePerson(name, f.people.length);
-    const giverId = insertIntoCycle(f.people, person);
+    giverId = insertIntoCycle(f.people, person);
     f.people.push(person);
     await registerToken(person.token, { familyId: f.id, kind: 'person', personId: person.id });
-    newcomer = person.id;
-    changed = [giverId, person.id];
   });
 
   // Only the person who now gives to the newcomer has a new giftee; everyone else is untouched.
-  await rebuild(family.id, changed, `${name} joined`);
+  // The newcomer's own page is built once they answer.
+  await rebuild(family.id, [giverId], `${name} joined`);
   revalidatePath(`/o/${orgToken}`);
-  return { ok: `${name} is in. ${changed.filter((id) => id !== newcomer).length} page rebuilt.` };
+  return { ok: `${name} is in. 1 page rebuilt; everyone else keeps theirs.` };
 }
 
 export async function rebuildBlockedAction(orgToken: string): Promise<void> {
