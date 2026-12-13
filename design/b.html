@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, Clementine · Christmas Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0b1526; --night2:#16263f; --frame:#ebe3d1; --frame-shade:#c9bea6;
+  --ember:#24150c; --ember2:#311d10; --glow:#ffb85c; --gold:#e9b765; --text:#f4e5c6; --muted:#cdb38b; --rule:rgba(233,183,101,.28);
+  --serif:"Cormorant Garamond", Georgia, serif; --sans:"Mulish", system-ui, sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-size:16.5px;line-height:1.6;color:var(--text);background:#150c07;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+
+/* ---------- Outside, at night ---------- */
+.night{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:56px 18px 44px;
+  background:
+    repeating-linear-gradient(180deg, rgba(255,255,255,0) 0 46px, rgba(0,0,0,.28) 46px 48px),
+    radial-gradient(ellipse 60% 45% at 50% 48%, rgba(255,170,80,.16), transparent 70%),
+    linear-gradient(180deg, var(--night2), var(--night) 70%);}
+.eyebrow{font:700 .7rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#bcc8da;margin-bottom:34px;position:relative;z-index:3}
+.window{position:relative;width:min(86vw,600px);height:min(62svh,640px);min-height:440px;border:16px solid var(--frame);
+  box-shadow:inset 0 0 0 2px var(--frame-shade), 0 0 0 2px #0006, 0 30px 60px -20px #000c, 0 0 120px 10px rgba(255,170,80,.18);
+  perspective:1500px;background:var(--ember)}
+.window::before{content:"";position:absolute;z-index:6;left:-30px;right:-30px;top:-34px;height:34px;
+  background:
+    radial-gradient(28px 18px at 12% 100%, #fff 98%, transparent) ,
+    radial-gradient(40px 22px at 32% 100%, #fff 98%, transparent),
+    radial-gradient(34px 16px at 55% 100%, #f4f8ff 98%, transparent),
+    radial-gradient(46px 24px at 78% 100%, #fff 98%, transparent),
+    radial-gradient(26px 14px at 94% 100%, #f4f8ff 98%, transparent);
+  filter:drop-shadow(0 2px 2px rgba(0,0,0,.2))}
+.sill{position:absolute;z-index:6;left:-34px;right:-34px;bottom:-40px;height:26px;background:var(--frame);box-shadow:0 10px 18px -6px #000a}
+.sill::before{content:"";position:absolute;left:4px;right:10px;top:-18px;height:22px;
+  background:radial-gradient(60% 100% at 30% 100%, #fff 97%, transparent),radial-gradient(45% 90% at 78% 100%, #f3f7ff 97%, transparent)}
+
+.room{position:absolute;inset:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(28px,7vw,56px) 20px 0;
+  background:
+    radial-gradient(circle at 50% 80%, rgba(255,205,120,.95) 0, rgba(255,150,60,.55) 12%, rgba(120,55,20,.35) 34%, transparent 60%),
+    linear-gradient(180deg, #2a170c, #1a0d06)}
+.room small{font:700 .66rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.room h1{font-family:var(--serif);font-weight:500;line-height:.9;margin-top:14px;text-shadow:0 0 30px rgba(255,170,80,.35)}
+.room h1 span{display:block}
+.room h1 .a{font-size:clamp(1.9rem,8vw,3.2rem)}
+.room h1 .b{font-style:italic;font-weight:600;font-size:clamp(3.2rem,14.5vw,6.4rem);color:#ffd79a}
+.room p{margin-top:12px;color:var(--muted);font-size:.95rem;max-width:28ch}
+.candle{position:absolute;left:50%;bottom:0;width:46px;height:clamp(70px,14svh,120px);margin-left:-23px;border-radius:6px 6px 0 0;
+  background:linear-gradient(90deg,#d9c8a6,#fff6e2 45%,#e8d6b4 70%,#b9a37c)}
+.candle::before{content:"";position:absolute;left:50%;top:-10px;width:2px;height:12px;margin-left:-1px;background:#2b1a10}
+.flame{position:absolute;left:50%;top:-48px;width:20px;height:40px;margin-left:-10px;border-radius:50% 50% 50% 50% / 62% 62% 38% 38%;
+  background:radial-gradient(circle at 50% 76%, #fff 0 18%, #ffe39a 32%, #ffab3d 60%, rgba(255,120,30,0) 72%);
+  box-shadow:0 0 40px 18px rgba(255,170,70,.45);transform-origin:50% 90%;animation:flicker 2.6s ease-in-out infinite}
+@keyframes flicker{0%,100%{transform:scale(1) rotate(-1deg)}30%{transform:scale(1.04,.96) rotate(2deg)}55%{transform:scale(.97,1.05) rotate(-2deg)}80%{transform:scale(1.02) rotate(1deg)}}
+.holly{position:absolute;bottom:4px;left:calc(50% - 90px);font-size:28px;filter:saturate(.8)}
+.holly.r{left:auto;right:calc(50% - 90px);transform:scaleX(-1)}
+
+.sash{position:absolute;top:0;bottom:0;width:50%;z-index:4;display:grid;grid-template:repeat(3,1fr)/repeat(2,1fr);gap:8px;padding:8px;
+  background:var(--frame);transition:transform 1.4s cubic-bezier(.55,.05,.2,1), opacity .5s ease 1.05s;backface-visibility:visible}
+.sash.l{left:0;transform-origin:0 50%;border-right:2px solid var(--frame-shade)}
+.sash.r{right:0;transform-origin:100% 50%}
+.pane{background:
+    radial-gradient(110% 80% at 0 0, rgba(255,255,255,.82), transparent 48%),
+    radial-gradient(110% 80% at 100% 100%, rgba(255,255,255,.78), transparent 46%),
+    radial-gradient(70% 55% at 100% 0, rgba(240,248,255,.55), transparent 55%),
+    radial-gradient(circle, rgba(255,255,255,.5) 0 .8px, transparent 1.2px) 0 0/7px 7px,
+    rgba(205,222,242,.2);
+  -webkit-backdrop-filter:blur(9px) saturate(1.15);backdrop-filter:blur(9px) saturate(1.15);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.sash .knob{position:absolute;top:50%;width:10px;height:26px;margin-top:-13px;border-radius:5px;background:linear-gradient(#f0d08a,#a77b2a)}
+.sash.l .knob{right:-6px} .sash.r .knob{left:-6px;display:none}
+.wreath{position:absolute;z-index:7;left:50%;top:14%;width:88px;height:88px;margin-left:-44px;border-radius:50%;
+  background:radial-gradient(circle, transparent 24px, #1f4b34 25px 38px, transparent 39px);
+  box-shadow:0 6px 12px rgba(0,0,0,.4);transition:opacity .4s ease, transform .6s ease}
+.wreath::before{content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 30% 18%, #c62d2d 0 4px, transparent 5px),radial-gradient(circle at 72% 22%, #c62d2d 0 4px, transparent 5px),radial-gradient(circle at 86% 62%, #c62d2d 0 4px, transparent 5px),radial-gradient(circle at 18% 70%, #c62d2d 0 4px, transparent 5px),radial-gradient(circle at 52% 92%, #c62d2d 0 4px, transparent 5px),
+    repeating-conic-gradient(from 0deg, #2d6b49 0 9deg, #173a28 9deg 18deg);
+  -webkit-mask:radial-gradient(circle, transparent 24px, #000 25px 39px, transparent 40px);mask:radial-gradient(circle, transparent 24px, #000 25px 39px, transparent 40px)}
+.wreath::after{content:"";position:absolute;left:50%;bottom:-6px;width:30px;height:16px;margin-left:-15px;background:#b3262b;clip-path:polygon(0 0,100% 0,60% 50%,100% 100%,50% 70%,0 100%,40% 50%)}
+
+.open-btn{position:relative;z-index:8;margin-top:64px;font:italic 600 1.45rem/1 var(--serif);color:#2a1609;background:linear-gradient(#ffd48d,#f0a94e);
+  padding:15px 34px;border-radius:3px;box-shadow:0 0 0 1px #ffe2ad inset, 0 0 30px rgba(255,170,80,.45), 0 10px 20px -8px #000;transition:transform .2s, opacity .3s}
+.open-btn:hover{transform:translateY(-2px)} .open-btn:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.hint{position:relative;z-index:8;margin-top:12px;font-size:.85rem;color:#bcc8da;transition:opacity .3s}
+.below{position:absolute;bottom:20px;left:0;right:0;text-align:center;z-index:8;font:700 .68rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#bcc8da;opacity:0;transition:opacity .6s 1.3s}
+
+.snow{position:absolute;inset:0;pointer-events:none;z-index:9}
+.snow i{position:absolute;top:-12px;border-radius:50%;background:#fff;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(var(--dx,20px),calc(100svh + 40px),0)}}
+
+[data-state=open] .sash.l{transform:rotateY(-112deg);opacity:0}
+[data-state=open] .sash.r{transform:rotateY(112deg);opacity:0}
+[data-state=open] .wreath{opacity:0;transform:translateY(-30px)}
+[data-state=open] .open-btn,[data-state=open] .hint{opacity:0;pointer-events:none}
+[data-state=open] .below{opacity:1}
+[data-state=open] .sash{pointer-events:none}
+
+/* ---------- The advent board ---------- */
+main{position:relative;padding:clamp(40px,8vw,96px) 14px clamp(48px,8vw,96px);
+  background:
+    radial-gradient(circle at 10px 10px, rgba(233,183,101,.13) 0 1.2px, transparent 1.8px) 0 0/40px 40px,
+    linear-gradient(180deg,#160d07,#1d110a 40%,#160d07)}
+.board-title{text-align:center;max-width:620px;margin:0 auto clamp(36px,6vw,64px)}
+.board-title p{font:700 .7rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.board-title h2{font:500 clamp(2rem,7vw,3.4rem)/1.05 var(--serif);margin-top:12px}
+.board-title h2 em{color:#ffd79a}
+.board{max-width:1240px;margin:0 auto;display:grid;gap:clamp(14px,2vw,22px)}
+
+.cell{position:relative;perspective:2200px;border-radius:4px;min-height:340px;
+  background:
+    radial-gradient(120% 70% at 50% 0, rgba(255,170,80,.22), transparent 60%),
+    linear-gradient(180deg,var(--ember2),var(--ember));
+  box-shadow:inset 0 0 0 1px rgba(233,183,101,.25), inset 0 14px 30px rgba(0,0,0,.55)}
+.content{padding:clamp(34px,6vw,64px) clamp(22px,5vw,60px);opacity:0;transition:opacity .9s ease .45s}
+.cell.open .content{opacity:1}
+
+.door{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;justify-content:flex-start;padding:28px 26px;border-radius:4px;text-align:left;width:100%;
+  background:
+    radial-gradient(circle at 85% 15%, rgba(255,255,255,.1) 0 1px, transparent 1.5px) 0 0/22px 22px,
+    linear-gradient(135deg, rgba(255,255,255,.08), transparent 45%, rgba(0,0,0,.2)),
+    var(--door,#7c1f24);
+  box-shadow:inset 0 0 0 8px var(--door,#7c1f24), inset 0 0 0 9px var(--gold), inset 0 0 0 14px var(--door,#7c1f24), inset 0 0 0 15px rgba(233,183,101,.5), 0 6px 18px rgba(0,0,0,.45);
+  transform-origin:0 50%;transition:transform 1.15s cubic-bezier(.6,.05,.25,1), opacity .45s ease .85s, visibility 0s 1.3s}
+.door .n{font:italic 600 clamp(5rem,22vw,8rem)/.85 var(--serif);color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.door .lab{margin-top:10px;font:700 .72rem/1.3 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#f8e3bb}
+.door .tap{margin-top:6px;font:italic 500 1.05rem var(--serif);color:#f2d9ae}
+.door::after{content:"";position:absolute;right:26px;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff1c9,#b3862f);box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.door:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cell.open .door{transform:rotateY(-106deg);opacity:0;visibility:hidden;pointer-events:none}
+
+.over{font:700 .68rem/1 var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--gold);display:flex;align-items:center;gap:12px}
+.over::before{content:"";width:28px;height:1px;background:currentColor}
+.h{font:500 clamp(2.2rem,8.6vw,3.6rem)/1 var(--serif);margin:14px 0 8px}
+.h em{color:#ffd79a;font-weight:600}
+.dek{color:var(--muted);max-width:48ch}
+
+/* santa */
+.santa-top{text-align:center;padding-bottom:30px;border-bottom:1px solid var(--rule)}
+.santa-top .over{justify-content:center}.santa-top .over::after{content:"";width:28px;height:1px;background:currentColor}
+.lede{font:italic 500 clamp(1.5rem,6vw,2.3rem)/1.1 var(--serif);margin-top:22px}
+.giftee{font:italic 600 clamp(6rem,32vw,13rem)/.86 var(--serif);color:#ffd28a;letter-spacing:-.02em;text-shadow:0 0 50px rgba(255,170,80,.45);margin:4px 0 10px}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;color:var(--muted);font-size:.92rem}
+.facts span{padding:0 14px;border-left:1px solid var(--rule)} .facts span:first-child{border:0}
+.facts b{color:var(--text)}
+.ideas{list-style:none;display:grid;margin-top:8px}
+.ideas li{padding:26px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:52px 1fr auto;column-gap:10px;align-items:baseline}
+.ideas li:last-child{border:0}
+.ideas .rn{font:italic 600 1.9rem/1 var(--serif);color:var(--gold)}
+.ideas h3{font:600 1.5rem/1.15 var(--serif)}
+.ideas .p{font:600 1.5rem/1 var(--serif);color:#ffd28a;font-variant-numeric:lining-nums}
+.ideas p{grid-column:2 / 4;color:var(--muted);margin-top:6px;font-size:.95rem}
+
+/* letters */
+.letters{display:grid;gap:30px;margin-top:30px}
+.letter{position:relative;padding:28px 24px 30px;background:linear-gradient(180deg,#f4e6c8,#ead6ae);color:#2d1a0e;border-radius:2px;box-shadow:0 18px 30px -16px #000}
+.letter h3{font:italic 600 clamp(1.6rem,6vw,2rem)/1.08 var(--serif);margin:10px 0 14px;padding-right:56px}
+.letter .who{font:700 .66rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:#8a2a1c}
+.letter p{font-size:1rem;color:#3b2616}
+.letter p::first-letter{font:600 3.2rem/.8 var(--serif);float:left;margin:6px 8px 0 0;color:#8a2a1c}
+.letter .sig{display:block;text-align:right;margin-top:16px;font:italic 600 1.35rem var(--serif);color:#2d1a0e}
+.seal{position:absolute;top:22px;right:20px;width:52px;height:52px;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;display:grid;place-items:center;
+  font:italic 700 1.5rem/1 var(--serif);color:#f3c9b6;background:radial-gradient(circle at 35% 30%,#c8453c,#8e1f1c 60%,#6d1514);box-shadow:0 3px 6px rgba(0,0,0,.35), inset 0 0 0 5px rgba(0,0,0,.12)}
+
+/* ledger */
+.ledger{width:100%;border-collapse:collapse;margin-top:24px;font-variant-numeric:tabular-nums}
+.ledger caption{caption-side:top;text-align:left;font:italic 500 1rem var(--serif);color:var(--muted);padding-bottom:10px}
+.ledger td{padding:14px 0;border-bottom:1px dashed var(--rule);vertical-align:top}
+.ledger td:last-child{text-align:right;font:600 1.3rem/1.2 var(--serif);color:#ffd28a;padding-left:12px}
+.ledger .it{display:block;font:600 1.25rem/1.2 var(--serif)}
+.ledger .st{font-size:.85rem;color:var(--muted)}
+.ledger tfoot td{border-bottom:0;border-top:3px double var(--gold);padding-top:16px}
+.ledger tfoot td:first-child{font:700 .72rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;vertical-align:middle;color:var(--gold)}
+.ledger tfoot td:last-child{font-size:1.9rem}
+.under{margin-top:10px;font-size:.88rem;color:var(--muted);text-align:right}
+.hush{margin-top:24px;padding:14px 16px;border:1px solid var(--rule);font:italic 500 1.08rem var(--serif);color:var(--text)}
+
+/* recipe */
+.rmeta{display:flex;flex-wrap:wrap;gap:8px 22px;margin:16px 0 26px;font-size:.88rem;color:var(--muted)}
+.rmeta b{color:var(--text)}
+.nut{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;margin-bottom:28px;background:rgba(120,170,120,.12);border-left:3px solid #8fc29a}
+.nut strong{font:italic 600 1.25rem/1.1 var(--serif);color:#bfe3c4;display:block}
+.nut span{font-size:.92rem}
+.cols{display:grid;gap:30px}
+.cols h3{font:700 .7rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:12px}
+.ing{list-style:none}
+.ing li{padding:7px 0;border-bottom:1px dotted var(--rule);display:flex;gap:12px}
+.ing li b{flex:none;width:76px;color:#ffd28a;font-weight:600}
+.ing .g{border:0;padding-top:16px;font:italic 600 1.15rem var(--serif);color:var(--text)}
+.meth{list-style:none;counter-reset:m}
+.meth li{counter-increment:m;position:relative;padding:0 0 16px 40px}
+.meth li::before{content:counter(m);position:absolute;left:0;top:-4px;font:italic 600 1.9rem/1 var(--serif);color:var(--gold)}
+
+/* house */
+.house{margin:26px auto 0;max-width:400px}
+.roof{height:70px;margin:0 -12px;background:linear-gradient(180deg,#5b2a1a,#3e1d12);clip-path:polygon(50% 0,100% 100%,0 100%);position:relative}
+.roof::before{content:"";position:absolute;left:0;right:0;top:0;height:100%;background:linear-gradient(180deg,#fff 0 10px,transparent 10px);clip-path:polygon(50% 0,58% 12%,42% 12%)}
+.facade{background:
+    repeating-linear-gradient(180deg, transparent 0 15px, rgba(0,0,0,.22) 15px 16px),
+    #4a2c1b;padding:20px 14px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px 10px}
+.win{text-align:center}
+.win .glass{height:62px;width:54px;margin:0 auto 8px;border:4px solid var(--frame);border-radius:2px;
+  background:linear-gradient(var(--frame),var(--frame)) 50% 0/3px 100% no-repeat, linear-gradient(var(--frame),var(--frame)) 0 50%/100% 3px no-repeat, radial-gradient(circle at 50% 60%, #ffe0a0, #f2a24a 70%, #b8611f);
+  box-shadow:0 0 24px rgba(255,175,80,.45)}
+.win b{display:block;font:600 1.12rem/1.1 var(--serif)}
+.win span{font:700 .6rem/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.win.me .glass{width:64px;height:74px;box-shadow:0 0 40px 8px rgba(255,190,90,.6)}
+.win.me b{color:#ffd28a;font-style:italic;font-size:1.3rem}
+.win.attic .glass{border-radius:50%;width:46px;height:46px;margin-top:10px;display:grid;place-items:center;color:#7a3a12;font-size:20px}
+.door-step{grid-column:2;height:56px;width:40px;margin:6px auto 0;background:linear-gradient(#7c1f24,#5c151a);border-radius:20px 20px 0 0;border:3px solid var(--frame);border-bottom:0}
+.ground{height:18px;margin:0 -20px;background:#f4f7fb;border-radius:50% 50% 0 0/100% 100% 0 0}
+.floors{margin-top:22px;display:grid;gap:6px;font-size:.88rem;color:var(--muted)}
+.floors b{color:var(--text);font-weight:600}
+
+footer{text-align:center;padding:48px 20px 0;color:var(--muted);font-size:.85rem}
+footer b{display:block;font:italic 600 1.3rem var(--serif);color:var(--text)}
+
+@media (min-width:900px){
+  body{font-size:17.5px}
+  .board{grid-template-columns:repeat(12,1fr)}
+  .c-santa{grid-column:span 12}.c-mem{grid-column:span 7}.c-plan{grid-column:span 5}.c-bake{grid-column:span 7}.c-fam{grid-column:span 5}
+  .ideas{grid-template-columns:repeat(3,1fr)}
+  .ideas li{border-bottom:0;border-left:1px solid var(--rule);padding:30px 28px;grid-template-columns:1fr auto;align-content:start}
+  .ideas li:first-child{border-left:0}
+  .ideas .rn{grid-column:1 / 3;margin-bottom:12px}
+  .ideas p{grid-column:1 / 3}
+  .letters{grid-template-columns:1fr 1fr;gap:22px}
+  .cols{grid-template-columns:1fr 1.2fr;gap:40px}
+  .door{padding:40px 40px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .flame{animation:none}
+  .sash,.door{transform:none !important;transition:opacity .4s ease, visibility 0s .4s !important}
+  .content,.below{transition:opacity .4s ease}
+  .wreath{transition:opacity .3s}
+}
+</style>
+<noscript><style>main[hidden]{display:block!important}.door,.sash,.wreath,.open-btn,.hint{display:none!important}.content{opacity:1}</style></noscript>
+</head>
+<body data-state="closed">
+
+<header class="night">
+  <div class="snow" id="snow" aria-hidden="true"></div>
+  <p class="eyebrow">Christmas Factory · Advent, day 13</p>
+  <div class="window" id="win">
+    <div class="room">
+      <small>A window lit just for you</small>
+      <h1><span class="a">Merry Christmas,</span><span class="b">Clementine</span></h1>
+      <p>Pull up a chair. Behind each little door below is something the family made for you.</p>
+      <span class="holly" aria-hidden="true">🌿</span><span class="holly r" aria-hidden="true">🌿</span>
+      <div class="candle" aria-hidden="true"><span class="flame"></span></div>
+    </div>
+    <div class="sash l" aria-hidden="true"><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><span class="knob"></span></div>
+    <div class="sash r" aria-hidden="true"><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><i class="pane"></i><span class="knob"></span></div>
+    <div class="wreath" aria-hidden="true"></div>
+    <div class="sill" aria-hidden="true"></div>
+  </div>
+  <button class="open-btn" id="open" type="button">Open the window</button>
+  <p class="hint">Something warm is waiting inside</p>
+  <p class="below" aria-hidden="true">Five doors to open below ↓</p>
+</header>
+
+<main id="content" hidden>
+  <div class="board-title">
+    <p>Your advent board</p>
+    <h2>Five doors, <em>all yours</em></h2>
+  </div>
+  <div class="board">
+
+    <section class="cell c-santa" aria-labelledby="h-santa">
+      <button class="door" type="button" style="--door:#7c1f24"><span class="n">13</span><span class="lab">Today's door · The secret</span><span class="tap">Tap to open</span></button>
+      <div class="content">
+        <div class="santa-top">
+          <p class="over">Behind door 13</p>
+          <p class="lede" id="h-santa">You're Secret Santa for</p>
+          <h2 class="giftee">Rufus</h2>
+          <p class="facts"><span>He loves <b>cooking &amp; games</b></span><span>Budget <b>$50</b></span><span>Whisper it to <b>no one</b></span></p>
+        </div>
+        <ol class="ideas">
+          <li><span class="rn">i.</span><h3>Sushi Go Party!</h3><span class="p">$25</span><p>A fast, silly card game about building the perfect sushi dinner. Cooking and games in one box.</p></li>
+          <li><span class="rn">ii.</span><h3>Olive-wood spoon trio</h3><span class="p">$17</span><p>Hand-finished tasting spoons. His current wooden spoon still has a scorch mark from 2019.</p></li>
+          <li><span class="rn">iii.</span><h3>Spice-blending kit, 12 tins</h3><span class="p">$38</span><p>Mix-your-own rubs and blends, with a little booklet of game-night snack recipes.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="cell c-mem" aria-labelledby="h-mem">
+      <button class="door" type="button" style="--door:#1f4a3a"><span class="n">17</span><span class="lab">Remember when</span><span class="tap">Tap to open</span></button>
+      <div class="content">
+        <p class="over">Behind door 17</p>
+        <h2 class="h" id="h-mem">Remember <em>when…</em></h2>
+        <p class="dek">Two memories, written by the people who were there.</p>
+        <div class="letters">
+          <article class="letter">
+            <span class="seal" aria-hidden="true">B</span>
+            <p class="who">Written by Barnaby</p>
+            <h3>The year the turkey caught fire</h3>
+            <p>Smoke alarm, then silence. Clementine opened the oven, the turkey was a torch, and she put it out with a baking sheet and one word: “Pizza?” Best Christmas dinner we ever had.</p>
+            <span class="sig">Barnaby</span>
+          </article>
+          <article class="letter">
+            <span class="seal" aria-hidden="true">W</span>
+            <p class="who">Written by Winifred</p>
+            <h3>Building the snow fort that lasted till March</h3>
+            <p>You drew the plans, I hauled the snow. It had a door, two windows and a shelf for cocoa. It slumped a little every week and was still standing in March. Dad wouldn't let anyone touch it.</p>
+            <span class="sig">Winifred</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cell c-plan" aria-labelledby="h-plan">
+      <button class="door" type="button" style="--door:#22375a"><span class="n">19</span><span class="lab">Private · Shopping plan</span><span class="tap">Tap to open</span></button>
+      <div class="content">
+        <p class="over">Behind door 19</p>
+        <h2 class="h" id="h-plan">Your shopping <em>plan</em></h2>
+        <table class="ledger">
+          <caption>Three stops, one afternoon.</caption>
+          <tbody>
+            <tr><td><span class="it">Sushi Go Party!</span><span class="st">Hearth &amp; Hobby Games, Main St</span></td><td>$24.99</td></tr>
+            <tr><td><span class="it">Olive-wood spoon trio</span><span class="st">Corner Kitchen Co.</span></td><td>$16.50</td></tr>
+            <tr><td><span class="it">Kraft paper, red twine &amp; a tag</span><span class="st">Paper Lantern Stationers</span></td><td>$6.25</td></tr>
+          </tbody>
+          <tfoot><tr><td>Total</td><td>$47.74</td></tr></tfoot>
+        </table>
+        <p class="under">$2.26 under your $50 budget</p>
+        <p class="hush">Only you can see this list. Close the shutters before Rufus walks by.</p>
+      </div>
+    </section>
+
+    <section class="cell c-bake" aria-labelledby="h-bake">
+      <button class="door" type="button" style="--door:#6a3a17"><span class="n">21</span><span class="lab">Something to bake</span><span class="tap">Tap to open</span></button>
+      <div class="content">
+        <p class="over">Behind door 21</p>
+        <h2 class="h" id="h-bake">Gingerbread <em>snowflakes</em></h2>
+        <p class="rmeta"><span>Makes <b>about 24</b></span><span>Prep <b>30 min + 1 hr chill</b></span><span>Oven <b>350°F / 175°C</b></span></p>
+        <div class="nut"><div><strong>Nut-free</strong><span>No nuts as written. Check that your molasses, sprinkles and butter come from a nut-free facility, so Juniper can help decorate.</span></div></div>
+        <div class="cols">
+          <div>
+            <h3>You'll need</h3>
+            <ul class="ing">
+              <li><b>3 cups</b>all-purpose flour</li>
+              <li><b>1 tbsp</b>ground ginger</li>
+              <li><b>2 tsp</b>cinnamon</li>
+              <li><b>¼ tsp</b>ground cloves</li>
+              <li><b>1 tsp</b>baking soda, ½ tsp salt</li>
+              <li><b>¾ cup</b>butter, softened</li>
+              <li><b>¾ cup</b>dark brown sugar</li>
+              <li><b>½ cup</b>molasses</li>
+              <li><b>1</b>egg</li>
+              <li class="g">For the icing</li>
+              <li><b>2 cups</b>powdered sugar</li>
+              <li><b>2 tbsp</b>aquafaba or 1 egg white, plus lemon</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Method</h3>
+            <ol class="meth">
+              <li>Whisk the flour, spices, baking soda and salt together.</li>
+              <li>Cream the butter and sugar until fluffy, then beat in the molasses and egg.</li>
+              <li>Mix in the dry ingredients, split into two discs, wrap and chill for an hour.</li>
+              <li>Roll to 5 mm, cut snowflakes, and bake 9 to 10 minutes until the edges just firm.</li>
+              <li>Cool completely, then pipe thin white lines from the centre out to each point.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cell c-fam" aria-labelledby="h-fam">
+      <button class="door" type="button" style="--door:#7c1f24"><span class="n">24</span><span class="lab">Your people</span><span class="tap">Tap to open</span></button>
+      <div class="content">
+        <p class="over">Behind door 24</p>
+        <h2 class="h" id="h-fam">The family <em>tree</em></h2>
+        <p class="dek">One house, three floors, every window lit.</p>
+        <div class="house" role="img" aria-label="Family tree as a house. Top floor: parents Marigold and Barnaby. Middle floor: Winifred, Clementine in the centre, and Rufus. Ground floor: Hazelnut, Ozzie and Juniper.">
+          <div class="roof"></div>
+          <div class="facade">
+            <div class="win"><div class="glass"></div><b>Marigold</b><span>Mum</span></div>
+            <div class="win attic"><div class="glass">★</div></div>
+            <div class="win"><div class="glass"></div><b>Barnaby</b><span>Dad</span></div>
+            <div class="win"><div class="glass"></div><b>Winifred</b><span>Sister</span></div>
+            <div class="win me"><div class="glass"></div><b>Clementine</b><span>You</span></div>
+            <div class="win"><div class="glass"></div><b>Rufus</b><span>Brother</span></div>
+            <div class="win"><div class="glass"></div><b>Hazelnut</b><span>Son</span></div>
+            <div class="win"><div class="glass"></div><b>Ozzie</b><span>Partner</span></div>
+            <div class="win"><div class="glass"></div><b>Juniper</b><span>Daughter</span></div>
+            <div class="door-step"></div>
+          </div>
+          <div class="ground"></div>
+        </div>
+        <div class="floors">
+          <p><b>Top floor</b> · your parents</p>
+          <p><b>Middle floor</b> · you, your sister and brother</p>
+          <p><b>Ground floor</b> · Ozzie and your kids</p>
+        </div>
+      </div>
+    </section>
+  </div>
+  <footer><b>Made by the Christmas Factory</b>from memories your family wrote, checked so no secrets slip.</footer>
+</main>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body, main = document.getElementById('content');
+
+  if (!reduce) {
+    var snow = document.getElementById('snow');
+    for (var i = 0; i < 70; i++) {
+      var f = document.createElement('i'), s = 2 + Math.random() * 4.5;
+      f.style.cssText = 'left:' + (Math.random() * 100) + '%;width:' + s + 'px;height:' + s + 'px;opacity:' + (.35 + Math.random() * .6).toFixed(2) +
+        ';animation-duration:' + (7 + Math.random() * 9).toFixed(1) + 's;animation-delay:-' + (Math.random() * 16).toFixed(1) + 's;--dx:' + Math.round(Math.random() * 80 - 30) + 'px';
+      snow.appendChild(f);
+    }
+  }
+
+  function openWindow(){
+    if (body.dataset.state === 'open') return;
+    body.dataset.state = 'open';
+    main.hidden = false;
+    setTimeout(watchDoors, reduce ? 0 : 600);
+  }
+  document.getElementById('open').addEventListener('click', openWindow);
+  document.getElementById('win').addEventListener('click', openWindow);
+
+  function watchDoors(){
+    var cells = [].slice.call(document.querySelectorAll('.cell'));
+    var queue = [], busy = false;
+    function open(cell){ if (!cell.classList.contains('open')) cell.classList.add('open'); }
+    function pump(){
+      if (busy || !queue.length) return;
+      busy = true; open(queue.shift());
+      setTimeout(function(){ busy = false; pump(); }, reduce ? 0 : 420);
+    }
+    cells.forEach(function(c){ c.querySelector('.door').addEventListener('click', function(){ open(c); }); });
+    if (!('IntersectionObserver' in window)) { cells.forEach(open); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ io.unobserve(e.target); queue.push(e.target); pump(); } });
+    }, { rootMargin: '0px 0px -28% 0px' });
+    cells.forEach(function(c){ io.observe(c); });
+  }
+})();
+</script>
+</body>
+</html>

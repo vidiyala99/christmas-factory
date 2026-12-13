@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Merry Christmas, Clementine · Christmas Factory</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Yellowtail&family=Spectral:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3e7cd; --paper2:#eadab8; --ink:#1f2d45; --ink2:#3a4a63; --red:#c2412d; --teal:#2e6b66; --teal-d:#1d4d4a; --mustard:#e0a23a; --cream:#fbf3e1;
+  --block:"Alfa Slab One", Georgia, serif; --script:"Yellowtail", cursive; --serif:"Spectral", Georgia, serif; --type:"Special Elite", "Courier New", monospace;
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .2 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);font-size:17px;line-height:1.6;color:var(--ink);overflow-x:hidden;
+  background:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.035) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.05) 0 2px, transparent 2px 6px),
+    #24524e}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+.paper{background:var(--grain), var(--paper)}
+
+/* ---------- The folded card ---------- */
+.desk{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:44px 16px 36px;overflow:hidden}
+.eyebrow{font:400 .8rem/1 var(--type);letter-spacing:.14em;color:#e9dcc0;margin-bottom:26px;text-transform:uppercase}
+.card{position:relative;width:min(92vw,980px);height:min(74svh,620px);min-height:520px;perspective:2400px;transform:rotate(-1.2deg)}
+.inside,.face{position:absolute;inset:0;border-radius:3px;overflow:hidden;box-shadow:0 2px 0 rgba(0,0,0,.08), 0 30px 50px -22px rgba(0,0,0,.65)}
+.front{position:absolute;inset:0;z-index:3;transform-style:preserve-3d;transform-origin:50% 0;transition:transform 1.5s cubic-bezier(.55,.05,.25,1), opacity .5s ease 1.2s;cursor:pointer}
+.face{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.b{transform:rotateX(180deg);display:grid;place-items:center;text-align:center;color:var(--ink2);font:400 .8rem/1.6 var(--type)}
+.face.b::before{content:"";position:absolute;inset:14px;border:1.5px solid rgba(31,45,69,.35)}
+.face.a{background:var(--ink)}
+.scene{position:absolute;inset:0;width:100%;height:100%}
+.lettering{position:absolute;left:0;right:0;top:clamp(26px,7%,56px);text-align:center;padding:0 16px}
+.lettering .greet{display:block;font:400 clamp(1.9rem,8vw,3.4rem)/1 var(--script);color:var(--cream);transform:rotate(-4deg);margin-bottom:4px}
+.lettering .big{display:block;font:400 clamp(2.6rem,12.4vw,7.2rem)/.95 var(--block);color:var(--red);letter-spacing:.01em;
+  text-shadow:3px 3px 0 var(--cream), 6px 6px 0 #0f1a2b}
+.lettering .sm{display:block;margin-top:12px;font:400 clamp(.85rem,3.4vw,1.2rem)/1 var(--block);letter-spacing:.42em;color:var(--mustard);padding-left:.42em}
+.caption{position:absolute;left:0;right:0;bottom:18px;text-align:center;font:400 .82rem/1.2 var(--type);color:var(--ink);letter-spacing:.06em}
+.caption b{font-weight:400;color:var(--red)}
+
+.stamp{position:relative;width:80px;height:96px;padding:6px;background:var(--cream);flex:none;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, radial-gradient(circle, transparent 3px, #000 3.6px) -5px -5px/10px 10px round;
+          mask:linear-gradient(#000 0 0) content-box, radial-gradient(circle, transparent 3px, #000 3.6px) -5px -5px/10px 10px round;
+  filter:drop-shadow(0 1px 1px rgba(0,0,0,.2))}
+.stamp .art{position:absolute;inset:6px;background:var(--teal);border:2px solid var(--cream);outline:1px solid var(--teal);display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4px 2px 5px;color:var(--cream)}
+.stamp .art svg{width:36px;height:36px;margin-top:2px}
+.stamp .val{font:400 1.05rem/1 var(--block)}
+.stamp .cty{font:400 .42rem/1 var(--type);letter-spacing:.1em}
+.stamp-front{position:absolute;top:16px;right:16px;transform:rotate(4deg)}
+.postmark{position:absolute;width:130px;height:84px;pointer-events:none;opacity:.78}
+.stamp-front + .postmark{top:44px;right:58px;transform:rotate(-14deg)}
+
+.open-btn{margin-top:30px;display:flex;align-items:center;gap:12px;background:var(--red);color:var(--cream);font:400 1.05rem/1 var(--block);letter-spacing:.08em;text-transform:uppercase;
+  padding:16px 30px;border-radius:2px;box-shadow:4px 4px 0 #0f1a2b;transition:transform .15s, box-shadow .15s, opacity .3s}
+.open-btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #0f1a2b}
+.open-btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #0f1a2b}
+.open-btn:focus-visible{outline:2px solid var(--mustard);outline-offset:4px}
+.hint{margin-top:10px;font:400 .8rem var(--type);color:#d9ccb0;transition:opacity .3s}
+
+/* the inside: a postcard back */
+.inside{padding:clamp(18px,4vw,40px);display:flex;flex-direction:column}
+.pc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.pc-head b{font:400 clamp(1.1rem,4.4vw,1.6rem)/1 var(--block);letter-spacing:.32em}
+.pc-head span{font:400 .66rem/1.2 var(--type);color:var(--ink2);text-align:right}
+.pc-body{flex:1;display:grid;grid-template-rows:1fr auto;gap:16px;padding-top:16px}
+.msg{display:flex;flex-direction:column;justify-content:center}
+.msg h1{font-weight:400;line-height:1}
+.msg h1 .s{display:block;font:400 clamp(2.1rem,9.6vw,4.4rem)/1 var(--script);color:var(--red);transform:rotate(-3deg);transform-origin:0 100%;margin-left:-.05em}
+.msg h1 .n{display:block;font:400 clamp(2.1rem,10.2vw,4.9rem)/1 var(--block);color:var(--ink);letter-spacing:.01em;text-shadow:3px 3px 0 var(--mustard);margin-top:.12em;text-transform:uppercase}
+.msg p{margin-top:16px;max-width:40ch;font-style:italic;color:var(--ink2);font-size:1rem}
+.addr{position:relative;border-top:1.5px solid rgba(31,45,69,.45);padding-top:14px;display:grid;grid-template-columns:1fr auto;gap:10px 16px;align-items:start}
+.addr .lines p{font:400 1.35rem/1.25 var(--script);color:var(--ink);border-bottom:1px solid rgba(31,45,69,.35);padding:2px 0 1px}
+.addr .stamp{transform:rotate(3deg)}
+.addr .postmark{right:44px;top:6px;transform:rotate(-10deg)}
+
+[data-state=opening] .front,[data-state=open] .front{transform:rotateX(178deg);opacity:0;pointer-events:none}
+[data-state=opening] .open-btn,[data-state=opening] .hint,[data-state=open] .open-btn,[data-state=open] .hint{opacity:0;pointer-events:none}
+[data-state=open] .front{display:none}
+.down{font:400 .78rem var(--type);color:#e9dcc0;letter-spacing:.12em;text-transform:uppercase;margin-top:-30px;opacity:0;transition:opacity .6s .2s}
+[data-state=open] .down{opacity:1}
+
+/* ---------- The unfolding panels ---------- */
+main{padding:0 12px 64px;perspective:1800px}
+.sheet{max-width:980px;margin:0 auto}
+.fold{position:relative;background:var(--grain), var(--paper);padding:clamp(40px,8vw,80px) clamp(22px,6vw,72px);transform-origin:50% 0;
+  box-shadow:0 30px 40px -30px rgba(0,0,0,.5);opacity:0;transform:rotateX(-88deg);transition:transform 1.1s cubic-bezier(.2,.75,.25,1), opacity .5s ease}
+.fold.in{opacity:1;transform:none}
+.fold::before{content:"";position:absolute;left:0;right:0;top:0;height:22px;background:linear-gradient(180deg, rgba(70,45,15,.2), transparent);pointer-events:none}
+.fold::after{content:"";position:absolute;inset:0;background:rgba(60,35,10,.35);pointer-events:none;transition:opacity 1.1s ease;opacity:1}
+.fold.in::after{opacity:0}
+.fold:nth-child(even){background:var(--grain), #efe0c1}
+
+.banner{display:inline-block;background:var(--red);color:var(--cream);font:400 .78rem/1 var(--block);letter-spacing:.24em;text-transform:uppercase;padding:9px 26px;
+  clip-path:polygon(0 0,100% 0,calc(100% - 12px) 50%,100% 100%,0 100%,12px 50%)}
+.banner.t{background:var(--teal)} .banner.m{background:var(--mustard);color:var(--ink)} .banner.n{background:var(--ink)}
+.title{font:400 clamp(2.4rem,10vw,4.6rem)/1 var(--block);margin:18px 0 6px;letter-spacing:.005em}
+.title .sc{font-family:var(--script);color:var(--red);font-size:1.12em;letter-spacing:0}
+.dek{font-style:italic;color:var(--ink2);max-width:46ch}
+
+/* santa */
+.dispatch{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:3px double var(--ink);border-bottom:3px double var(--ink);padding:10px 0;font:400 .78rem/1.3 var(--type);letter-spacing:.06em}
+.secret{display:inline-block;border:3px solid var(--red);color:var(--red);font:400 .9rem/1 var(--block);letter-spacing:.16em;padding:8px 10px 6px;transform:rotate(-8deg);opacity:.88;border-radius:3px;flex:none}
+.lede{font:italic 400 clamp(1.4rem,5.8vw,2.1rem)/1.15 var(--serif);margin-top:30px}
+.giftee{font:400 clamp(5.4rem,27vw,12rem)/.86 var(--block);color:var(--red);text-shadow:5px 5px 0 var(--ink);letter-spacing:.01em;margin:6px 0 18px}
+.facts{font:400 .92rem/1.5 var(--type);display:flex;flex-wrap:wrap;gap:4px 20px}
+.facts b{font-weight:400;color:var(--red)}
+.tags{list-style:none;display:grid;gap:22px;margin-top:40px}
+.tag{position:relative;padding:34px 22px 22px;color:var(--ink);background:var(--grain), var(--cream);border:1.5px solid rgba(31,45,69,.4);
+  clip-path:polygon(18px 0,calc(100% - 18px) 0,100% 18px,100% 100%,0 100%,0 18px)}
+.tag::before{content:"";position:absolute;top:12px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#24524e;box-shadow:0 0 0 3px var(--mustard)}
+.tag .no{font:400 .72rem/1 var(--type);letter-spacing:.14em;color:var(--ink2)}
+.tag h3{font:700 1.3rem/1.15 var(--serif);margin:8px 0 8px;padding-right:76px}
+.tag p{font-size:.95rem;color:var(--ink2)}
+.tag .pr{position:absolute;top:30px;right:18px;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:400 1.25rem/1 var(--block);color:var(--cream);background:var(--teal);transform:rotate(8deg)}
+.tag:nth-child(2) .pr{background:var(--red)} .tag:nth-child(3) .pr{background:var(--mustard);color:var(--ink)}
+
+/* memories */
+.cards{display:grid;gap:34px;margin-top:36px}
+.mini{position:relative;background:var(--grain), var(--cream);padding:22px 20px 20px;box-shadow:0 14px 24px -14px rgba(0,0,0,.5);border:1px solid rgba(31,45,69,.2)}
+.mini:nth-child(1){transform:rotate(-1.5deg)} .mini:nth-child(2){transform:rotate(1.2deg)}
+.mini .top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1.5px solid var(--ink);padding-bottom:12px;margin-bottom:14px}
+.mini .top small{font:400 .72rem/1.3 var(--type);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.mini h3{font:italic 700 clamp(1.45rem,5.6vw,1.9rem)/1.1 var(--serif);margin-top:4px}
+.mini .stamp{width:62px;height:74px;transform:rotate(5deg)}
+.mini .stamp .art{background:var(--red)}
+.mini:nth-child(2) .stamp .art{background:var(--mustard);color:var(--ink)}
+.mini .stamp .art svg{width:26px;height:26px}
+.mini .stamp .val{font-size:.85rem}
+.mini blockquote{font-size:1.02rem}
+.mini .from{margin-top:12px;text-align:right;font:400 1.9rem/1 var(--script);color:var(--teal-d)}
+
+/* shopping ticket */
+.ticket{position:relative;margin-top:34px;display:grid;background:#e5cf9f;background-image:var(--grain);color:#2a2418;font-family:var(--type);box-shadow:0 14px 24px -14px rgba(0,0,0,.5)}
+.ticket .stub{padding:14px 20px;border-bottom:2px dashed rgba(42,36,24,.5);display:flex;justify-content:space-between;align-items:center;font-size:.82rem;letter-spacing:.08em;text-transform:uppercase}
+.ticket .stub b{font:400 1.1rem/1 var(--block);letter-spacing:.12em;color:var(--red)}
+.ticket .body{padding:18px 20px 24px}
+.ticket ol{list-style:none;counter-reset:t}
+.ticket li{counter-increment:t;display:grid;grid-template-columns:28px 1fr auto;gap:2px 10px;padding:12px 0;border-bottom:1px solid rgba(42,36,24,.3)}
+.ticket li::before{content:counter(t) ".";color:var(--red)}
+.ticket li .st{grid-column:2;font-size:.82rem;color:#5a4c33}
+.ticket li .p{grid-row:1;grid-column:3;font-size:1.05rem}
+.tot{display:flex;justify-content:space-between;align-items:center;padding-top:18px;font-size:.95rem;text-transform:uppercase;letter-spacing:.1em}
+.tot b{position:relative;font:400 1.6rem/1 var(--block);letter-spacing:0;color:var(--ink);padding:6px 12px}
+.tot b::after{content:"";position:absolute;inset:-4px -8px;border:2.5px solid var(--red);border-radius:50%;transform:rotate(-6deg)}
+.ticket .note{margin-top:12px;font-size:.85rem;color:#5a4c33}
+.private{position:absolute;right:16px;top:58px;border:2.5px solid var(--red);color:var(--red);font:400 .75rem/1 var(--block);letter-spacing:.2em;padding:6px 8px 4px;transform:rotate(9deg);opacity:.85}
+
+/* recipe card */
+.rcard{margin-top:34px;background:#fffdf6;box-shadow:0 14px 24px -14px rgba(0,0,0,.5);position:relative}
+.rcard .rh{padding:20px 22px 14px;border-bottom:3px solid var(--red)}
+.rcard .rh small{font:400 .74rem/1 var(--type);letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
+.rcard .rh h3{font:400 clamp(2.3rem,10vw,3.6rem)/1 var(--script);color:var(--red);margin-top:6px;padding-right:92px}
+.rcard .meta{font:400 .8rem/1.5 var(--type);margin-top:8px;color:var(--ink2)}
+.rcard .rb{padding:8px 22px 24px;background:repeating-linear-gradient(180deg, transparent 0 31px, rgba(46,107,102,.28) 31px 32px);line-height:32px}
+.rcard h4{font:400 .78rem/32px var(--block);letter-spacing:.2em;text-transform:uppercase;color:var(--teal)}
+.rcard ul,.rcard ol{padding-left:0;list-style:none}
+.rcard ul li b{font-weight:700;display:inline-block;min-width:72px}
+.rcard ol{counter-reset:r}
+.rcard ol li{counter-increment:r;padding-left:30px;position:relative}
+.rcard ol li::before{content:counter(r);position:absolute;left:0;font:400 1rem/32px var(--block);color:var(--red)}
+.rcols{display:grid;gap:0 40px}
+.seal{position:absolute;top:16px;right:16px;width:86px;height:86px;transform:rotate(-12deg)}
+.nutnote{margin:8px 0 0;font-style:italic}
+.nutnote b{font-style:normal;color:var(--teal-d)}
+
+/* wreath tree */
+.wreath{max-width:560px;margin:24px auto 0}
+.wreath svg{width:100%;height:auto;display:block}
+.wreath .nm{font:700 16px var(--serif);fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.wreath .rl{font:400 11.5px var(--type);fill:var(--red);text-anchor:middle;letter-spacing:.1em;text-transform:uppercase;paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.wreath .ini{font:400 22px var(--block);text-anchor:middle;fill:var(--ink)}
+.groups{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font:400 .82rem var(--type);color:var(--ink2);margin-top:10px}
+
+footer{max-width:980px;margin:0 auto;padding:28px 20px 0;text-align:center;font:400 .82rem/1.6 var(--type);color:#d9ccb0}
+footer b{display:block;font:400 1.9rem/1.2 var(--script);color:var(--cream)}
+
+@media (min-width:860px){
+  body{font-size:18px}
+  .pc-body{grid-template-columns:1.5fr 1fr;grid-template-rows:1fr;gap:34px}
+  .addr{border-top:0;border-left:1.5px solid rgba(31,45,69,.45);padding:0 0 0 28px;grid-template-columns:1fr;align-content:space-between}
+  .addr .stamp{justify-self:end;order:-1;width:96px;height:116px}
+  .addr .postmark{right:70px;top:30px}
+  .addr .lines p{font-size:1.6rem;padding-top:14px}
+  .tags{grid-template-columns:repeat(3,1fr)}
+  .tag h3{padding-right:0;margin-top:62px}
+  .cards{grid-template-columns:1fr 1fr;gap:30px}
+  .mini{padding:28px 28px 24px}
+  .ticket{grid-template-columns:200px 1fr}
+  .ticket .stub{border-bottom:0;border-right:2px dashed rgba(42,36,24,.5);flex-direction:column;justify-content:center;gap:12px;text-align:center}
+  .ticket .body{padding:22px 34px 28px}
+  .rcols{grid-template-columns:1fr 1.25fr}
+  .rcard .rh,.rcard .rb{padding-left:36px;padding-right:36px}
+  .seal{width:104px;height:104px;top:18px;right:24px}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .front{transition:opacity .4s ease !important}
+  [data-state=opening] .front,[data-state=open] .front{transform:none}
+  .fold{transform:none !important;transition:opacity .45s ease}
+  .fold::after{transition:opacity .45s ease}
+}
+</style>
+<noscript><style>main[hidden]{display:block!important}.front,.open-btn,.hint{display:none!important}.fold{opacity:1;transform:none}.fold::after{opacity:0}</style></noscript>
+</head>
+<body data-state="folded">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="tree"><path d="M0 -130 L32 -66 H-32Z M0 -100 L44 -26 H-44Z M0 -66 L54 16 H-54Z"/><rect x="-7" y="16" width="14" height="16"/></g>
+    <g id="minitree"><path d="M18 3 L27 17 H9Z M18 11 L30 26 H6Z" fill="currentColor"/><rect x="16" y="26" width="4" height="6" fill="currentColor"/></g>
+    <g id="pm">
+      <circle cx="40" cy="42" r="32" fill="none" stroke="#1f2d45" stroke-width="2"/>
+      <circle cx="40" cy="42" r="24" fill="none" stroke="#1f2d45" stroke-width="1.2"/>
+      <path d="M76 26 q8 -6 16 0 t16 0 t16 0 M76 36 q8 -6 16 0 t16 0 t16 0 M76 46 q8 -6 16 0 t16 0 t16 0 M76 56 q8 -6 16 0 t16 0 t16 0" fill="none" stroke="#1f2d45" stroke-width="2"/>
+    </g>
+  </defs>
+</svg>
+
+<header class="desk">
+  <p class="eyebrow">Christmas Factory · First-class mail</p>
+  <div class="card" id="card">
+    <div class="inside paper">
+      <div class="pc-head"><b>POST CARD</b><span>Christmas Factory Press<br>Series 2026 · No. 13</span></div>
+      <div class="pc-body">
+        <div class="msg">
+          <h1><span class="s">Merry Christmas,</span><span class="n">Clementine</span></h1>
+          <p>The whole family folded this card for you. Keep unfolding: a secret, two memories, a plan, a recipe, and all of us.</p>
+        </div>
+        <div class="addr">
+          <div class="stamp"><div class="art"><svg viewBox="0 0 36 36"><use href="#minitree"/></svg><span class="val">25¢</span><span class="cty">NORTH POLE</span></div></div>
+          <svg class="postmark" viewBox="0 0 130 84"><use href="#pm"/><text x="40" y="38" text-anchor="middle" font-family="Special Elite, monospace" font-size="9" fill="#1f2d45">DEC 13</text><text x="40" y="51" text-anchor="middle" font-family="Special Elite, monospace" font-size="9" fill="#1f2d45">2026</text></svg>
+          <div class="lines"><p>Clementine</p><p>The house with the crooked wreath</p><p>Christmas Factory, North Pole</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="front" id="front" aria-hidden="true">
+      <div class="face a">
+        <svg class="scene" viewBox="0 0 900 600" preserveAspectRatio="xMidYMax slice">
+          <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b2840"/><stop offset="1" stop-color="#34536a"/></linearGradient></defs>
+          <rect width="900" height="600" fill="url(#sky)"/>
+          <g transform="translate(610 160)"><circle r="100" fill="none" stroke="#e0a23a" stroke-width="80" stroke-dasharray="3 9" opacity=".32"/><circle r="50" fill="#f1c35b"/><circle r="50" fill="none" stroke="#fbf3e1" stroke-width="3" opacity=".5"/></g>
+          <g fill="#fbf3e1"><circle cx="330" cy="250" r="2.2"/><circle cx="400" cy="300" r="1.6"/><circle cx="470" cy="236" r="2.4"/><circle cx="520" cy="320" r="1.6"/><circle cx="300" cy="330" r="1.8"/><circle cx="680" cy="300" r="2"/><circle cx="740" cy="230" r="1.5"/><circle cx="150" cy="200" r="2"/><circle cx="210" cy="300" r="1.6"/><circle cx="820" cy="330" r="2"/>
+            <path d="M560 290 l3 9 l9 3 l-9 3 l-3 9 l-3 -9 l-9 -3 l9 -3z"/><path d="M360 200 l2.5 7 l7 2.5 l-7 2.5 l-2.5 7 l-2.5 -7 l-7 -2.5 l7 -2.5z"/></g>
+          <path d="M0 430 Q200 360 450 405 T900 375 V600 H0Z" fill="#2e6b66"/>
+          <g fill="#1d4d4a"><use href="#tree" transform="translate(120 450) scale(.9)"/><use href="#tree" transform="translate(800 440) scale(1)"/><use href="#tree" transform="translate(335 452) scale(.75)"/></g>
+          <g transform="translate(0 0)">
+            <rect x="452" y="402" width="110" height="88" fill="#c2412d"/>
+            <path d="M436 410 L507 322 L578 410Z" fill="#1f2d45"/>
+            <path d="M436 410 L507 322 L578 410" fill="none" stroke="#fbf3e1" stroke-width="7" stroke-linejoin="round"/>
+            <rect x="540" y="338" width="16" height="40" fill="#1f2d45"/><rect x="537" y="334" width="22" height="8" fill="#fbf3e1"/>
+            <g fill="#fbf3e1" opacity=".55"><circle cx="556" cy="318" r="7"/><circle cx="566" cy="298" r="9"/><circle cx="582" cy="274" r="11"/></g>
+            <rect x="472" y="420" width="30" height="30" fill="#f1c35b"/><path d="M487 420 V450 M472 435 H502" stroke="#c2412d" stroke-width="3"/>
+            <rect x="518" y="436" width="26" height="54" fill="#2e6b66"/><circle cx="538" cy="464" r="2.5" fill="#f1c35b"/>
+          </g>
+          <path d="M0 482 Q240 438 470 478 T900 455 V600 H0Z" fill="#f1e4c8"/>
+          <g fill="#1d4d4a"><use href="#tree" transform="translate(640 486) scale(1.05)"/><use href="#tree" transform="translate(712 500) scale(.7)"/><use href="#tree" transform="translate(268 498) scale(.95)"/><use href="#tree" transform="translate(380 512) scale(.6)"/></g>
+          <g fill="#2e6b66"><use href="#tree" transform="translate(40 520) scale(.8)"/><use href="#tree" transform="translate(870 525) scale(.85)"/></g>
+          <g fill="#c2412d"><circle cx="640" cy="440" r="4"/><circle cx="625" cy="470" r="4"/><circle cx="660" cy="465" r="4"/><circle cx="268" cy="450" r="4"/><circle cx="285" cy="478" r="4"/></g>
+          <path d="M0 560 Q300 528 600 552 T900 545 V600 H0Z" fill="#fbf3e1"/>
+        </svg>
+        <div class="lettering"><span class="greet">Greetings from the</span><span class="big">CHRISTMAS</span><span class="sm">★ FACTORY ★</span></div>
+        <div class="stamp stamp-front"><div class="art"><svg viewBox="0 0 36 36"><use href="#minitree"/></svg><span class="val">25¢</span><span class="cty">NORTH POLE</span></div></div>
+        <svg class="postmark" viewBox="0 0 130 84" style="opacity:.9"><use href="#pm" style="stroke:#fbf3e1"/><text x="40" y="38" text-anchor="middle" font-family="Special Elite, monospace" font-size="9" fill="#fbf3e1">DEC 13</text><text x="40" y="51" text-anchor="middle" font-family="Special Elite, monospace" font-size="9" fill="#fbf3e1">2026</text></svg>
+        <p class="caption">For <b>Clementine</b> · open along the fold</p>
+      </div>
+      <div class="face b paper"><p>Printed at the Christmas Factory Press<br>Letterpress on cotton stock · Series 2026</p></div>
+    </div>
+  </div>
+  <button class="open-btn" id="open" type="button">Open the card</button>
+  <p class="hint">It unfolds, panel by panel</p>
+</header>
+<p class="down" style="text-align:center" aria-hidden="true">Keep unfolding ↓</p>
+
+<main id="content" hidden>
+  <div class="sheet">
+
+    <section class="fold" aria-labelledby="h-santa">
+      <div class="dispatch"><span>Secret Santa dispatch<br>Hand-delivered, Dec 13</span><span class="secret">TOP SECRET</span></div>
+      <p class="lede" id="h-santa">You're Secret Santa for</p>
+      <h2 class="giftee">RUFUS</h2>
+      <p class="facts"><span>Likes: <b>Cooking ✶ Games</b></span><span>Your budget: <b>$50</b></span><span>Tell: <b>nobody</b></span></p>
+      <ol class="tags">
+        <li class="tag"><span class="no">GIFT IDEA No. 1</span><h3>Sushi Go Party!</h3><p>A fast, silly card game about building the perfect sushi dinner. Cooking and games in one box.</p><span class="pr">$25</span></li>
+        <li class="tag"><span class="no">GIFT IDEA No. 2</span><h3>Olive-wood spoon trio</h3><p>Hand-finished tasting spoons. His current wooden spoon still has a scorch mark from 2019.</p><span class="pr">$17</span></li>
+        <li class="tag"><span class="no">GIFT IDEA No. 3</span><h3>Spice-blending kit, 12 tins</h3><p>Mix-your-own rubs and blends, with a little booklet of game-night snack recipes.</p><span class="pr">$38</span></li>
+      </ol>
+    </section>
+
+    <section class="fold" aria-labelledby="h-mem">
+      <span class="banner t">From the family</span>
+      <h2 class="title" id="h-mem"><span class="sc">Remember when…</span></h2>
+      <p class="dek">Two postcards your family wrote about you. Their words, their handwriting.</p>
+      <div class="cards">
+        <article class="mini">
+          <div class="top"><div><small>Written by Barnaby</small><h3>The year the turkey caught fire</h3></div>
+            <div class="stamp"><div class="art"><svg viewBox="0 0 36 36"><use href="#minitree"/></svg><span class="val">5¢</span></div></div></div>
+          <blockquote><p>Smoke alarm, then silence. Clementine opened the oven, the turkey was a torch, and she put it out with a baking sheet and one word: “Pizza?” Best Christmas dinner we ever had.</p></blockquote>
+          <p class="from">Barnaby</p>
+        </article>
+        <article class="mini">
+          <div class="top"><div><small>Written by Winifred</small><h3>Building the snow fort that lasted till March</h3></div>
+            <div class="stamp"><div class="art"><svg viewBox="0 0 36 36"><use href="#minitree"/></svg><span class="val">5¢</span></div></div></div>
+          <blockquote><p>You drew the plans, I hauled the snow. It had a door, two windows and a shelf for cocoa. It slumped a little every week and was still standing in March. Dad wouldn't let anyone touch it.</p></blockquote>
+          <p class="from">Winifred</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="fold" aria-labelledby="h-plan">
+      <span class="banner m">Private</span>
+      <h2 class="title" id="h-plan">Shopping <span class="sc">plan</span></h2>
+      <p class="dek">Three stops, one afternoon. Fold this panel back before anyone looks over your shoulder.</p>
+      <div class="ticket">
+        <div class="stub"><span>Errand ticket</span><b>No. 0013</b><span>Clementine only</span></div>
+        <div class="body">
+          <span class="private">PRIVATE</span>
+          <ol>
+            <li><span>Sushi Go Party!</span><span class="st">Hearth &amp; Hobby Games, Main St</span><span class="p">$24.99</span></li>
+            <li><span>Olive-wood spoon trio</span><span class="st">Corner Kitchen Co.</span><span class="p">$16.50</span></li>
+            <li><span>Kraft paper, red twine &amp; tag</span><span class="st">Paper Lantern Stationers</span><span class="p">$6.25</span></li>
+          </ol>
+          <div class="tot"><span>Total</span><b>$47.74</b></div>
+          <p class="note">$2.26 under your $50 budget.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fold" aria-labelledby="h-bake">
+      <span class="banner">Bake this</span>
+      <h2 class="title" id="h-bake">One <span class="sc">recipe</span></h2>
+      <div class="rcard">
+        <svg class="seal" viewBox="0 0 100 100" role="img" aria-label="Nut-free">
+          <defs><path id="ring" d="M50 50 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+          <circle cx="50" cy="50" r="47" fill="#2e6b66"/><circle cx="50" cy="50" r="42" fill="none" stroke="#fbf3e1" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <text font-family="Special Elite, monospace" font-size="9.5" fill="#fbf3e1" letter-spacing="2"><textPath href="#ring">NO NUTS ✶ SAFE FOR JUNIPER ✶</textPath></text>
+          <text x="50" y="47" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="15" fill="#fbf3e1">NUT</text>
+          <text x="50" y="63" text-anchor="middle" font-family="Alfa Slab One, serif" font-size="15" fill="#e0a23a">FREE</text>
+        </svg>
+        <div class="rh">
+          <small>From the kitchen of: the whole family</small>
+          <h3>Gingerbread Snowflakes</h3>
+          <p class="meta">Makes about 24 · 30 min + 1 hr chill · 350°F / 175°C</p>
+        </div>
+        <div class="rb">
+          <div class="rcols">
+            <div>
+              <h4>You'll need</h4>
+              <ul>
+                <li><b>3 cups</b> all-purpose flour</li>
+                <li><b>1 tbsp</b> ground ginger</li>
+                <li><b>2 tsp</b> cinnamon</li>
+                <li><b>¼ tsp</b> ground cloves</li>
+                <li><b>1 tsp</b> baking soda, ½ tsp salt</li>
+                <li><b>¾ cup</b> butter, softened</li>
+                <li><b>¾ cup</b> dark brown sugar</li>
+                <li><b>½ cup</b> molasses</li>
+                <li><b>1</b> egg</li>
+                <li><b>Icing:</b> 2 cups powdered sugar, 2 tbsp aquafaba, lemon</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Method</h4>
+              <ol>
+                <li>Whisk the flour, spices, baking soda and salt.</li>
+                <li>Cream butter and sugar, then beat in molasses and egg.</li>
+                <li>Mix in the dry, make two discs, chill one hour.</li>
+                <li>Roll to 5 mm, cut snowflakes, bake 9 to 10 min.</li>
+                <li>Cool completely, then pipe thin white lines.</li>
+              </ol>
+              <p class="nutnote"><b>Nut-free note:</b> no nuts as written. Check that the molasses, sprinkles and butter come from a nut-free facility.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="fold" aria-labelledby="h-tree">
+      <span class="banner n">Your people</span>
+      <h2 class="title" id="h-tree">Family <span class="sc">tree</span></h2>
+      <p class="dek">Everyone around one wreath, with you in the middle.</p>
+      <div class="wreath">
+        <svg viewBox="0 -10 400 430" role="img" aria-label="Family tree as a wreath. Clementine in the centre. Around her: parents Marigold and Barnaby, siblings Rufus and Winifred, partner Ozzie, children Hazelnut and Juniper.">
+          <circle cx="200" cy="200" r="135" fill="none" stroke="#2e6b66" stroke-width="24"/>
+          <circle cx="200" cy="200" r="135" fill="none" stroke="#1d4d4a" stroke-width="24" stroke-dasharray="5 9"/>
+          <circle cx="200" cy="200" r="135" fill="none" stroke="#c2412d" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 31"/>
+          <g stroke="#1f2d45" stroke-width="1.5" stroke-dasharray="3 4" opacity=".7">
+            <path d="M200 200 L132.5 83.1 M200 200 L267.5 83.1 M200 200 L335 200 M200 200 L295.5 295.5 M200 200 L200 335 M200 200 L104.5 295.5 M200 200 L65 200"/>
+          </g>
+          <circle cx="200" cy="200" r="78" fill="none" stroke="#e0a23a" stroke-width="34" stroke-dasharray="3 6" opacity=".55"/>
+          <circle cx="200" cy="200" r="54" fill="#c2412d"/><circle cx="200" cy="200" r="48" fill="none" stroke="#fbf3e1" stroke-width="1.5" stroke-dasharray="2 3"/>
+          <text x="200" y="186" text-anchor="middle" font-family="Special Elite, monospace" font-size="11" fill="#fbf3e1" letter-spacing="3">YOU</text>
+          <text x="200" y="214" text-anchor="middle" font-family="Yellowtail, cursive" font-size="26" fill="#fbf3e1">Clementine</text>
+          <g transform="translate(132.5 83.1)"><circle r="28" fill="#fbf3e1" stroke="#1f2d45" stroke-width="2.5"/><text class="ini" y="8">M</text><text class="nm" y="-38">Marigold</text><text class="rl" y="-52">Mum</text></g>
+          <g transform="translate(267.5 83.1)"><circle r="28" fill="#fbf3e1" stroke="#1f2d45" stroke-width="2.5"/><text class="ini" y="8">B</text><text class="nm" y="-38">Barnaby</text><text class="rl" y="-52">Dad</text></g>
+          <g transform="translate(65 200)"><circle r="28" fill="#fbf3e1" stroke="#1f2d45" stroke-width="2.5"/><text class="ini" y="8">R</text><text class="nm" y="46">Rufus</text><text class="rl" y="60">Brother</text></g>
+          <g transform="translate(335 200)"><circle r="28" fill="#fbf3e1" stroke="#1f2d45" stroke-width="2.5"/><text class="ini" y="8">W</text><text class="nm" y="46">Winifred</text><text class="rl" y="60">Sister</text></g>
+          <g transform="translate(104.5 295.5)"><circle r="28" fill="#e0a23a" stroke="#1f2d45" stroke-width="2.5"/><text class="ini" y="8">H</text><text class="nm" y="46">Hazelnut</text><text class="rl" y="60">Son</text></g>
+          <g transform="translate(200 335)"><circle r="28" fill="#e0a23a" stroke="#1f2d45" stroke-width="2.5"/><text class="ini" y="8">O</text><text class="nm" y="46">Ozzie</text><text class="rl" y="60">Partner</text></g>
+          <g transform="translate(295.5 295.5)"><circle r="28" fill="#e0a23a" stroke="#1f2d45" stroke-width="2.5"/><text class="ini" y="8">J</text><text class="nm" y="46">Juniper</text><text class="rl" y="60">Daughter</text></g>
+        </svg>
+      </div>
+      <p class="groups"><span>Cream: parents &amp; siblings</span><span>Gold: your household</span></p>
+    </section>
+
+  </div>
+  <footer><b>With love, from all of us</b>Postmarked North Pole · made by the Christmas Factory from memories your family wrote.</footer>
+</main>
+
+<script>
+(function(){
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var body = document.body, main = document.getElementById('content');
+
+  function openCard(){
+    if (body.dataset.state !== 'folded') return;
+    body.dataset.state = 'opening';
+    setTimeout(function(){
+      body.dataset.state = 'open';
+      main.hidden = false;
+      unfold();
+    }, reduce ? 420 : 1650);
+  }
+  document.getElementById('open').addEventListener('click', openCard);
+  document.getElementById('front').addEventListener('click', openCard);
+
+  function unfold(){
+    var panels = document.querySelectorAll('.fold'), queue = [], busy = false;
+    function pump(){
+      if (busy || !queue.length) return;
+      busy = true; queue.shift().classList.add('in');
+      setTimeout(function(){ busy = false; pump(); }, reduce ? 0 : 380);
+    }
+    if (!('IntersectionObserver' in window)) { panels.forEach(function(p){ p.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting){ io.unobserve(e.target); queue.push(e.target); pump(); } });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    panels.forEach(function(p){ io.observe(p); });
+  }
+})();
+</script>
+</body>
+</html>
