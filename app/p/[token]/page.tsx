@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { rsvpAction } from '@/app/actions';
 import { getByPersonToken } from '@/lib/store';
 import { readyInviteStations } from './ready-stations';
+import { inviteTheme } from './theme';
 import { UnwrapInvite } from './unwrap-invite';
 
 export const dynamic = 'force-dynamic';
@@ -59,6 +60,7 @@ export default async function PersonPage({
   return (
     <UnwrapInvite
       name={person.name}
+      theme={inviteTheme(person)}
       initialOpen={open === '1'}
       stationIds={ordered.map((station) => station.id)}
       streamUrl={`/p/${token}/unwrap`}
