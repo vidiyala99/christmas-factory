@@ -5,6 +5,7 @@ import type { CardProps } from '../types';
 // Inline styles keep the station registry importable by the tsx seed script.
 const css = `
 .santa-card { color: var(--ink); font-family: var(--body); container-type: inline-size; }
+.invite[data-theme] .invite-station .santa-card .giftee,
 .invite-station .santa-card .giftee, .santa-card .giftee {
   display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem;
   margin: 0; padding: 0 0 clamp(1.5rem, 4vw, 2.5rem); text-align: left;
@@ -12,10 +13,11 @@ const css = `
 }
 .santa-card .giftee > p { margin: 0; color: var(--muted); font-size: .9rem; }
 .santa-card .giftee > p:last-child { grid-column: 2; grid-row: 1; align-self: start; text-align: right; }
+.invite[data-theme] .invite-station .santa-card .giftee .name,
 .invite-station .santa-card .giftee .name, .santa-card .giftee .name {
   grid-column: 1 / -1; grid-row: 2; margin: 0; max-width: 12ch;
   color: var(--red); font: italic 650 clamp(3.25rem, 10vw, 6rem)/.94 var(--display);
-  letter-spacing: -.035em; text-wrap: balance; overflow-wrap: anywhere;
+  letter-spacing: -.035em; text-transform: none; text-wrap: balance; overflow-wrap: anywhere;
 }
 .santa-card .santa-gifts { display: grid; gap: 1.25rem; padding-top: 1.5rem; }
 .santa-card .santa-gifts-heading h3 { margin: 0 0 .45rem; color: var(--ink); font: 650 clamp(1.5rem, 3vw, 2.25rem)/1.08 var(--display); letter-spacing: -.02em; }
@@ -38,7 +40,7 @@ const css = `
 .santa-card .memory-card .cite { margin: .35rem 0 0; color: var(--muted); font: 1.05rem/1.2 var(--hand); }
 .invite-station:has(.santa-card) .station-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); text-decoration-color: color-mix(in srgb, var(--red) 35%, transparent); }
 .invite-station:has(.santa-card) .station-link:active { color: var(--red-dark); }
-@container (min-width: 44rem) {
+@container (min-width: 36rem) {
   .santa-card .santa-gifts { grid-template-columns: minmax(12rem, .72fr) minmax(0, 1.5fr); gap: clamp(2rem, 5vw, 4.5rem); padding-top: 2rem; }
   .santa-card .santa-gift-list { margin-top: -.65rem; }
 }
@@ -57,7 +59,8 @@ const css = `
 @keyframes santa-row-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 420px) {
   .santa-card .giftee > p:last-child { grid-column: 1 / -1; grid-row: 3; text-align: left; }
-  .invite-station .santa-card .giftee .name, .santa-card .giftee .name { font-size: clamp(3rem, 15vw, 4.4rem); }
+  .invite[data-theme] .invite-station .santa-card .giftee .name,
+.invite-station .santa-card .giftee .name, .santa-card .giftee .name { font-size: clamp(3rem, 15vw, 4.4rem); }
 }
 `;
 
@@ -73,7 +76,7 @@ export function SantaCard({ output: page, family, person }: CardProps<Page>) {
       <style href="santa-card" precedence="default">{css}</style>
       <div className="giftee" aria-label="Your giftee">
         <p>You are Secret Santa for</p>
-        <div className="name">{page.gifteeName}</div>
+        <h3 className="name">{page.gifteeName}</h3>
         <p>Shh. Only you can see this page.</p>
       </div>
       <div className="santa-gifts">

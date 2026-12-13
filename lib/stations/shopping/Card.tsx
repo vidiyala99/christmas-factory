@@ -18,6 +18,8 @@ const css = `
 .shopping-card .shopping-item p { margin: 0; color: var(--muted); font-size: .88rem; }
 .shopping-card .shopping-price { color: var(--green); font: 650 1.35rem/1 var(--display); white-space: nowrap; }
 .shopping-card .shopping-summary { align-self: end; margin: 0; }
+.shopping-card .shopping-summary[data-over='true'] .shopping-summary-line strong { color: var(--red); }
+.shopping-card .shopping-meter[data-over='true'] > span { background: var(--red); }
 .shopping-card .shopping-summary-line { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .3rem 1rem; margin: 0 0 .65rem; color: var(--green); }
 .shopping-card .shopping-summary-line strong { color: var(--ink); font: 650 clamp(1.35rem, 3vw, 1.8rem)/1.15 var(--display); }
 .shopping-card .shopping-summary-line span { color: var(--muted); font-size: .86rem; }
@@ -25,7 +27,7 @@ const css = `
 .shopping-card .shopping-meter > span { display: block; width: 100%; height: 100%; border-radius: inherit; background: var(--green); transform-origin: left center; }
 .invite-station:has(.shopping-card) .station-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); text-decoration-color: color-mix(in srgb, var(--red) 35%, transparent); }
 .invite-station:has(.shopping-card) .station-link:active { color: var(--red-dark); }
-@container (min-width: 44rem) {
+@container (min-width: 36rem) {
   .shopping-card { grid-template-columns: minmax(0, 1.55fr) minmax(13rem, .65fr); column-gap: clamp(2rem, 5vw, 4.5rem); }
   .shopping-card .shopping-header { grid-column: 1 / -1; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
   .shopping-card .shopping-items { grid-column: 1; }
@@ -53,6 +55,7 @@ export function ShoppingCard({ output, family, person }: CardProps<ShoppingPlan>
   if (!checkShopping(output, { family, personId: person.id }).ok) return null;
   const giftee = personById(family, output.gifteeId);
   const budget = person.answers?.budget ?? 0;
+  const overBudget = budget > 0 && output.total > budget;
   const meterScale = budget > 0 ? Math.min(1, Math.max(0, output.total / budget)) : 0;
   return (
     <div className="shopping-card">
@@ -76,13 +79,13 @@ export function ShoppingCard({ output, family, person }: CardProps<ShoppingPlan>
           );
         })}
       </ul>
-      <div className="shopping-summary">
+      <div className="shopping-summary" data-over={overBudget || undefined}>
         <p className="shopping-summary-line">
           <strong>Estimated total: ${output.total}</strong>
           <span>of ${person.answers?.budget} budget</span>
         </p>
         {budget > 0 && (
-          <div className="shopping-meter" role="meter" aria-label="Estimated total against budget" aria-valuemin={0} aria-valuemax={budget} aria-valuenow={output.total} aria-valuetext={`$${output.total} of $${budget} budget`}>
+          <div className="shopping-meter" data-over={overBudget || undefined} role="meter" aria-label="Estimated total against budget" aria-valuemin={0} aria-valuemax={budget} aria-valuenow={Math.min(output.total, budget)} aria-valuetext={`$${output.total} of $${budget} budget`}>
             <span style={{ transform: `scaleX(${meterScale})` }} />
           </div>
         )}

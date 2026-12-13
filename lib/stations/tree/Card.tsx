@@ -9,10 +9,10 @@ const css = `
 .tree-card .tree-center { padding-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
 .tree-card .tree-center .tree-name { color: var(--red); font-size: clamp(1.75rem, 4vw, 2.5rem); font-style: italic; letter-spacing: -.02em; }
 .tree-card .tree-name { display: block; margin-top: .45rem; color: var(--ink); font: 650 1.05rem/1.15 var(--display); }
-.tree-card .tree-role { display: block; margin-top: .25rem; color: var(--muted); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; }
+.tree-card .tree-role { display: block; margin-top: .25rem; color: var(--muted); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; }
 .tree-card .tree-cord { display: block; width: 0; height: .7rem; margin: 0 auto; border-left: 1px solid var(--line); }
 .tree-card .tree-members { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr)); gap: 1.25rem .35rem; margin: 0; padding: 0; list-style: none; }
-@container (min-width: 44rem) {
+@container (min-width: 36rem) {
   .tree-card .tree-family { grid-template-columns: minmax(12rem, .65fr) minmax(0, 1.6fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); }
   .tree-card .tree-center { padding: 0 clamp(1.5rem, 4vw, 3rem) 0 0; border: 0; border-right: 1px solid var(--line); }
   .tree-card .tree-center .tree-name { font-size: clamp(2rem, 4vw, 3rem); }
@@ -26,8 +26,11 @@ const css = `
 }
 @keyframes tree-name-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes tree-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.invite-station:has(.tree-card) .station-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); }
+.invite-station:has(.tree-card) .station-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); text-decoration-color: color-mix(in srgb, var(--red) 35%, transparent); }
 .invite-station:has(.tree-card) .station-link:active { color: var(--red-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .invite-station:has(.tree-card) .station-link:hover { color: var(--red-dark); text-decoration-color: currentColor; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .invite-station:has(.tree-card) .station-link { transition: color 140ms ease, transform 140ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)); }
   .invite-station:has(.tree-card) .station-link:active { transform: scale(.97); }
