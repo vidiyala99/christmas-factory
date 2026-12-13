@@ -5,6 +5,7 @@ import { santa } from './santa';
 export const STATIONS: Station[] = [
   santa,
 ];
+import { shopping } from './shopping'; STATIONS.push(shopping);
 
 export function stationById(id: string): Station | undefined {
   return STATIONS.find((s) => s.id === id);
