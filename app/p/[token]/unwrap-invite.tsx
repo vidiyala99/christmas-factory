@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ParcelPaper } from '@/app/parcel-paper';
 import { questFonts } from './themes/quest/fonts';
+import { matchFontClassName } from './themes/match/fonts';
 import './themes/recipe.css';
 import './themes/match.css';
 import './themes/quest.css';
@@ -105,7 +106,7 @@ export function UnwrapInvite({
   const copy = THEME_COPY[theme];
 
   return (
-    <div className={`invite ${questFonts}`} data-theme={theme}>
+    <div className={`invite ${questFonts} ${matchFontClassName}`} data-theme={theme}>
       <header className="parcel-stage invite-stage" data-parcel-stage={stage}>
         <p className="eyebrow">Christmas Factory · Parcel for one</p>
         {stage !== 'open' && <h1 className="sr-only">A Christmas parcel for {name}</h1>}
