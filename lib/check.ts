@@ -21,7 +21,7 @@ const NON_NAME_WORDS = new Set(
     'baby kids family everyone ' +
     'books cooking games tech music outdoors art cozy stuff ' +
     'gift gifts idea ideas memory memories love loves budget page wrote says said thanks ' +
-    'oh wow yes no hey hi hello dear ho'
+    'oh wow yes no hey hi hello dear ho organizer'
   ).split(/\s+/),
 );
 

@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import { approveAction, hideAction, rebuildBlockedAction } from '@/app/actions';
 import { getFamilyByOrgToken, storeKind } from '@/lib/store';
 import { hasGatewayCredentials } from '@/lib/generate';
+import { stationById } from '@/lib/stations';
 import type { PersonStatus } from '@/lib/types';
 import { AddPersonForm } from './add-person-form';
 import { CopyLink } from './copy-link';
@@ -85,9 +86,24 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                   <strong>{p.name}</strong>
                   <span className={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
                   {rebuilt.has(p.id) && <span className="badge rebuilt">rebuilt</span>}
+                  {p.rsvp === 'yes' && <span className="badge rsvp">coming</span>}
+                  {p.lead && stationById(p.lead) && (
+                    <span className="badge lead">
+                      opens with {stationById(p.lead)!.emoji} {stationById(p.lead)!.title}
+                    </span>
+                  )}
                 </div>
                 <CopyLink path={`/p/${p.token}`} />
               </div>
+              {p.profile && (
+                <div className="profile-chips" aria-label={`What you told us about ${p.name}`}>
+                  {[...p.profile.interests, ...p.profile.diet, p.profile.relation, p.profile.dish, `$${p.profile.budget}`]
+                    .filter(Boolean)
+                    .map((x) => (
+                      <span key={x}>{x}</span>
+                    ))}
+                </div>
+              )}
               {p.status === 'blocked' && p.blockReasons && (
                 <ul className="reasons">
                   {p.blockReasons.map((r) => (

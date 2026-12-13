@@ -2,18 +2,21 @@
 
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
-import { insertIntoCycle, makePerson, memoryIdFor, newFamily, parseNames, validateNameList, cleanName } from '@/lib/family';
+import { insertIntoCycle, makePerson, memoryIdFor, newFamily, validateNameList, cleanName } from '@/lib/family';
 import { affectedBy, rebuild } from '@/lib/factory';
+import { applyProfile, parseEntries } from '@/lib/profile';
 import { createFamily, getByPersonToken, getFamilyByOrgToken, registerToken, updateFamily } from '@/lib/store';
 import { BUDGETS, LIKES, MAX_MEMORY_CHARS, MAX_PEOPLE, type Budget, type Like } from '@/lib/types';
 
 export type FormState = { error?: string; ok?: string };
 
 export async function createFamilyAction(_prev: FormState, formData: FormData): Promise<FormState> {
-  const parsed = parseNames(String(formData.get('names') ?? ''));
+  const parsed = parseEntries(String(formData.get('names') ?? ''));
   if ('error' in parsed) return { error: parsed.error };
-  const family = newFamily(parsed.names);
+  const family = newFamily(parsed.entries.map((e) => e.name));
+  family.people.forEach((p, i) => applyProfile(family, p, parsed.entries[i].line));
   await createFamily(family);
+  await rebuild(family.id, family.people.map((p) => p.id), 'Invites built from your notes');
   redirect(`/o/${family.orgToken}`);
 }
 
@@ -79,25 +82,43 @@ export async function hideAction(orgToken: string): Promise<void> {
 export async function addPersonAction(orgToken: string, _prev: FormState, formData: FormData): Promise<FormState> {
   const family = await getFamilyByOrgToken(orgToken);
   if (!family) return { error: 'This organizer link is not valid.' };
-  const name = cleanName(String(formData.get('name') ?? ''));
+  const raw = String(formData.get('name') ?? '');
+  const colon = raw.indexOf(':');
+  const name = cleanName(colon === -1 ? raw : raw.slice(0, colon));
+  const line = colon === -1 ? '' : raw.slice(colon + 1).replace(/\s+/g, ' ').trim();
   if (!name) return { error: 'Type a name.' };
+  if (line.length > 400) return { error: 'Keep the line under 400 characters.' };
   if (family.people.length >= MAX_PEOPLE) return { error: `At most ${MAX_PEOPLE} people, please.` };
   const err = validateNameList([...family.people.map((p) => p.name), name]);
   if (err) return { error: err };
 
   let giverId = '';
+  let newId = '';
   await updateFamily(family.id, async (f) => {
     const person = makePerson(name, f.people.length);
     giverId = insertIntoCycle(f.people, person);
     f.people.push(person);
+    applyProfile(f, person, line);
+    newId = person.id;
     await registerToken(person.token, { familyId: f.id, kind: 'person', personId: person.id });
   });
 
   // Only the person who now gives to the newcomer has a new giftee; everyone else is untouched.
-  // The newcomer's own page is built once they answer.
-  await rebuild(family.id, [giverId], `${name} joined`);
+  // Without a line, the newcomer's own invite is built once they answer.
+  await rebuild(family.id, [giverId, newId], `${name} joined`);
   revalidatePath(`/o/${orgToken}`);
-  return { ok: `${name} is in. 1 page rebuilt; everyone else keeps theirs.` };
+  return { ok: `${name} is in. Only the invites their arrival touches were rebuilt; everyone else keeps theirs.` };
+}
+
+export async function rsvpAction(token: string): Promise<void> {
+  const found = await getByPersonToken(token);
+  if (!found) return;
+  await updateFamily(found.family.id, (f) => {
+    const me = f.people.find((p) => p.id === found.person.id);
+    if (me) me.rsvp = 'yes';
+  });
+  revalidatePath(`/p/${token}`);
+  revalidatePath(`/o/${found.family.orgToken}`);
 }
 
 export async function rebuildBlockedAction(orgToken: string): Promise<void> {

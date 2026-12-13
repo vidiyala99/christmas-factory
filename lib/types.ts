@@ -41,8 +41,14 @@ export type Person = {
   token: string;
   gifteeId: string;
   status: PersonStatus;
+  profile?: Profile;
   answers?: Answers;
   page?: Page;
+  /** Every station's checked output for this person, by station id. */
+  stations?: Record<string, StationResult>;
+  /** Station id the invite opens with. */
+  lead?: string;
+  rsvp?: 'yes';
   blockReasons?: string[];
   generator?: GeneratorKind;
   builtAt?: string;
@@ -62,4 +68,34 @@ export type Family = {
   people: Person[];
   memories: Memory[];
   lastRebuild?: RebuildLog;
+};
+
+export const DIETS = ['Vegetarian', 'Vegan', 'Gluten-free', 'Nut allergy', 'Dairy-free', 'Egg allergy'] as const;
+export type Diet = (typeof DIETS)[number];
+
+export const RELATIONS = ['Parent', 'Sibling', 'Child', 'Grandparent', 'Cousin', 'Partner', 'Aunt/Uncle', 'In-law', 'Friend'] as const;
+export type Relation = (typeof RELATIONS)[number];
+
+/** What the organizer knows about one person, parsed from their one line. */
+export type Profile = {
+  /** The organizer's line, verbatim (without the name). Every other field comes from it. */
+  line: string;
+  likes: Like[];
+  /** Free interests, lowercase: "baking", "anime", "football". */
+  interests: string[];
+  budget: Budget;
+  diet: Diet[];
+  relation?: Relation;
+  dish?: string;
+  memory?: string;
+};
+
+/** Memories the organizer wrote have this author id instead of a person id. */
+export const ORGANIZER_ID = 'organizer';
+
+export type StationResult = {
+  status: 'ready' | 'blocked';
+  output?: unknown;
+  reasons?: string[];
+  attempts: number;
 };
