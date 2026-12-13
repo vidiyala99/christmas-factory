@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildPage } from '../lib/factory';
+import { santa } from '../lib/stations/santa';
 import type { Family } from '../lib/types';
 
 // Made-up family. Cycle: Ada -> Bram -> Cleo -> Ada.
@@ -22,9 +23,9 @@ function family(): Family {
   };
 }
 
-describe('buildPage (template path, checker on every attempt)', () => {
+describe('buildPage (Santa template path, checker on every attempt)', () => {
   it('builds a ready page on the first attempt', async () => {
-    const r = await buildPage(family(), 'a');
+    const r = await buildPage(family(), 'a', [santa]);
     expect(r).toMatchObject({ status: 'ready', attempts: 1, generator: 'template' });
   });
 
@@ -32,7 +33,7 @@ describe('buildPage (template path, checker on every attempt)', () => {
     const f = family();
     // A memory that names another pair would leak it; the retry drops that card.
     f.memories[0].text = 'Ada and I built a snowman. Bram is Secret Santa for Cleo.';
-    const r = await buildPage(f, 'a');
+    const r = await buildPage(f, 'a', [santa]);
     expect(r).toMatchObject({ status: 'ready', attempts: 2 });
     expect(r?.page?.memories).toEqual([]);
   });
@@ -41,7 +42,7 @@ describe('buildPage (template path, checker on every attempt)', () => {
     const f = family();
     // Ada's giftee Bram typed Cleo's name as one of his words; it lands in a gift idea both times.
     f.people[1].answers!.words = 'Cleo';
-    const r = await buildPage(f, 'a');
+    const r = await buildPage(f, 'a', [santa]);
     expect(r?.status).toBe('blocked');
     expect(r?.attempts).toBe(2);
     expect(r?.page).toBeUndefined();
@@ -51,6 +52,6 @@ describe('buildPage (template path, checker on every attempt)', () => {
   it('waits when the giftee has not answered', async () => {
     const f = family();
     delete f.people[1].answers;
-    expect((await buildPage(f, 'a'))?.status).toBe('answered');
+    expect((await buildPage(f, 'a', [santa]))?.status).toBe('answered');
   });
 });
