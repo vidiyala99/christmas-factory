@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { approveAction, hideAction, rebuildBlockedAction } from '@/app/actions';
+import familyLinkStyles from '@/app/family-link.module.css';
 import { getFamilyByOrgToken, getFamilyClaim, storeKind } from '@/lib/store';
 import { hasGatewayCredentials } from '@/lib/generate';
 import { stationById } from '@/lib/stations';
@@ -102,7 +103,7 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                   <span className={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
                   {rebuilt.has(p.id) && <span className="badge rebuilt">rebuilt</span>}
                   {p.rsvp === 'yes' && <span className="badge rsvp">coming</span>}
-                  {claimed.has(p.id) && <span className="badge waiting">claimed</span>}
+                  {claimed.has(p.id) && <span className={`badge ${familyLinkStyles.claimedBadge}`}>claimed</span>}
                   {p.lead && stationById(p.lead) && (
                     <span className="badge lead">
                       opens with {stationById(p.lead)!.emoji} {stationById(p.lead)!.title}
@@ -116,7 +117,7 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                   <CopyLink path={`/p/${p.token}`} />
                   {claimed.has(p.id) && (
                     <form action={resetClaimAction.bind(null, orgToken, p.id)}>
-                      <button type="submit" className="btn small" aria-label={`Reset claim for ${p.name}`}>Reset claim</button>
+                      <button type="submit" className={`btn small ${familyLinkStyles.resetButton}`} aria-label={`Reset claim for ${p.name}`}>Reset claim</button>
                     </form>
                   )}
                 </div>

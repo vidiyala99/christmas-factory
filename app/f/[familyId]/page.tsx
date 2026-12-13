@@ -2,6 +2,7 @@ import { cookies } from 'next/headers';
 import { notFound, redirect } from 'next/navigation';
 import { familyLinkPeople, returningInvite } from '@/lib/family-link';
 import { getFamily } from '@/lib/store';
+import styles from '@/app/family-link.module.css';
 import { selectName } from './actions';
 
 export const dynamic = 'force-dynamic';
@@ -19,10 +20,13 @@ export default async function FamilyLinkPage({
 
   if (!family.approved) {
     return (
-      <section className="card festive">
-        <p className="eyebrow">Christmas Factory</p>
-        <h1>Invites are still being wrapped</h1>
-        <p>Check back here after the organizer approves them.</p>
+      <section className={styles.parcel}>
+        <div className={styles.wrapping} aria-hidden="true" />
+        <div className={styles.body}>
+          <p className={styles.kicker}>Christmas Factory · Family parcel</p>
+          <h1 className={styles.title}>Invites are still being <em>wrapped</em></h1>
+          <p className={styles.intro}>Check back here after the organizer approves them.</p>
+        </div>
       </section>
     );
   }
@@ -33,29 +37,41 @@ export default async function FamilyLinkPage({
   const people = await familyLinkPeople(family);
   const { taken } = await searchParams;
   return (
-    <>
-      <header className="hero">
-        <p className="eyebrow">Christmas Factory</p>
-        <h1>Find your Christmas invite <span aria-hidden="true">🎁</span></h1>
-        <p className="lede">Tap your name to open your invite. We&apos;ll remember you on this device.</p>
-      </header>
-      {taken === '1' && <p className="notice" role="status">That name has already been claimed on another device.</p>}
-      <section className="card festive" aria-label="Family names">
-        <form action={selectName.bind(null, familyId)}>
-          <ul className="people">
-            {people.map(({ id, name, taken }) => (
-              <li key={id} className="spread">
-                {taken ? (
-                  <><strong>{name}</strong><span className="badge waiting">Taken</span></>
-                ) : (
-                  <button className="btn primary" type="submit" name="personId" value={id}>{name}</button>
-                )}
-              </li>
-            ))}
-          </ul>
-        </form>
-      </section>
-      <p className="hint">Already claimed on another device? Ask your organizer to reset your name.</p>
-    </>
+    <article className={styles.parcel}>
+      <div className={styles.wrapping} aria-hidden="true" />
+      <div className={`${styles.body} ${styles.chooserBody}`}>
+        <header>
+          <p className={styles.kicker}>Christmas Factory · Family parcel</p>
+          <h1 className={styles.title}>Find your <em>Christmas invite</em></h1>
+          <p className={styles.intro}>Tap your name to open your invite. We&apos;ll remember you on this device.</p>
+        </header>
+        <section aria-labelledby="family-names">
+          {taken === '1' && (
+            <p className={styles.conflict} role="status">That name has already been claimed on another device.</p>
+          )}
+          <h2 id="family-names" className={styles.listHeading}>Name tags</h2>
+          <form action={selectName.bind(null, familyId)}>
+            <ul className={styles.names} role="list">
+              {people.map(({ id, name, taken }) => (
+                <li key={id}>
+                  {taken ? (
+                    <div className={styles.name}>
+                      <strong>{name}</strong>
+                      <span className={styles.stamp}>Taken</span>
+                    </div>
+                  ) : (
+                    <button className={styles.claim} type="submit" name="personId" value={id}>
+                      <span>{name}</span>
+                      <span className={styles.stamp} aria-hidden="true">Open →</span>
+                    </button>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </form>
+          <p className={styles.help}>Already claimed on another device? Ask your organizer to reset your name.</p>
+        </section>
+      </div>
+    </article>
   );
 }
