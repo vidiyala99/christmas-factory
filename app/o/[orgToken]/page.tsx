@@ -34,8 +34,8 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
 
   return (
     <>
-      <header className="hero">
-        <p className="eyebrow">Organizer view</p>
+      <header className="hero editorial-hero">
+        <p className="eyebrow">Christmas Factory · Organizer view</p>
         <h1>{family.people.length} people coming home</h1>
         <p className="lede">
           Send each person their own link. Pages stay hidden until you approve them. You can&apos;t see who drew whom
@@ -43,10 +43,11 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
         </p>
       </header>
 
-      <section className="card festive">
+      <section className="card festive packing-desk">
         <div className="spread">
           <div>
-            <strong>{family.approved ? 'Pages are revealed.' : 'Pages are hidden.'}</strong>
+            <p className="eyebrow">Dispatch desk</p>
+            <h2>{family.approved ? 'Pages are revealed.' : 'Pages are hidden.'}</h2>
             <p className="hint" style={{ margin: 0 }}>
               {counts.ready ?? 0} ready · {counts.answered ?? 0} answered · {counts.waiting ?? 0} waiting ·{' '}
               {counts.blocked ?? 0} blocked
@@ -77,14 +78,15 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
         </section>
       )}
 
-      <section className="card">
+      <section className="card organizer-card organizer-roster">
+        <p className="eyebrow">The guest list</p>
         <h2>Family</h2>
         <ul className="people">
           {family.people.map((p) => (
             <li key={p.id}>
               <div className="spread">
                 <div className="row">
-                  <strong>{p.name}</strong>
+                  <strong className="guest-name">{p.name}</strong>
                   <span className={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
                   {rebuilt.has(p.id) && <span className="badge rebuilt">rebuilt</span>}
                   {p.rsvp === 'yes' && <span className="badge rsvp">coming</span>}
@@ -129,7 +131,8 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
         )}
       </section>
 
-      <section className="card">
+      <section className="card organizer-card organizer-add">
+        <p className="eyebrow">One more parcel</p>
         <h2>Add someone</h2>
         <p className="hint">A late cousin? They slot into the draw and only one other page changes.</p>
         <AddPersonForm orgToken={orgToken} />

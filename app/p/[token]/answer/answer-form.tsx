@@ -15,8 +15,8 @@ export function AnswerForm({ token, others, initial }: Props) {
   const [memory, setMemory] = useState(initial.memory);
 
   return (
-    <form action={action} className="stack">
-      <fieldset className="card stack" style={{ margin: 0 }}>
+    <form action={action} className="stack answer-form">
+      <fieldset className="card stack">
         <legend className="label">1. What would you love?</legend>
         <div className="chips">
           {LIKES.map((like) => (
@@ -32,7 +32,7 @@ export function AnswerForm({ token, others, initial }: Props) {
         <input id="words" name="words" type="text" maxLength={40} defaultValue={initial.words} autoComplete="off" />
       </fieldset>
 
-      <fieldset className="card stack" style={{ margin: 0 }}>
+      <fieldset className="card stack">
         <legend className="label">2. Your budget per gift</legend>
         <div className="budgets">
           {BUDGETS.map((b) => (
@@ -44,17 +44,19 @@ export function AnswerForm({ token, others, initial }: Props) {
         </div>
       </fieldset>
 
-      <fieldset className="card stack" style={{ margin: 0 }}>
+      <fieldset className="card stack">
         <legend className="label">3. One memory with anyone in the family</legend>
         <textarea
           name="memory"
+          aria-label="Your family memory"
+          aria-describedby="memory-count"
           rows={4}
           maxLength={MAX_MEMORY_CHARS}
           value={memory}
           onChange={(e) => setMemory(e.target.value)}
           placeholder="The time we…"
         />
-        <p className="hint" style={{ margin: 0, textAlign: 'right' }}>
+        <p className="hint memory-count" id="memory-count">
           {memory.length}/{MAX_MEMORY_CHARS}
         </p>
         <label htmlFor="withId" className="hint">
