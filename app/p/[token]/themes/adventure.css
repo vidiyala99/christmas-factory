@@ -1,0 +1,105 @@
+/* Quest theme — a holiday adventure: night sky, star paper, sparkle burst.
+   Contract: DESIGN.md > Theme contract. Loaded once by unwrap-invite.tsx. */
+/* Contract v1 shared variables (tasks/TASK-1/theme-contract.md); --th-* are integrator extensions. */
+.invite[data-theme='adventure'] {
+  --red: #ffd873; --red-dark: #e5b84f;
+  --green: #44529e; --green-dark: #2c3a75;
+  --gold: #ffd873;
+  --cream: #0e1738; --tissue: #1d2a5e;
+  --ink: #e7e4f5; --muted: #b9c1e4; --line: #3d4c96;
+  --radius: 14px;
+}
+.invite[data-theme='adventure'] {
+  --th-accent: #ffd873;
+  --th-accent-2: #44529e;
+  --th-paper: #1d2a5e;
+  --th-paper-deep: #0e1738;
+  --th-ink: #e7e4f5;
+  --th-heading: #f6ecd4;
+  --th-muted: #b9c1e4;
+  --th-gift-rule: #3d4c96;
+  --th-heading-font: var(--display);
+  --th-radius: 14px;
+  --th-shadow: 0 0 0 1px color-mix(in srgb, var(--th-accent) 22%, transparent), 0 18px 40px -20px var(--th-paper-deep);
+  --dur: 520ms;
+}
+
+/* Quest hero: night-sky stage, star paper, violet ribbon, sparkle burst on tear. */
+.invite[data-theme='adventure'] .theme-motif { color: var(--th-accent); }
+.invite[data-theme='adventure'] .invite-stage {
+  background:
+    radial-gradient(circle, #ffffff 0 1px, transparent 1.6px) 0 0 / 27px 27px,
+    radial-gradient(circle, var(--th-accent) 0 1.4px, transparent 2px) 14px 19px / 43px 43px,
+    radial-gradient(ellipse at 50% 25%, #2c3a75, #131f4e 62%, #0b1434);
+}
+.invite[data-theme='adventure'] .parcel-half {
+  background:
+    radial-gradient(circle, var(--th-accent) 0 2.2px, transparent 2.8px) 0 0 / 34px 34px,
+    radial-gradient(circle, rgba(255, 255, 255, .9) 0 1.3px, transparent 1.9px) 17px 12px / 27px 27px,
+    linear-gradient(160deg, #2c3a75, #16224f 60%, #101a3f);
+}
+.invite[data-theme='adventure'] .parcel-ribbon-down { background: linear-gradient(90deg, #4b3aa8, #8f7bff 45%, #d9ccff 50%, #8f7bff 55%, #4b3aa8); }
+.invite[data-theme='adventure'] .parcel-ribbon-across { background: linear-gradient(#4b3aa8, #8f7bff 45%, #d9ccff 50%, #8f7bff 55%, #4b3aa8); }
+.invite[data-theme='adventure'] .parcel-inside {
+  color: #f3ead7;
+  background:
+    radial-gradient(circle at 50% 42%, color-mix(in srgb, var(--th-accent) 26%, transparent), transparent 55%),
+    radial-gradient(circle, #ffffff 0 1px, transparent 1.6px) 0 0 / 26px 26px,
+    radial-gradient(circle, var(--th-accent) 0 1.4px, transparent 2px) 13px 18px / 39px 39px,
+    linear-gradient(165deg, var(--th-paper), var(--th-paper-deep));
+  box-shadow: inset 0 0 0 8px #26346e, inset 0 20px 40px rgba(0, 0, 0, .4), 0 24px 52px -26px #000;
+}
+.invite[data-theme='adventure'] .parcel-inside .eyebrow { color: var(--th-accent); }
+.invite[data-theme='adventure'] .parcel-inside h1 { color: var(--th-heading); }
+.invite[data-theme='adventure'] .parcel-inside h1 em { color: var(--th-accent); }
+.invite[data-theme='adventure'] .parcel-inside p:last-child { color: #c9cfe8; }
+.invite[data-theme='adventure'] .invite-kicker { color: var(--th-accent-2); }
+.invite[data-theme='adventure'] .invite-station > h2 { color: var(--th-heading); }
+
+/* Quest body: log entries on the night sky with gold rules. */
+.invite[data-theme='adventure'] .invite-station {
+  padding: clamp(24px, 4.5vw, 42px) clamp(22px, 5vw, 46px);
+  color: var(--th-ink);
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, .4) 0 1px, transparent 1.6px) 0 0 / 34px 34px,
+    linear-gradient(165deg, var(--th-paper), var(--th-paper-deep));
+  border: 1px solid var(--th-accent-2);
+  border-radius: var(--th-radius);
+  box-shadow: var(--th-shadow);
+}
+.invite[data-theme='adventure'] .invite-station h3 { color: var(--th-heading); }
+.invite[data-theme='adventure'] .invite-station .hint,
+.invite[data-theme='adventure'] .invite-station .cite { color: var(--th-muted); }
+.invite[data-theme='adventure'] .invite-kicker span { color: var(--th-accent); }
+.invite[data-theme='adventure'] .invite-kicker::after { background: var(--th-accent-2); }
+.invite[data-theme='adventure'] .price { color: var(--th-accent); }
+.invite[data-theme='adventure'] .gift { border-bottom-color: var(--th-gift-rule); }
+.invite[data-theme='adventure'] .invite-station .station-link { color: var(--th-accent); }
+.invite[data-theme='adventure'] .invite-rsvp { background: linear-gradient(165deg, var(--th-paper), var(--th-paper-deep)); border-color: var(--th-accent-2); border-top-color: var(--th-accent); color: var(--th-ink); }
+.invite[data-theme='adventure'] .invite-rsvp h2 { color: var(--th-accent); }
+.invite[data-theme='adventure'] .invite-rsvp .eyebrow { color: var(--th-accent); }
+.invite[data-theme='adventure'] .invite-rsvp .ok { color: var(--th-accent); }
+.invite[data-theme='adventure'] .invite-rsvp .btn.primary { background: var(--th-accent); border-color: var(--th-accent); color: #131f4e; }
+
+/* The sparkle burst only exists in the quest theme. */
+.parcel-burst {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 15% 25%, #ffd873 0 5px, transparent 6px),
+    radial-gradient(circle at 85% 30%, #ffffff 0 4px, transparent 5px),
+    radial-gradient(circle at 20% 80%, #ffffff 0 4px, transparent 5px),
+    radial-gradient(circle at 80% 75%, #ffd873 0 5px, transparent 6px),
+    radial-gradient(circle, transparent 52%, rgba(255, 216, 115, .8) 55%, transparent 60%);
+}
+.invite[data-theme='adventure'] [data-parcel-stage='opening'] .parcel-burst { animation: burst .9s ease-out .35s; }
+@keyframes burst {
+  0% { opacity: 0; transform: scale(.6) rotate(-6deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.35) rotate(10deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invite[data-theme='adventure'] [data-parcel-stage='opening'] .parcel-burst { animation: none; }
+}

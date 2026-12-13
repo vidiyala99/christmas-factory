@@ -1,0 +1,22 @@
+/* Parcel theme — the deliberate fallback: the shared family palette, no personal overrides.
+   Contract: DESIGN.md > Theme contract. Loaded once by unwrap-invite.tsx. */
+/* Contract v1 shared variables (tasks/TASK-1/theme-contract.md); --th-* are integrator extensions. */
+.invite[data-theme='parcel'] {
+  --red: #a3172b; --red-dark: #7f1022;
+  --green: #1d4a37; --green-dark: #10291f;
+  --gold: #d6a73e;
+  --cream: #fbf5ea; --tissue: #f5ead7;
+  --ink: #2b1b15; --muted: #5f4a3e; --line: #dfd1bf;
+  --radius: 10px;
+}
+.invite[data-theme='parcel'] {
+  --th-accent: var(--red);
+  --th-accent-2: var(--green);
+  --th-paper: var(--tissue);
+  --th-ink: var(--ink);
+  --th-heading: var(--red-dark);
+  --th-heading-font: var(--display);
+  --th-radius: var(--radius);
+  --th-shadow: 0 1px 2px rgba(0, 0, 0, .04);
+  --dur: 400ms;
+}

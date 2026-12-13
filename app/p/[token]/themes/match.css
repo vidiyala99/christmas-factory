@@ -1,0 +1,164 @@
+/* Match-day theme — a festive ticket: pitch stage, scarf-stripe paper, punched ticket stubs.
+   Contract: DESIGN.md > Theme contract. Loaded once by unwrap-invite.tsx. */
+/* Contract v1 shared variables (tasks/TASK-1/theme-contract.md); --th-* are integrator extensions. */
+.invite[data-theme='match'] {
+  --red: #a3172b; --red-dark: #7f1022;
+  --green: #14532f; --green-dark: #0e3d23;
+  --gold: #d6a73e;
+  --cream: #fbf5ea; --tissue: #fdf6e7;
+  --ink: #2b1b15; --muted: #5f4a3e; --line: #dfd1bf;
+  --radius: 12px;
+}
+.invite[data-theme='match'] {
+  --th-accent: #a3172b;
+  --th-accent-2: #14532f;
+  --th-accent-2-deep: #0e3d23;
+  --th-paper: #fdf6e7;
+  --th-ink: var(--ink);
+  --th-heading: var(--red-dark);
+  --th-on-dark: #f6e7c8;
+  --th-ok: #9be0b4;
+  --th-heading-font: var(--body);
+  --th-radius: 12px;
+  --th-shadow: 0 14px 28px -16px color-mix(in srgb, var(--th-accent-2-deep) 45%, transparent);
+  --dur: 340ms;
+}
+
+/* Match hero: pitch stage, scarf paper, perforation tear, ticket tag, no bow. */
+.invite[data-theme='match'] .theme-motif { color: var(--th-accent-2); }
+.invite[data-theme='match'] .invite-stage {
+  background:
+    radial-gradient(circle at 50% 62%, transparent 96px, rgba(255, 255, 255, .5) 96px 99px, transparent 99px),
+    linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .35)) 50% 62% / 100% 3px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 90px, transparent 90px 180px),
+    radial-gradient(ellipse at 50% 30%, #2e7d4f, var(--th-accent-2) 65%, var(--th-accent-2-deep));
+}
+.invite[data-theme='match'] .parcel-half {
+  background:
+    linear-gradient(104deg, rgba(255, 255, 255, .14), transparent 35%, transparent 65%, rgba(0, 0, 0, .18)),
+    repeating-linear-gradient(0deg, var(--th-accent) 0 30px, var(--th-on-dark) 30px 40px, var(--th-accent) 40px 70px, var(--th-accent-2-deep) 70px 78px);
+}
+.invite[data-theme='match'] .parcel-ribbon, .invite[data-theme='match'] .parcel-bow { display: none; }
+.invite[data-theme='match'] .parcel-paper::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 14px;
+  background: repeating-linear-gradient(90deg, var(--th-on-dark) 0 6px, transparent 6px 12px);
+}
+.invite[data-theme='match'] .parcel-paper::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  bottom: 6px;
+  left: 50%;
+  border-left: 3px dashed rgba(251, 241, 223, .85);
+}
+.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-paper::before,
+.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-paper::after {
+  opacity: 0;
+  transition: opacity .25s;
+}
+.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-half-left { transform: translate(-32%, 82%) rotate(-9deg); }
+.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-half-right { transform: translate(32%, 82%) rotate(9deg); }
+.invite[data-theme='match'] .parcel-tag {
+  font: 800 clamp(.95rem, 3vw, 1.3rem)/1.2 var(--body);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  clip-path: none;
+  border-radius: 6px;
+  border-left: 10px solid var(--th-accent);
+  padding: 10px 14px 10px 16px;
+}
+.invite[data-theme='match'] .parcel-tag::before { left: auto; right: 8px; background: var(--th-accent-2); }
+.invite[data-theme='match'] .parcel-tag small { color: var(--th-accent-2); letter-spacing: .2em; }
+.invite[data-theme='match'] .parcel-inside {
+  background: var(--th-paper);
+  box-shadow: inset 0 0 0 4px var(--th-paper), inset 0 0 0 6px var(--th-accent), 0 24px 52px -26px #0008;
+}
+.invite[data-theme='match'] .parcel-inside::before,
+.invite[data-theme='match'] .parcel-inside::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  width: 34px;
+  height: 34px;
+  margin-top: -17px;
+  border-radius: 50%;
+  background: #123f2a;
+}
+.invite[data-theme='match'] .parcel-inside::before { left: -17px; }
+.invite[data-theme='match'] .parcel-inside::after { right: -17px; }
+.invite[data-theme='match'] .parcel-inside .eyebrow { color: var(--th-accent-2); }
+.invite[data-theme='match'] .parcel-inside h1 {
+  font-family: var(--body);
+  font-weight: 800;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1.05;
+}
+.invite[data-theme='match'] .parcel-inside h1 em { font-style: normal; color: var(--th-accent); font-size: 1.3em; }
+
+/* Match body: ticket stubs with punched notches, scoreboard numbers, scarf-stripe rules. */
+.invite[data-theme='match'] .invite-kicker { color: var(--th-accent-2); }
+.invite[data-theme='match'] .invite-station > h2 {
+  font-family: var(--th-heading-font);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-size: clamp(1.35rem, 4.5vw, 2.1rem);
+}
+.invite[data-theme='match'] .invite-station {
+  position: relative;
+  padding: clamp(28px, 4.5vw, 44px) clamp(24px, 5vw, 48px);
+  background: var(--th-paper);
+  border-radius: var(--th-radius);
+  box-shadow: var(--th-shadow);
+  -webkit-mask:
+    radial-gradient(circle 13px at 0 50%, transparent 97%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle 13px at 0 50%, transparent 97%, #000) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle 13px at 100% 50%, transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
+}
+.invite[data-theme='match'] .invite-station::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 18px;
+  right: 18px;
+  border-top: 2px dashed color-mix(in srgb, var(--th-accent-2) 30%, transparent);
+}
+.invite[data-theme='match'] .invite-kicker span {
+  background: var(--th-accent-2);
+  color: var(--th-on-dark);
+  padding: 1px 10px;
+  border-radius: 4px;
+  font: 800 1.1rem var(--body);
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+.invite[data-theme='match'] .invite-kicker::after {
+  height: 5px;
+  border-radius: 3px;
+  background: repeating-linear-gradient(90deg, var(--th-accent) 0 14px, var(--th-on-dark) 14px 20px);
+  opacity: .85;
+}
+.invite[data-theme='match'] .invite-station .giftee { background: var(--th-accent-2); border: 0; border-top: 3px solid var(--th-accent); color: var(--th-on-dark); }
+.invite[data-theme='match'] .invite-station .giftee .name {
+  color: #fff;
+  font-family: var(--body);
+  font-style: normal;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+}
+.invite[data-theme='match'] .invite-station .giftee p { opacity: .85; }
+.invite[data-theme='match'] .invite-rsvp { background: var(--th-accent-2); border-color: var(--th-accent-2-deep); border-top-color: var(--th-accent); color: var(--th-on-dark); }
+.invite[data-theme='match'] .invite-rsvp h2 { color: #fff; font-family: var(--th-heading-font); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
+.invite[data-theme='match'] .invite-rsvp .eyebrow { color: var(--th-on-dark); }
+.invite[data-theme='match'] .invite-rsvp .btn.primary { background: var(--th-accent); border-color: var(--th-accent); border-radius: var(--th-radius); text-transform: uppercase; letter-spacing: .05em; }
+.invite[data-theme='match'] .invite-rsvp .ok { color: var(--th-ok); }

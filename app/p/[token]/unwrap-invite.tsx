@@ -2,6 +2,10 @@
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
 import { ParcelPaper } from '@/app/parcel-paper';
+import './themes/recipe.css';
+import './themes/match.css';
+import './themes/adventure.css';
+import './themes/parcel.css';
 import type { InviteTheme } from './theme';
 
 const TEAR_DURATION = 1000;

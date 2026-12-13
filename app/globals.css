@@ -10,6 +10,9 @@
   --muted: #5f4a3e;
   --line: #dfd1bf;
   --radius: 10px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+  --dur: 320ms;
+  --stagger: 60ms;
   --display: var(--font-display), Georgia, serif;
   --body: var(--font-body), system-ui, sans-serif;
   --hand: var(--font-hand), 'Segoe Print', Georgia, serif;
@@ -109,7 +112,7 @@ textarea:focus, input:focus, select:focus { outline: 3px solid rgba(140, 29, 29,
 .btn.primary:hover { background: var(--red-dark); }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: scale(.97); }
-.btn { transition: transform .15s cubic-bezier(.23, 1, .32, 1), background .15s ease; }
+.btn { transition: transform .15s var(--ease-out), background .15s ease; }
 ::selection { background: var(--red); color: var(--cream); }
 .btn.small { padding: 6px 12px; min-height: 36px; font-size: 0.9rem; }
 .btn.green { border-color: var(--green); background: var(--green); color: #fff; }
@@ -313,10 +316,10 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .station-detail { padding-top: 0; }
 .preview-station { padding-block: clamp(24px, 5vw, 42px); }
 .preview-station + .preview-station { border-top: 1px solid var(--line); }
-.station-reveal { animation: lift-tissue .4s both; }
-.station-reveal:nth-child(2) { animation-delay: 100ms; }
-.station-reveal:nth-child(3) { animation-delay: 160ms; }
-.station-reveal:nth-child(n+4) { animation-delay: 220ms; }
+.station-reveal { animation: lift-tissue var(--dur) both; }
+.station-reveal:nth-child(2) { animation-delay: calc(var(--stagger) * 2); }
+.station-reveal:nth-child(3) { animation-delay: calc(var(--stagger) * 3); }
+.station-reveal:nth-child(n+4) { animation-delay: calc(var(--stagger) * 4); }
 @keyframes lift-tissue { from { opacity: 0; transform: translateY(12px); } }
 
 .sr-only {
@@ -345,199 +348,15 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
   .parcel-half, .parcel-ribbon, .parcel-bow, .parcel-tag { transition: none; }
 }
 
-/* ---------- Per-person invite themes ---------- */
+/* ---------- Per-person invite themes ----------
+   Per-theme rules live in app/p/[token]/themes/<id>.css (recipe, match, quest, parcel),
+   imported once by unwrap-invite.tsx. Only shared structure stays here. */
 .theme-motif { width: 56px; height: 56px; margin-bottom: 16px; color: var(--red); }
-.invite[data-theme='match'] .theme-motif { color: #14532f; }
-.invite[data-theme='adventure'] .theme-motif { color: #ffd873; }
 
-/* Recipe: a Christmas recipe book — gingham paper, baker's twine, a ruled index card. */
-.invite[data-theme='recipe'] .invite-stage {
-  color: var(--ink);
-  background:
-    repeating-linear-gradient(0deg, rgba(163, 23, 43, .06) 0 2px, transparent 2px 26px),
-    repeating-linear-gradient(90deg, rgba(163, 23, 43, .06) 0 2px, transparent 2px 26px),
-    #f6ecd9;
-}
-.invite[data-theme='recipe'] .invite-stage > .eyebrow { color: var(--red); }
-.invite[data-theme='recipe'] .parcel-half {
-  background:
-    repeating-linear-gradient(0deg, rgba(163, 23, 43, .55) 0 22px, transparent 22px 44px),
-    repeating-linear-gradient(90deg, rgba(163, 23, 43, .55) 0 22px, transparent 22px 44px),
-    #fbf1df;
-}
-.invite[data-theme='recipe'] .parcel-ribbon-down {
-  inset: 0 47%;
-  background: repeating-linear-gradient(45deg, #b31d34 0 5px, #fbf1df 5px 10px);
-}
-.invite[data-theme='recipe'] .parcel-ribbon-across {
-  inset: 57% 0 39%;
-  background: repeating-linear-gradient(-45deg, #b31d34 0 5px, #fbf1df 5px 10px);
-}
-.invite[data-theme='recipe'] .parcel-tag {
-  background:
-    repeating-linear-gradient(#fff 0 22px, #cfe0ef 22px 23px),
-    linear-gradient(90deg, transparent 0 26px, rgba(163, 23, 43, .5) 26px 28px, transparent 28px),
-    #fff;
-  clip-path: none;
-  border-radius: 4px;
-  padding-left: 36px;
-}
-.invite[data-theme='recipe'] .parcel-tag::before { display: none; }
-.invite[data-theme='recipe'] .parcel-inside {
-  justify-items: start;
-  text-align: left;
-  padding-left: clamp(48px, 10%, 72px);
-  background:
-    repeating-linear-gradient(#fffdf6 0 30px, #d7e3ef 30px 31px),
-    linear-gradient(90deg, transparent 0 40px, rgba(163, 23, 43, .45) 40px 42px, transparent 42px),
-    #fffdf6;
-}
-.invite[data-theme='recipe'] .parcel-inside p:last-child {
-  font-family: var(--hand);
-  font-size: 1.3rem;
-  color: #7a5b3a;
-}
-.invite[data-theme='recipe'] .parcel-next { color: var(--red); }
-.invite[data-theme='recipe'] .btn.parcel-cta { border-color: var(--red); }
-.invite[data-theme='recipe'] .invite-station > h2 { font-style: italic; }
-
-/* Match day: a festive ticket — pitch, scarf stripes, perforation, no bow. */
-.invite[data-theme='match'] .invite-stage {
-  background:
-    radial-gradient(circle at 50% 62%, transparent 96px, rgba(255, 255, 255, .5) 96px 99px, transparent 99px),
-    linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .35)) 50% 62% / 100% 3px no-repeat,
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, .05) 0 90px, transparent 90px 180px),
-    radial-gradient(ellipse at 50% 30%, #2e7d4f, #14532f 65%, #0e3d23);
-}
-.invite[data-theme='match'] .parcel-half {
-  background:
-    linear-gradient(104deg, rgba(255, 255, 255, .14), transparent 35%, transparent 65%, rgba(0, 0, 0, .18)),
-    repeating-linear-gradient(0deg, #a3172b 0 30px, #f6e7c8 30px 40px, #a3172b 40px 70px, #0e3d23 70px 78px);
-}
-.invite[data-theme='match'] .parcel-ribbon, .invite[data-theme='match'] .parcel-bow { display: none; }
-.invite[data-theme='match'] .parcel-paper::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -2px;
-  height: 14px;
-  background: repeating-linear-gradient(90deg, #f6e7c8 0 6px, transparent 6px 12px);
-}
-.invite[data-theme='match'] .parcel-paper::after {
-  content: '';
-  position: absolute;
-  top: 6px;
-  bottom: 6px;
-  left: 50%;
-  border-left: 3px dashed rgba(251, 241, 223, .85);
-}
-.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-paper::before,
-.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-paper::after {
-  opacity: 0;
-  transition: opacity .25s;
-}
-.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-half-left { transform: translate(-32%, 82%) rotate(-9deg); }
-.invite[data-theme='match'] [data-parcel-stage='opening'] .parcel-half-right { transform: translate(32%, 82%) rotate(9deg); }
-.invite[data-theme='match'] .parcel-tag {
-  font: 800 clamp(.95rem, 3vw, 1.3rem)/1.2 var(--body);
-  text-transform: uppercase;
-  letter-spacing: .08em;
-  clip-path: none;
-  border-radius: 6px;
-  border-left: 10px solid var(--red);
-  padding: 10px 14px 10px 16px;
-}
-.invite[data-theme='match'] .parcel-tag::before { left: auto; right: 8px; background: #14532f; }
-.invite[data-theme='match'] .parcel-tag small { color: #14532f; letter-spacing: .2em; }
-.invite[data-theme='match'] .parcel-inside {
-  background: #fdf6e7;
-  box-shadow: inset 0 0 0 4px #fdf6e7, inset 0 0 0 6px #a3172b, 0 24px 52px -26px #0008;
-}
-.invite[data-theme='match'] .parcel-inside::before,
-.invite[data-theme='match'] .parcel-inside::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 34px;
-  height: 34px;
-  margin-top: -17px;
-  border-radius: 50%;
-  background: #123f2a;
-}
-.invite[data-theme='match'] .parcel-inside::before { left: -17px; }
-.invite[data-theme='match'] .parcel-inside::after { right: -17px; }
-.invite[data-theme='match'] .parcel-inside .eyebrow { color: #14532f; }
-.invite[data-theme='match'] .parcel-inside h1 {
-  font-family: var(--body);
-  font-weight: 800;
-  font-style: normal;
-  text-transform: uppercase;
-  letter-spacing: .04em;
-  line-height: 1.05;
-}
-.invite[data-theme='match'] .parcel-inside h1 em { font-style: normal; color: var(--red); font-size: 1.3em; }
-.invite[data-theme='match'] .invite-kicker { color: #14532f; }
-.invite[data-theme='match'] .invite-station > h2 {
-  font-family: var(--body);
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .05em;
-  font-size: clamp(1.35rem, 4.5vw, 2.1rem);
-}
-
-/* Adventure: an illustrated holiday quest — night sky, star paper, violet ribbon, sparkle burst. */
-.invite[data-theme='adventure'] .invite-stage {
-  background:
-    radial-gradient(circle, #ffffff 0 1px, transparent 1.6px) 0 0 / 27px 27px,
-    radial-gradient(circle, #ffd873 0 1.4px, transparent 2px) 14px 19px / 43px 43px,
-    radial-gradient(ellipse at 50% 25%, #2c3a75, #131f4e 62%, #0b1434);
-}
-.invite[data-theme='adventure'] .parcel-half {
-  background:
-    radial-gradient(circle, #ffd873 0 2.2px, transparent 2.8px) 0 0 / 34px 34px,
-    radial-gradient(circle, rgba(255, 255, 255, .9) 0 1.3px, transparent 1.9px) 17px 12px / 27px 27px,
-    linear-gradient(160deg, #2c3a75, #16224f 60%, #101a3f);
-}
-.invite[data-theme='adventure'] .parcel-ribbon-down { background: linear-gradient(90deg, #4b3aa8, #8f7bff 45%, #d9ccff 50%, #8f7bff 55%, #4b3aa8); }
-.invite[data-theme='adventure'] .parcel-ribbon-across { background: linear-gradient(#4b3aa8, #8f7bff 45%, #d9ccff 50%, #8f7bff 55%, #4b3aa8); }
-.invite[data-theme='adventure'] .parcel-inside {
-  color: #f3ead7;
-  background:
-    radial-gradient(circle at 50% 42%, rgba(255, 216, 115, .26), transparent 55%),
-    radial-gradient(circle, #ffffff 0 1px, transparent 1.6px) 0 0 / 26px 26px,
-    radial-gradient(circle, #ffd873 0 1.4px, transparent 2px) 13px 18px / 39px 39px,
-    linear-gradient(165deg, #1d2a5e, #0e1738);
-  box-shadow: inset 0 0 0 8px #26346e, inset 0 20px 40px rgba(0, 0, 0, .4), 0 24px 52px -26px #000;
-}
-.invite[data-theme='adventure'] .parcel-inside .eyebrow { color: #ffd873; }
-.invite[data-theme='adventure'] .parcel-inside h1 { color: #f6ecd4; }
-.invite[data-theme='adventure'] .parcel-inside h1 em { color: #ffd873; }
-.invite[data-theme='adventure'] .parcel-inside p:last-child { color: #c9cfe8; }
-.invite[data-theme='adventure'] .invite-kicker { color: #3b4fa0; }
-.invite[data-theme='adventure'] .invite-station > h2 { color: #232f66; }
-.parcel-burst {
-  position: absolute;
-  inset: -18%;
-  pointer-events: none;
-  opacity: 0;
-  background:
-    radial-gradient(circle at 15% 25%, #ffd873 0 5px, transparent 6px),
-    radial-gradient(circle at 85% 30%, #ffffff 0 4px, transparent 5px),
-    radial-gradient(circle at 20% 80%, #ffffff 0 4px, transparent 5px),
-    radial-gradient(circle at 80% 75%, #ffd873 0 5px, transparent 6px),
-    radial-gradient(circle, transparent 52%, rgba(255, 216, 115, .8) 55%, transparent 60%);
-}
-.invite[data-theme='adventure'] [data-parcel-stage='opening'] .parcel-burst { animation: burst .9s ease-out .35s; }
-@keyframes burst {
-  0% { opacity: 0; transform: scale(.6) rotate(-6deg); }
-  25% { opacity: 1; }
-  100% { opacity: 0; transform: scale(1.35) rotate(10deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .invite[data-theme='adventure'] [data-parcel-stage='opening'] .parcel-burst { animation: none; }
-}
-
+/* Card-shaped themes replace the hairline divider with their own divider. */
+.invite[data-theme='recipe'] .station-slot + .station-slot,
+.invite[data-theme='match'] .station-slot + .station-slot,
+.invite[data-theme='quest'] .station-slot + .station-slot { border-top: 0; margin-top: 34px; }
 
 /* ---------- Invite body composition: main column + sticky aside ---------- */
 .invite-grid { display: grid; gap: 30px; }
@@ -567,160 +386,3 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .family-strip li .in { color: #f2d98d; font-weight: 700; }
 .family-strip li .waiting { color: rgba(246, 231, 200, .75); }
 .family-strip li .in, .family-strip li .waiting { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; white-space: nowrap; }
-
-/* ---------- Theme tokens: one set per personal theme (normative source: DESIGN.md) ---------- */
-.invite[data-theme='recipe'] {
-  --th-accent: #b31d34;
-  --th-accent-2: #1d4a37;
-  --th-paper: #fffdf6;
-  --th-rule: #d7e3ef;
-  --th-margin: rgba(163, 23, 43, .35);
-  --th-twine: #fbf1df;
-  --th-ink: var(--ink);
-  --th-heading: var(--red-dark);
-}
-.invite[data-theme='match'] {
-  --th-accent: #a3172b;
-  --th-accent-2: #14532f;
-  --th-accent-2-deep: #0e3d23;
-  --th-paper: #fdf6e7;
-  --th-ink: var(--ink);
-  --th-on-dark: #f6e7c8;
-  --th-ok: #9be0b4;
-}
-.invite[data-theme='adventure'] {
-  --th-accent: #ffd873;
-  --th-accent-2: #44529e;
-  --th-paper: #1d2a5e;
-  --th-paper-deep: #0e1738;
-  --th-ink: #e7e4f5;
-  --th-heading: #f6ecd4;
-  --th-muted: #b9c1e4;
-  --th-gift-rule: #3d4c96;
-}
-
-/* ---------- Themed invite bodies ---------- */
-.invite[data-theme='recipe'] .station-slot + .station-slot,
-.invite[data-theme='match'] .station-slot + .station-slot,
-.invite[data-theme='adventure'] .station-slot + .station-slot { border-top: 0; margin-top: 34px; }
-
-/* Recipe body: ruled index cards, stamped labels, twine dividers. */
-.invite[data-theme='recipe'] .station-slot + .station-slot { position: relative; }
-.invite[data-theme='recipe'] .station-slot + .station-slot::before {
-  content: '';
-  position: absolute;
-  top: -21px;
-  left: 10%;
-  right: 10%;
-  height: 5px;
-  border-radius: 3px;
-  background: repeating-linear-gradient(45deg, var(--th-accent) 0 4px, var(--th-twine) 4px 8px);
-  opacity: .75;
-}
-.invite[data-theme='recipe'] .invite-station {
-  position: relative;
-  margin-top: 10px;
-  padding: clamp(22px, 4vw, 38px) clamp(18px, 4vw, 34px) clamp(22px, 4vw, 38px) clamp(48px, 9%, 70px);
-  background:
-    repeating-linear-gradient(rgba(255, 253, 246, 0) 0 29px, var(--th-rule) 29px 30px),
-    var(--th-paper);
-  border: 1px solid #e6d8ba;
-  border-radius: 6px;
-  box-shadow: 0 12px 26px -16px rgba(90, 45, 10, .3);
-}
-.invite[data-theme='recipe'] .invite-station::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: clamp(28px, 6%, 44px);
-  width: 2px;
-  background: var(--th-margin);
-}
-.invite[data-theme='recipe'] .invite-station > h2 { font-family: var(--hand); font-style: normal; font-weight: 700; color: var(--th-heading); }
-.invite[data-theme='recipe'] .invite-kicker { color: var(--th-accent-2); }
-.invite[data-theme='recipe'] .invite-kicker span { color: var(--th-accent); }
-.invite[data-theme='recipe'] .invite-kicker p { border: 1.5px solid currentColor; border-radius: 3px; padding: 2px 8px; transform: rotate(-1.2deg); }
-.invite[data-theme='recipe'] .price { color: var(--th-accent); }
-.invite[data-theme='recipe'] .invite-rsvp {
-  background: repeating-linear-gradient(rgba(255, 253, 246, 0) 0 29px, var(--th-rule) 29px 30px), var(--th-paper);
-  border-color: #e6d8ba;
-}
-.invite[data-theme='recipe'] .invite-rsvp .btn.primary { border-radius: 6px; }
-
-/* Match body: ticket stubs with punched notches, scoreboard numbers, scarf-stripe rules. */
-.invite[data-theme='match'] .invite-station {
-  position: relative;
-  padding: clamp(28px, 4.5vw, 44px) clamp(24px, 5vw, 48px);
-  background: var(--th-paper);
-  border-radius: 12px;
-  box-shadow: 0 14px 28px -16px color-mix(in srgb, var(--th-accent-2-deep) 45%, transparent);
-  -webkit-mask:
-    radial-gradient(circle 13px at 0 50%, transparent 97%, #000) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle 13px at 100% 50%, transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
-  mask:
-    radial-gradient(circle 13px at 0 50%, transparent 97%, #000) 0 0 / 51% 100% no-repeat,
-    radial-gradient(circle 13px at 100% 50%, transparent 97%, #000) 100% 0 / 51% 100% no-repeat;
-}
-.invite[data-theme='match'] .invite-station::before {
-  content: '';
-  position: absolute;
-  top: 12px;
-  left: 18px;
-  right: 18px;
-  border-top: 2px dashed color-mix(in srgb, var(--th-accent-2) 30%, transparent);
-}
-.invite[data-theme='match'] .invite-kicker span {
-  background: var(--th-accent-2);
-  color: var(--th-on-dark);
-  padding: 1px 10px;
-  border-radius: 4px;
-  font: 800 1.1rem var(--body);
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-}
-.invite[data-theme='match'] .invite-kicker::after {
-  height: 5px;
-  border-radius: 3px;
-  background: repeating-linear-gradient(90deg, var(--th-accent) 0 14px, var(--th-on-dark) 14px 20px);
-  opacity: .85;
-}
-.invite[data-theme='match'] .invite-station .giftee { background: var(--th-accent-2); border: 0; border-top: 3px solid var(--th-accent); color: var(--th-on-dark); }
-.invite[data-theme='match'] .invite-station .giftee .name {
-  color: #fff;
-  font-family: var(--body);
-  font-style: normal;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-}
-.invite[data-theme='match'] .invite-station .giftee p { opacity: .85; }
-.invite[data-theme='match'] .invite-rsvp { background: var(--th-accent-2); border-color: var(--th-accent-2-deep); border-top-color: var(--th-accent); color: var(--th-on-dark); }
-.invite[data-theme='match'] .invite-rsvp h2 { color: #fff; font-family: var(--body); font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }
-.invite[data-theme='match'] .invite-rsvp .eyebrow { color: var(--th-on-dark); }
-.invite[data-theme='match'] .invite-rsvp .btn.primary { background: var(--th-accent); border-color: var(--th-accent); border-radius: 6px; text-transform: uppercase; letter-spacing: .05em; }
-.invite[data-theme='match'] .invite-rsvp .ok { color: var(--th-ok); }
-
-/* Adventure body: quest-log entries on the night sky with gold rules. */
-.invite[data-theme='adventure'] .invite-station {
-  padding: clamp(24px, 4.5vw, 42px) clamp(22px, 5vw, 46px);
-  color: var(--th-ink);
-  background:
-    radial-gradient(circle, rgba(255, 255, 255, .4) 0 1px, transparent 1.6px) 0 0 / 34px 34px,
-    linear-gradient(165deg, var(--th-paper), var(--th-paper-deep));
-  border: 1px solid var(--th-accent-2);
-  border-radius: 14px;
-  box-shadow: 0 0 0 1px color-mix(in srgb, var(--th-accent) 22%, transparent), 0 18px 40px -20px var(--th-paper-deep);
-}
-.invite[data-theme='adventure'] .invite-station h3 { color: var(--th-heading); }
-.invite[data-theme='adventure'] .invite-station .hint,
-.invite[data-theme='adventure'] .invite-station .cite { color: var(--th-muted); }
-.invite[data-theme='adventure'] .invite-kicker span { color: var(--th-accent); }
-.invite[data-theme='adventure'] .invite-kicker::after { background: var(--th-accent-2); }
-.invite[data-theme='adventure'] .price { color: var(--th-accent); }
-.invite[data-theme='adventure'] .gift { border-bottom-color: var(--th-gift-rule); }
-.invite[data-theme='adventure'] .invite-station .station-link { color: var(--th-accent); }
-.invite[data-theme='adventure'] .invite-rsvp { background: linear-gradient(165deg, var(--th-paper), var(--th-paper-deep)); border-color: var(--th-accent-2); border-top-color: var(--th-accent); color: var(--th-ink); }
-.invite[data-theme='adventure'] .invite-rsvp h2 { color: var(--th-accent); }
-.invite[data-theme='adventure'] .invite-rsvp .eyebrow { color: var(--th-accent); }
-.invite[data-theme='adventure'] .invite-rsvp .ok { color: var(--th-accent); }

@@ -1,28 +1,23 @@
-import type { Like, Person } from '../../../lib/types';
+import { interestsOf } from '../../../lib/lead';
+import type { Family, Person } from '../../../lib/types';
 
 export type InviteTheme = 'recipe' | 'match' | 'adventure' | 'parcel';
 
 /**
- * Picks the invite's visual theme from interests and likes the organizer recorded in the
- * person's line. Nothing is inferred beyond keyword matches on that recorded text; anyone
- * without a match gets the classic wrapped parcel.
+ * Picks the invite's visual theme from the same signal that orders it: the person's lead
+ * station (see lib/lead.ts). Baking leads to the recipe book; the plans station leads to
+ * a match-day ticket or a holiday quest, chosen from the stemmed interests that won the
+ * lead. Everything else gets the classic wrapped parcel, so theme and content agree.
  */
-const THEME_WORDS: [RegExp, InviteTheme][] = [
-  [/\b(bak\w*|cook\w*|food|kitchen|recipes?|chef|cake|cookies?|pies?)\b/i, 'recipe'],
-  [/\b(football|soccer|rugby|cricket|tennis|matches|match)\b/i, 'match'],
-  [/\b(anime|manga|games?|gaming|comics?|cosplay|quest)\b/i, 'adventure'],
-];
+const MATCH_WORDS = /(football|soccer|rugby|cricket|tennis|match)/;
+const QUEST_WORDS = /(anime|manga|games?|gaming|comics?|cosplay|quest)/;
 
-const THEME_LIKES: Partial<Record<Like, InviteTheme>> = { Cooking: 'recipe', Games: 'adventure' };
-
-export function inviteTheme(person: Person): InviteTheme {
-  const profile = person.profile;
-  if (!profile) return 'parcel';
-  const words = [...profile.interests, profile.dish ?? ''].join(' ');
-  for (const [re, theme] of THEME_WORDS) if (re.test(words)) return theme;
-  for (const like of profile.likes) {
-    const theme = THEME_LIKES[like];
-    if (theme) return theme;
+export function inviteTheme(family: Family, person: Person): InviteTheme {
+  if (person.lead === 'baking') return 'recipe';
+  if (person.lead === 'plans') {
+    const interests = interestsOf(family, person.id).join(' ');
+    if (MATCH_WORDS.test(interests)) return 'match';
+    if (QUEST_WORDS.test(interests)) return 'adventure';
   }
   return 'parcel';
 }

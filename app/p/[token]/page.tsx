@@ -62,7 +62,7 @@ export default async function PersonPage({
   return (
     <UnwrapInvite
       name={person.name}
-      theme={inviteTheme(person)}
+      theme={inviteTheme(family, person)}
       initialOpen={open === '1'}
       stationIds={ordered.map((station) => station.id)}
       streamUrl={`/p/${token}/unwrap`}
@@ -91,7 +91,7 @@ export default async function PersonPage({
       {ordered.map((s, index) => {
         const Card = s.Card;
         return (
-          <section className="invite-station station" key={s.id} aria-labelledby={`station-${s.id}`} data-lead={s.id === person.lead || undefined}>
+          <section className={s.id === person.lead ? 'invite-station station lead' : 'invite-station station'} key={s.id} aria-labelledby={`station-${s.id}`}>
             <div className="invite-kicker">
               <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <p>{s.id === person.lead ? 'Picked for you' : 'More in your parcel'}</p>
