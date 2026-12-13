@@ -11,7 +11,7 @@ Uncle Ray: football and hiking, remember when he got lost on the ski trip, $100`
 export function CreateFamilyForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(createFamilyAction, {});
   return (
-    <form action={action} className="stack">
+    <form action={action} className="stack cf-form" aria-busy={pending}>
       <label htmlFor="names" className="label">Family one-liners</label>
       <p className="hint" id="guest-list-hint">
         One line per person: name, a colon, then whatever you know (interests, diet, budget, a memory). 3 to 20 people.
@@ -25,6 +25,9 @@ export function CreateFamilyForm() {
       )}
       <button type="submit" className="btn primary" disabled={pending}>
         {pending ? 'Building invites…' : 'Build everyone’s invite'}
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
       </button>
     </form>
   );
