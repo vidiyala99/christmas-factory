@@ -3,13 +3,14 @@ import type { CardProps } from '../types';
 import { catalog } from './catalog';
 import { checkShopping } from './check';
 import type { ShoppingPlan } from './input';
-import styles from './receipt.module.css';
+import { receiptCss, styles } from './receipt-style';
 
 export function ShoppingCard({ output, family, person }: CardProps<ShoppingPlan>) {
   if (!checkShopping(output, { family, personId: person.id }).ok) return null;
   const giftee = personById(family, output.gifteeId);
   return (
     <div className={styles.receipt}>
+      <style href="shopping-receipt" precedence="default">{receiptCss}</style>
       <div className={styles.header}>
         <p className={styles.stamp}>North Pole · Private list</p>
         <h3 className={styles.title}>Gift list for <em>{giftee?.name}</em></h3>

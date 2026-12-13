@@ -1,4 +1,17 @@
-.receipt {
+export const styles = {
+  receipt: 'shopping-receipt',
+  header: 'shopping-receipt-header',
+  stamp: 'shopping-receipt-stamp',
+  title: 'shopping-receipt-title',
+  note: 'shopping-receipt-note',
+  item: 'shopping-receipt-item',
+  items: 'shopping-receipt-items',
+  price: 'shopping-receipt-price',
+  summary: 'shopping-receipt-summary',
+};
+
+export const receiptCss = `
+.${styles.receipt} {
   --receipt-paper: #fff9ed;
   --receipt-red: #a3172b;
   --receipt-pine: #1d4a37;
@@ -17,7 +30,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.receipt::after {
+.${styles.receipt}::after {
   position: absolute;
   inset: auto 0 -0.4rem;
   height: 0.45rem;
@@ -25,11 +38,11 @@
   content: '';
 }
 
-.header {
+.${styles.header} {
   margin-bottom: 1.05rem;
 }
 
-.stamp {
+.${styles.stamp} {
   display: inline-block;
   margin: 0 0 0.85rem;
   padding: 0.28rem 0.45rem;
@@ -43,32 +56,32 @@
   transform: rotate(-3deg);
 }
 
-.title {
+.${styles.title} {
   margin: 0 0 0.35rem;
   color: var(--receipt-ink);
   font: 700 clamp(1.5rem, 5.5vw, 2.35rem) / 1.12 var(--display, Georgia, serif);
   overflow-wrap: anywhere;
 }
 
-.title em {
+.${styles.title} em {
   color: var(--receipt-red);
 }
 
-.note,
-.item p {
+.${styles.note},
+.${styles.item} p {
   margin: 0;
   color: var(--receipt-muted);
   font-size: 0.84rem;
 }
 
-.items {
+.${styles.items} {
   margin: 0;
   padding: 0;
   border-top: 1px dashed var(--receipt-rule);
   list-style: none;
 }
 
-.item {
+.${styles.item} {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
@@ -77,19 +90,19 @@
   border-bottom: 1px dashed var(--receipt-rule);
 }
 
-.item h4 {
+.${styles.item} h4 {
   margin: 0 0 0.15rem;
   color: var(--receipt-ink);
   font-size: 0.98rem;
   line-height: 1.25;
 }
 
-.price {
+.${styles.price} {
   color: var(--receipt-pine);
   font-weight: 700;
 }
 
-.summary {
+.${styles.summary} {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -100,14 +113,15 @@
   color: var(--receipt-pine);
 }
 
-.summary strong {
+.${styles.summary} strong {
   font: 700 clamp(1.2rem, 4.3vw, 1.6rem) / 1.2 var(--display, Georgia, serif);
 }
 
-.summary span {
+.${styles.summary} span {
   padding: 0.1rem 0.55rem;
   border-radius: 1rem;
   background: #e7ede3;
   font-size: 0.84rem;
   font-weight: 600;
 }
+`;
