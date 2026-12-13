@@ -615,6 +615,11 @@
     max-width: calc(100% - 58px);
   }
 
+  .invite[data-theme='adventure'] .giftee .name {
+    font-size: clamp(1.8rem, 8.5vw, 2.6rem);
+    overflow-wrap: break-word;
+  }
+
   .invite[data-theme='adventure'] .gift {
     display: flex;
     padding: 20px;
