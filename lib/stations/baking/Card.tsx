@@ -33,8 +33,11 @@ const css = `
 }
 @keyframes baking-title-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes baking-row-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-.invite-station:has(.baking-card) .station-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); }
+.invite-station:has(.baking-card) .station-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); text-decoration-color: color-mix(in srgb, var(--red) 35%, transparent); }
 .invite-station:has(.baking-card) .station-link:active { color: var(--red-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .invite-station:has(.baking-card) .station-link:hover { color: var(--red-dark); text-decoration-color: currentColor; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .invite-station:has(.baking-card) .station-link { transition: color 140ms ease, transform 140ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)); }
   .invite-station:has(.baking-card) .station-link:active { transform: scale(.97); }
