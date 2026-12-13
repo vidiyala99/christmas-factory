@@ -4,6 +4,8 @@ import { rsvpAction } from '@/app/actions';
 import { getByPersonToken } from '@/lib/store';
 import { readyInviteStations } from './ready-stations';
 import { inviteTheme } from './theme';
+import { FamilyStrip } from './family-strip';
+import { StationIcon } from './station-icons';
 import { UnwrapInvite } from './unwrap-invite';
 
 export const dynamic = 'force-dynamic';
@@ -64,9 +66,9 @@ export default async function PersonPage({
       initialOpen={open === '1'}
       stationIds={ordered.map((station) => station.id)}
       streamUrl={`/p/${token}/unwrap`}
-      tail={
+      aside={
         <>
-          <section className="card festive spread invite-rsvp" aria-label="RSVP">
+          <section className="card festive invite-rsvp" aria-label="RSVP">
             {person.rsvp === 'yes' ? (
               <strong className="ok" role="status">You&apos;re in. See you at Christmas!</strong>
             ) : (
@@ -81,20 +83,21 @@ export default async function PersonPage({
               </>
             )}
           </section>
-          <p className="footer"><Link href={`/p/${token}/answer`}>Change my answers</Link></p>
+          <FamilyStrip family={family} currentId={person.id} />
         </>
       }
+      tail={<p className="footer"><Link href={`/p/${token}/answer`}>Change my answers</Link></p>}
     >
       {ordered.map((s, index) => {
         const Card = s.Card;
         return (
-          <section className="invite-station station" key={s.id} aria-labelledby={`station-${s.id}`}>
+          <section className="invite-station station" key={s.id} aria-labelledby={`station-${s.id}`} data-lead={s.id === person.lead || undefined}>
             <div className="invite-kicker">
               <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <p>{s.id === person.lead ? 'Picked for you' : 'More in your parcel'}</p>
             </div>
             <h2 id={`station-${s.id}`}>
-              <span aria-hidden="true">{s.emoji}</span> {s.title}
+              <StationIcon id={s.id} /> {s.title}
             </h2>
             <Card output={results[s.id].output} family={family} person={person} full={false} />
             <Link className="station-link" href={`/p/${token}/${s.id}`} prefetch={false}>Open {s.title.toLowerCase()} →</Link>

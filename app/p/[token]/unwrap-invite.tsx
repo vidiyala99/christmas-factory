@@ -37,6 +37,7 @@ export function UnwrapInvite({
   stationIds,
   initialOpen,
   children,
+  aside,
   tail,
 }: {
   name: string;
@@ -45,6 +46,7 @@ export function UnwrapInvite({
   stationIds: string[];
   initialOpen: boolean;
   children: ReactNode[];
+  aside?: ReactNode;
   tail: ReactNode;
 }) {
   const [stage, setStage] = useState<'wrapped' | 'opening' | 'open'>(initialOpen ? 'open' : 'wrapped');
@@ -134,14 +136,19 @@ export function UnwrapInvite({
           </p>
         )}
         {stage === 'open' && (
-          <>
-            {children.slice(0, revealed).map((child, index) => (
-              <div className={initialOpen ? 'station-slot' : 'station-slot station-reveal'} key={stationIds[index]}>
-                {child}
-              </div>
-            ))}
-            {revealed === stationIds.length && tail}
-          </>
+          <div className="invite-grid">
+            <div className="invite-main">
+              {children.slice(0, revealed).map((child, index) => (
+                <div className={initialOpen ? 'station-slot' : 'station-slot station-reveal'} key={stationIds[index]}>
+                  {child}
+                </div>
+              ))}
+            </div>
+            <aside className="invite-aside">
+              {aside}
+              {revealed === stationIds.length && tail}
+            </aside>
+          </div>
         )}
       </div>
     </div>
