@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { approveAction, hideAction, rebuildBlockedAction } from '@/app/actions';
-import { getFamilyByOrgToken, storeKind } from '@/lib/store';
+import familyLinkStyles from '@/app/family-link.module.css';
+import { getFamilyByOrgToken, getFamilyClaim, storeKind } from '@/lib/store';
 import { hasGatewayCredentials } from '@/lib/generate';
 import { stationById } from '@/lib/stations';
 import type { PersonStatus } from '@/lib/types';
 import { AddPersonForm } from './add-person-form';
 import { CopyLink } from './copy-link';
+import { resetClaimAction } from './reset-claim-action';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,6 +24,9 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
   const family = await getFamilyByOrgToken(orgToken);
   if (!family) notFound();
 
+  const claimed = new Set((await Promise.all(family.people.map(async (p) =>
+    (await getFamilyClaim(family.id, p.id)) ? p.id : null,
+  ))).filter(Boolean));
   const counts = family.people.reduce(
     (acc, p) => ({ ...acc, [p.status]: (acc[p.status] ?? 0) + 1 }),
     {} as Partial<Record<PersonStatus, number>>,
@@ -38,8 +43,8 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
         <p className="eyebrow">Christmas Factory · Organizer view</p>
         <h1>{family.people.length} people coming home</h1>
         <p className="lede">
-          Send each person their own link. Pages stay hidden until you approve them. You can&apos;t see who drew whom
-          here either.
+          Share one family link so everyone can claim their own invite. Pages stay hidden until you approve them.
+          You can&apos;t see who drew whom here either.
         </p>
       </header>
 
@@ -69,6 +74,16 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
         </div>
       </section>
 
+      {family.approved && (
+        <section className="card festive spread">
+          <div>
+            <h2>One link for the whole family</h2>
+            <p className="hint" style={{ margin: 0 }}>Send it to the group so everyone can pick their own name.</p>
+          </div>
+          <CopyLink path={`/f/${family.id}`} label="Copy family link" />
+        </section>
+      )}
+
       {family.lastRebuild && (
         <section className="notice" aria-live="polite">
           <strong>{family.lastRebuild.reason}.</strong>{' '}
@@ -90,6 +105,7 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                   <span className={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
                   {rebuilt.has(p.id) && <span className="badge rebuilt">rebuilt</span>}
                   {p.rsvp === 'yes' && <span className="badge rsvp">coming</span>}
+                  {claimed.has(p.id) && <span className={`badge ${familyLinkStyles.claimedBadge}`}>claimed</span>}
                   {p.lead && stationById(p.lead) && (
                     <span className="badge lead">
                       opens with {stationById(p.lead)!.emoji} {stationById(p.lead)!.title}
@@ -101,6 +117,11 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                     Preview
                   </Link>
                   <CopyLink path={`/p/${p.token}`} />
+                  {claimed.has(p.id) && (
+                    <form action={resetClaimAction.bind(null, orgToken, p.id)}>
+                      <button type="submit" className={`btn small ${familyLinkStyles.resetButton}`} aria-label={`Reset claim for ${p.name}`}>Reset claim</button>
+                    </form>
+                  )}
                 </div>
               </div>
               {p.profile && (
