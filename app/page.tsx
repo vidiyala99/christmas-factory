@@ -7,8 +7,8 @@ export default function Home() {
         <p className="eyebrow">Christmas Factory</p>
         <h1>Everyone&apos;s flying home.</h1>
         <p className="lede">
-          Type the names. Everyone answers 3 quick questions on their own link. Each person gets a page with their
-          Secret Santa giftee, gift ideas, and memories the family wrote.
+          Write one line about each person. The factory builds everyone a personal invite (Secret Santa, dinner,
+          family tree, fun plans) and opens each one with the part that person will love most.
         </p>
       </header>
       <section className="card">

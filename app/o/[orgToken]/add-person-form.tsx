@@ -8,9 +8,9 @@ export function AddPersonForm({ orgToken }: { orgToken: string }) {
   return (
     <form action={action} className="stack">
       <label htmlFor="new-name" className="label">
-        Name
+        Name, then what you know (optional)
       </label>
-      <input id="new-name" name="name" type="text" required maxLength={40} autoComplete="off" />
+      <input id="new-name" name="name" type="text" required maxLength={440} autoComplete="off" placeholder="Leo: cousin, into anime, $20" />
       {state.error && (
         <p className="error" role="alert">
           {state.error}

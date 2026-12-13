@@ -155,3 +155,11 @@ textarea:focus, input:focus, select:focus { outline: 3px solid rgba(140, 29, 29,
   .giftee .name { font-size: 1.9rem; }
   .card { padding: 14px; }
 }
+
+.station h2 { margin: 0; }
+.station.lead { border-top: 5px solid var(--green); }
+.badge.lead { background: #d6eddf; color: var(--green); }
+.badge.rsvp { background: #d6eddf; color: var(--green); }
+.memory-card { border-left: 4px solid var(--green); padding: 8px 12px; margin: 8px 0; background: #fbf8f2; border-radius: 8px; }
+.profile-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.profile-chips span { font-size: 0.8rem; padding: 2px 8px; border-radius: 999px; background: #eee7dc; color: #6b625a; }
