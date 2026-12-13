@@ -1,0 +1,111 @@
+'use server';
+
+import { redirect } from 'next/navigation';
+import { revalidatePath } from 'next/cache';
+import { insertIntoCycle, makePerson, memoryIdFor, newFamily, parseNames, validateNameList, cleanName } from '@/lib/family';
+import { affectedBy, rebuild } from '@/lib/factory';
+import { createFamily, getByPersonToken, getFamilyByOrgToken, registerToken, updateFamily } from '@/lib/store';
+import { BUDGETS, LIKES, MAX_MEMORY_CHARS, MAX_PEOPLE, type Budget, type Like } from '@/lib/types';
+
+export type FormState = { error?: string; ok?: string };
+
+export async function createFamilyAction(_prev: FormState, formData: FormData): Promise<FormState> {
+  const parsed = parseNames(String(formData.get('names') ?? ''));
+  if ('error' in parsed) return { error: parsed.error };
+  const family = newFamily(parsed.names);
+  await createFamily(family);
+  redirect(`/o/${family.orgToken}`);
+}
+
+export async function submitAnswersAction(token: string, _prev: FormState, formData: FormData): Promise<FormState> {
+  const found = await getByPersonToken(token);
+  if (!found) return { error: 'This link is not valid.' };
+  const { family, person } = found;
+
+  const likes = formData.getAll('likes').map(String).filter((l): l is Like => (LIKES as readonly string[]).includes(l));
+  if (likes.length === 0) return { error: 'Pick at least one thing you would love.' };
+
+  const words = String(formData.get('words') ?? '').replace(/\s+/g, ' ').trim();
+  if (words.split(' ').filter(Boolean).length > 3 || words.length > 40) {
+    return { error: 'Keep it to 3 words.' };
+  }
+
+  const budget = Number(formData.get('budget')) as Budget;
+  if (!BUDGETS.includes(budget)) return { error: 'Pick a budget.' };
+
+  const memoryText = String(formData.get('memory') ?? '').replace(/\s+/g, ' ').trim();
+  const withId = String(formData.get('withId') ?? '');
+  if (memoryText.length > MAX_MEMORY_CHARS) return { error: `Memories are ${MAX_MEMORY_CHARS} characters max.` };
+  if (memoryText && !family.people.some((p) => p.id === withId && p.id !== person.id)) {
+    return { error: 'Pick who the memory is with.' };
+  }
+
+  let previousWithId: string | undefined;
+  const updated = await updateFamily(family.id, (f) => {
+    const me = f.people.find((p) => p.id === person.id);
+    if (!me) throw new Error('Person not found');
+    me.answers = { likes, words, budget, answeredAt: new Date().toISOString() };
+    if (me.status === 'waiting') me.status = 'answered';
+    const id = memoryIdFor(me.id);
+    previousWithId = f.memories.find((m) => m.id === id)?.withId;
+    f.memories = f.memories.filter((m) => m.id !== id);
+    if (memoryText) f.memories.push({ id, authorId: me.id, withId, text: memoryText });
+  });
+
+  await rebuild(family.id, affectedBy(updated, person.id, previousWithId));
+  revalidatePath(`/p/${token}`);
+  revalidatePath(`/o/${family.orgToken}`);
+  redirect(`/p/${token}?thanks=1`);
+}
+
+export async function approveAction(orgToken: string): Promise<void> {
+  const family = await getFamilyByOrgToken(orgToken);
+  if (!family) return;
+  await updateFamily(family.id, (f) => {
+    f.approved = true;
+  });
+  revalidatePath(`/o/${orgToken}`);
+}
+
+export async function hideAction(orgToken: string): Promise<void> {
+  const family = await getFamilyByOrgToken(orgToken);
+  if (!family) return;
+  await updateFamily(family.id, (f) => {
+    f.approved = false;
+  });
+  revalidatePath(`/o/${orgToken}`);
+}
+
+export async function addPersonAction(orgToken: string, _prev: FormState, formData: FormData): Promise<FormState> {
+  const family = await getFamilyByOrgToken(orgToken);
+  if (!family) return { error: 'This organizer link is not valid.' };
+  const name = cleanName(String(formData.get('name') ?? ''));
+  if (!name) return { error: 'Type a name.' };
+  if (family.people.length >= MAX_PEOPLE) return { error: `At most ${MAX_PEOPLE} people, please.` };
+  const err = validateNameList([...family.people.map((p) => p.name), name]);
+  if (err) return { error: err };
+
+  let changed: string[] = [];
+  let newcomer = '';
+  await updateFamily(family.id, async (f) => {
+    const person = makePerson(name, f.people.length);
+    const giverId = insertIntoCycle(f.people, person);
+    f.people.push(person);
+    await registerToken(person.token, { familyId: f.id, kind: 'person', personId: person.id });
+    newcomer = person.id;
+    changed = [giverId, person.id];
+  });
+
+  // Only the person who now gives to the newcomer has a new giftee; everyone else is untouched.
+  await rebuild(family.id, changed, `${name} joined`);
+  revalidatePath(`/o/${orgToken}`);
+  return { ok: `${name} is in. ${changed.filter((id) => id !== newcomer).length} page rebuilt.` };
+}
+
+export async function rebuildBlockedAction(orgToken: string): Promise<void> {
+  const family = await getFamilyByOrgToken(orgToken);
+  if (!family) return;
+  const ids = family.people.filter((p) => p.status === 'blocked').map((p) => p.id);
+  if (ids.length) await rebuild(family.id, ids, 'Retried blocked pages');
+  revalidatePath(`/o/${orgToken}`);
+}

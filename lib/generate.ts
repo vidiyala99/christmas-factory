@@ -38,10 +38,13 @@ const pageSchema = z.object({
   ),
 });
 
-/** True when the AI Gateway can authenticate (API key locally, OIDC on Vercel). */
+/**
+ * True when the AI Gateway can authenticate: an API key locally, or OIDC on Vercel (where the
+ * token can arrive per request instead of as an env var, so VERCEL=1 counts too).
+ */
 export function hasGatewayCredentials(env: NodeJS.ProcessEnv = process.env): boolean {
   if (env.FAMILY_SANTA_GENERATOR === 'template') return false;
-  return Boolean(env.AI_GATEWAY_API_KEY || env.VERCEL_OIDC_TOKEN);
+  return Boolean(env.AI_GATEWAY_API_KEY || env.VERCEL_OIDC_TOKEN || env.VERCEL === '1');
 }
 
 export async function generatePage(input: GenerateInput, feedback: string[] = []): Promise<GenerateResult> {

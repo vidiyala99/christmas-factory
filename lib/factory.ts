@@ -1,7 +1,8 @@
 import { checkPage } from './check';
 import { gifterOf, personById } from './family';
 import { generatePage, type GenerateInput } from './generate';
-import type { Family, Person } from './types';
+import { getFamily, updateFamily } from './store';
+import type { Family, GeneratorKind, Page, Person, PersonStatus } from './types';
 
 /** Builds the generator input for one person from only the data their page may use. */
 export function inputFor(family: Family, person: Person): GenerateInput | null {
@@ -21,44 +22,74 @@ export function inputFor(family: Family, person: Person): GenerateInput | null {
   };
 }
 
-/**
- * Generates and checks one person's page, mutating the person in place.
- * Fails once -> regenerate with the reasons; fails twice -> blocked.
- */
-export async function buildPerson(family: Family, personId: string): Promise<void> {
-  const person = personById(family, personId);
-  if (!person) return;
-  const input = inputFor(family, person);
-  if (!input) {
-    person.status = person.answers ? 'answered' : 'waiting';
-    person.page = undefined;
-    person.blockReasons = undefined;
-    return;
-  }
+export type BuildResult = {
+  personId: string;
+  /** Snapshot of the inputs the page was built from; stale results are discarded. */
+  inputKey: string;
+  status: PersonStatus;
+  page?: Page;
+  blockReasons?: string[];
+  generator?: GeneratorKind;
+  attempts: number;
+  builtAt: string;
+};
 
-  let feedback: string[] = [];
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    const { page, generator } = await generatePage(input, feedback);
-    const result = checkPage(page, { family, personId });
-    person.generator = generator;
-    person.builtAt = new Date().toISOString();
-    if (result.ok) {
-      person.page = page;
-      person.status = 'ready';
-      person.blockReasons = undefined;
-      return;
-    }
-    feedback = result.reasons;
-  }
-  person.page = undefined;
-  person.status = 'blocked';
-  person.blockReasons = feedback;
+function inputKey(family: Family, person: Person): string {
+  return JSON.stringify([person.gifteeId, inputFor(family, person)]);
 }
 
-export async function buildMany(family: Family, ids: Iterable<string>): Promise<string[]> {
-  const unique = [...new Set(ids)].filter((id) => personById(family, id));
-  await Promise.all(unique.map((id) => buildPerson(family, id)));
-  return unique;
+/**
+ * Generates and checks one person's page without touching the store.
+ * Fails once -> regenerate with the reasons appended; fails twice -> blocked.
+ */
+export async function buildPage(family: Family, personId: string): Promise<BuildResult | null> {
+  const person = personById(family, personId);
+  if (!person) return null;
+  const base = { personId, inputKey: inputKey(family, person), builtAt: new Date().toISOString() };
+  const input = inputFor(family, person);
+  if (!input) return { ...base, status: person.answers ? 'answered' : 'waiting', attempts: 0 };
+
+  let feedback: string[] = [];
+  let generator: GeneratorKind = 'template';
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const result = await generatePage(input, feedback);
+    generator = result.generator;
+    const check = checkPage(result.page, { family, personId });
+    if (check.ok) return { ...base, status: 'ready', page: result.page, generator, attempts: attempt };
+    feedback = check.reasons;
+  }
+  return { ...base, status: 'blocked', blockReasons: feedback, generator, attempts: 2 };
+}
+
+/** Applies a build result if the person's inputs haven't changed since it started. */
+export function applyBuild(family: Family, result: BuildResult): boolean {
+  const person = personById(family, result.personId);
+  if (!person || inputKey(family, person) !== result.inputKey) return false;
+  person.status = result.status;
+  person.page = result.page;
+  person.blockReasons = result.blockReasons;
+  person.generator = result.generator;
+  person.builtAt = result.builtAt;
+  return true;
+}
+
+/**
+ * Rebuilds the given people's pages: generation runs on a snapshot outside the family lock,
+ * then results are applied under the lock. Returns the ids whose pages were rebuilt.
+ */
+export async function rebuild(familyId: string, ids: Iterable<string>, reason?: string): Promise<string[]> {
+  const snapshot = await getFamily(familyId);
+  if (!snapshot) return [];
+  const unique = [...new Set(ids)].filter((id) => personById(snapshot, id));
+  const results = (await Promise.all(unique.map((id) => buildPage(snapshot, id)))).filter(
+    (r): r is BuildResult => r !== null,
+  );
+  let applied: string[] = [];
+  await updateFamily(familyId, (family) => {
+    applied = results.filter((r) => applyBuild(family, r)).map((r) => r.personId);
+    if (reason) family.lastRebuild = { at: new Date().toISOString(), reason, rebuilt: applied };
+  });
+  return applied;
 }
 
 /** Pages that can change when this person's answers or memory change. */

@@ -7,5 +7,5 @@ out/
 *.tsbuildinfo
 next-env.d.ts
 .vercel
-.droid-build.log
+.droid-build*.log
 .droid-prompt.md
