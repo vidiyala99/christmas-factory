@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Family } from './types';
 
 /**
- * Key/value JSON storage. Uses Vercel Blob when BLOB_READ_WRITE_TOKEN is set, otherwise
+ * Key/value JSON storage. Uses Vercel Blob when BLOB_READ_WRITE_TOKEN or BLOB_STORE_ID is set, otherwise
  * JSON files under .data/ (or /tmp on Vercel, where the project folder is read-only).
  */
 type Backend = {
@@ -67,7 +67,8 @@ const blobBackend: Backend = {
 };
 
 function backend(): Backend {
-  return process.env.BLOB_READ_WRITE_TOKEN ? blobBackend : fileBackend;
+  // Stores connected through Vercel OIDC expose BLOB_STORE_ID instead of a read-write token.
+  return process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID ? blobBackend : fileBackend;
 }
 
 export function storeKind(): 'blob' | 'file' {
