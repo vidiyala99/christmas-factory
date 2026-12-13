@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { approveAction, hideAction, rebuildBlockedAction } from '@/app/actions';
 import { getFamilyByOrgToken, storeKind } from '@/lib/store';
@@ -93,7 +94,12 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                     </span>
                   )}
                 </div>
-                <CopyLink path={`/p/${p.token}`} />
+                <div className="row">
+                  <Link className="btn small" href={`/o/${orgToken}/preview/${p.id}`}>
+                    Preview
+                  </Link>
+                  <CopyLink path={`/p/${p.token}`} />
+                </div>
               </div>
               {p.profile && (
                 <div className="profile-chips" aria-label={`What you told us about ${p.name}`}>
