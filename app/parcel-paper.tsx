@@ -1,6 +1,6 @@
 import { useId } from 'react';
 
-export function ParcelPaper({ recipient }: { recipient: string }) {
+export function ParcelPaper({ recipient, tagFrom = 'all of us' }: { recipient: string; tagFrom?: string }) {
   const ribbon = useId();
 
   return (
@@ -27,7 +27,7 @@ export function ParcelPaper({ recipient }: { recipient: string }) {
         <small>To</small>
         {recipient}
         <small>From</small>
-        all of us
+        {tagFrom}
       </div>
     </div>
   );
