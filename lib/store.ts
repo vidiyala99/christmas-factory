@@ -1,4 +1,5 @@
 import { promises as fs } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import type { Family } from './types';
 
@@ -88,6 +89,82 @@ async function writeJSON(key: string, value: unknown): Promise<void> {
 
 type TokenEntry = { familyId: string; kind: 'org' | 'person'; personId?: string };
 const TOKEN_KEY = /^[A-Za-z0-9_-]{16}$/;
+
+function claimKey(familyId: string, personId: string): string {
+  if (!TOKEN_KEY.test(familyId) || !/^p\d+-[A-Za-z0-9_-]{6}$/.test(personId)) {
+    throw new Error('Invalid claim key');
+  }
+  return `claims/${familyId}/${personId}.json`;
+}
+
+async function readBlobClaim(key: string) {
+  const { get, BlobNotFoundError } = await import('@vercel/blob');
+  try {
+    const res = await get(`family-santa/${key}`, { access: blobAccess(), useCache: false });
+    if (!res || res.statusCode !== 200) return null;
+    return { nonce: JSON.parse(await new Response(res.stream).text()) as string, etag: res.blob.etag };
+  } catch (e) {
+    if (e instanceof BlobNotFoundError) return null;
+    throw e;
+  }
+}
+
+export async function getFamilyClaim(familyId: string, personId: string): Promise<string | null> {
+  const key = claimKey(familyId, personId);
+  if (storeKind() === 'blob') return (await readBlobClaim(key))?.nonce ?? null;
+  return readJSON<string>(key);
+}
+
+export async function createFamilyClaim(familyId: string, personId: string, nonce: string): Promise<boolean> {
+  const key = claimKey(familyId, personId);
+  if (storeKind() === 'blob') {
+    const { put, BlobError } = await import('@vercel/blob');
+    try {
+      await put(`family-santa/${key}`, JSON.stringify(nonce), {
+        access: blobAccess(),
+        contentType: 'application/json',
+        addRandomSuffix: false,
+        allowOverwrite: false,
+      });
+      return true;
+    } catch (e) {
+      if (e instanceof BlobError && (await readBlobClaim(key))) return false;
+      throw e;
+    }
+  }
+
+  const file = path.join(dataDir(), key);
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  const tmp = `${file}.${randomUUID()}.tmp`;
+  try {
+    await fs.writeFile(tmp, JSON.stringify(nonce), 'utf8');
+    // Publish only a complete record, and only if another process hasn't already claimed this name.
+    await fs.link(tmp, file);
+    return true;
+  } catch (e) {
+    if ((e as NodeJS.ErrnoException).code === 'EEXIST') return false;
+    throw e;
+  } finally {
+    await fs.rm(tmp, { force: true });
+  }
+}
+
+export async function clearFamilyClaim(familyId: string, personId: string): Promise<void> {
+  const key = claimKey(familyId, personId);
+  if (storeKind() === 'file') {
+    await fs.rm(path.join(dataDir(), key), { force: true });
+    return;
+  }
+
+  const claim = await readBlobClaim(key);
+  if (!claim) return;
+  const { del, BlobNotFoundError, BlobPreconditionFailedError } = await import('@vercel/blob');
+  try {
+    await del(`family-santa/${key}`, { ifMatch: claim.etag });
+  } catch (e) {
+    if (!(e instanceof BlobNotFoundError || e instanceof BlobPreconditionFailedError)) throw e;
+  }
+}
 
 export async function getFamily(id: string): Promise<Family | null> {
   if (!TOKEN_KEY.test(id)) return null;
