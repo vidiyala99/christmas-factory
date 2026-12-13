@@ -31,6 +31,7 @@ failure marks the person `blocked` and the organizer sees why.
 ## Layout
 
 - `app/` screens: `/` create, `/o/[orgToken]` organizer, `/p/[token]/answer` questions, `/p/[token]` page. Server actions in `app/actions.ts`.
+- After approval, the organizer can copy one `/f/[familyId]` link for the group. Picking a name claims it on that browser. An organizer reset frees the name and invalidates the browser's saved claim; direct `/p/[token]` links still work independently, including links already opened.
 - `lib/family.ts` names, tokens, derangement draw, minimal insert for a late arrival.
 - `lib/store.ts` Blob or local JSON. `lib/generate.ts` AI + template writers. `lib/check.ts` checker. `lib/factory.ts` generate, check, retry, block.
 - `scripts/seed.ts` demo family (fictional names). Juniper is left unanswered for the live demo; Marigold's page builds once Juniper answers.
