@@ -1,4 +1,4 @@
-# Family Santa Factory
+# Christmas Factory
 
 Secret Santa for a family coming home for Christmas. The organizer types the names, everyone answers 3 questions on
 their own link, and the factory builds one private page per person: their giftee, 3 gift ideas within their budget,

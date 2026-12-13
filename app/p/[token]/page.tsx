@@ -23,7 +23,7 @@ export default async function PersonPage({
     return (
       <>
         <header className="hero">
-          <p className="eyebrow">Family Santa Factory</p>
+          <p className="eyebrow">Christmas Factory</p>
           <h1>Hi {person.name}!</h1>
         </header>
         {thanks && (
@@ -55,7 +55,7 @@ export default async function PersonPage({
   return (
     <>
       <header className="hero">
-        <p className="eyebrow">Family Santa Factory</p>
+        <p className="eyebrow">Christmas Factory</p>
         <h1>{page.greeting}</h1>
       </header>
 
