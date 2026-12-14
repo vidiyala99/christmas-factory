@@ -242,7 +242,6 @@ a.btn { text-decoration: none; display: inline-flex; align-items: center; }
 .landing-steps p { font-size: .94rem; color: var(--muted); }
 .guest-list { padding: clamp(18px, 3vw, 32px); scroll-margin-top: 18px; }
 .guest-list .label { font-size: .94rem; }
-.sample-line { background: var(--tissue); border-left: 3px solid var(--gold); padding: 8px 12px; font-size: .9rem; }
 
 .parcel { position: relative; }
 .parcel-paper, .parcel-inside, .parcel-half { position: absolute; inset: 0; border-radius: 6px; }
