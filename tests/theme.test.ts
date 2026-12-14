@@ -44,9 +44,23 @@ describe('inviteTheme', () => {
     expect(inviteTheme(family, person)).toBe(theme);
   });
 
-  it('stays a parcel when the lead is any other station, even with strong interests', () => {
+  it.each([
+    [['football', 'trail running'], 'match'],
+    [['anime', 'drawing'], 'adventure'],
+    [['board games', 'puzzles'], 'adventure'],
+  ] as const)('themes a santa lead with %j as %s via the interests fallback', (interests, theme) => {
+    const { family, person } = setup([...interests], 'santa');
+    expect(inviteTheme(family, person)).toBe(theme);
+  });
+
+  it('prefers match over quest when both kinds of interests are present', () => {
+    const { family, person } = setup(['anime', 'football'], 'plans');
+    expect(inviteTheme(family, person)).toBe('match');
+  });
+
+  it('stays a parcel for neutral interests on any other lead', () => {
     for (const lead of ['santa', 'shopping', 'tree', undefined]) {
-      const { family, person } = setup(['baking', 'football', 'anime'], lead);
+      const { family, person } = setup(['poetry', 'gardening'], lead);
       expect(inviteTheme(family, person)).toBe('parcel');
     }
   });
