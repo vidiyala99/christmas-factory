@@ -1,10 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  REPEATABLE_ROLES,
   composeOneLiners,
   makePerson,
   nextRoleName,
   parseFreeReply,
+  roleCount,
   seedFamily,
+  selectionSummary,
 } from '../app/compose-payload';
 import { parseEntries } from '../lib/profile';
 
@@ -20,6 +23,67 @@ describe('nextRoleName', () => {
 
   it('matches case-insensitively', () => {
     expect(nextRoleName('Mum', ['mum'])).toBe('Mum 2');
+  });
+});
+
+describe('roleCount', () => {
+  it('counts people tagged with a role', () => {
+    const people = [
+      makePerson('Cousin', { role: 'Cousin' }),
+      makePerson('Cousin 2', { role: 'Cousin' }),
+      makePerson('Mum', { role: 'Mum' }),
+    ];
+    expect(roleCount('Cousin', people)).toBe(2);
+    expect(roleCount('Mum', people)).toBe(1);
+    expect(roleCount('Dad', people)).toBe(0);
+  });
+
+  it('keeps counting after a rename, since the tag lives on the person', () => {
+    expect(roleCount('Grandma', [makePerson('Gert', { role: 'Grandma' })])).toBe(1);
+  });
+
+  it('ignores untagged people with the same name', () => {
+    expect(roleCount('Cousin', [makePerson('Cousin')])).toBe(0);
+  });
+});
+
+describe('REPEATABLE_ROLES', () => {
+  it('marks family-plural roles repeatable', () => {
+    for (const r of ['Grandma', 'Grandpa', 'Aunt', 'Uncle', 'Cousin', 'Brother', 'Sister', 'Kids']) {
+      expect(REPEATABLE_ROLES.has(r)).toBe(true);
+    }
+  });
+
+  it('keeps one-of roles single', () => {
+    for (const r of ['Mum', 'Dad', 'Partner']) {
+      expect(REPEATABLE_ROLES.has(r)).toBe(false);
+    }
+  });
+});
+
+describe('selectionSummary', () => {
+  it('lists single selections by role', () => {
+    const people = [makePerson('Mum', { role: 'Mum' }), makePerson('Dad', { role: 'Dad' })];
+    expect(selectionSummary(people)).toBe('Mum, Dad');
+  });
+
+  it('groups repeats with a count', () => {
+    const people = [makePerson('Cousin', { role: 'Cousin' }), makePerson('Cousin 2', { role: 'Cousin' })];
+    expect(selectionSummary(people)).toBe('Cousin ×2');
+  });
+
+  it('mixes roles and free-reply names in first-tap order', () => {
+    const people = [
+      makePerson('Mum', { role: 'Mum' }),
+      makePerson('Leo'),
+      makePerson('Cousin', { role: 'Cousin' }),
+      makePerson('Cousin 2', { role: 'Cousin' }),
+    ];
+    expect(selectionSummary(people)).toBe('Mum, Leo, Cousin ×2');
+  });
+
+  it('stays empty for an empty list', () => {
+    expect(selectionSummary([])).toBe('');
   });
 });
 

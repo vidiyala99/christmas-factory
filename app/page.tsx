@@ -161,6 +161,14 @@ const LANDING_STYLES = String.raw`
 .cf-chip{border:1.5px solid var(--green);background:#fffdf8;color:var(--green-dark);border-radius:999px;padding:9px 16px;font:600 .92rem var(--body);cursor:pointer;min-height:44px}
 .cf-chip[aria-pressed="true"]{background:var(--green);color:var(--cream)}
 .cf-chip:disabled{opacity:.55;cursor:default}
+.cf-chip[aria-pressed="true"]::before{content:'✓';margin-right:7px;font-weight:800;font-size:.82em;line-height:0}
+.cf-role{display:inline-flex;align-items:stretch}
+.cf-role:has(.cf-role-count) .cf-role-toggle{border-radius:999px 8px 8px 999px}
+.cf-role-count{display:inline-flex;align-items:center;gap:1px;background:var(--green);border:1.5px solid var(--green);border-left-color:#fbf5ea55;border-radius:8px 999px 999px 8px;color:var(--cream);padding:2px 6px 2px 8px}
+.cf-role-count button{background:none;border:none;color:var(--cream);font:700 1rem var(--body);min-width:40px;min-height:40px;border-radius:999px;cursor:pointer;line-height:1;padding:0}
+.cf-role-count button:disabled{opacity:.45;cursor:default}
+.cf-role-n{font:700 .78rem var(--body);letter-spacing:.05em;min-width:2.2ch;text-align:center}
+@media (hover:hover) and (pointer:fine){.cf-role-count button:hover:not(:disabled){background:#fbf5ea2b}}
 .cf-chip-action{background:var(--gold);border-color:var(--gold);color:var(--green-dark);font-weight:700}
 .cf-chip-group{margin-top:14px}
 .cf-chip-group>span{display:block;font:700 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
