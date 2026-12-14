@@ -45,6 +45,16 @@ export const ORGANIZER_STYLES = String.raw`
 .cf-organizer .profile-chips{gap:6px;margin-top:12px}
 .cf-organizer .profile-chips span{background:var(--tissue);color:var(--muted);padding:4px 9px;font-size:.72rem;line-height:1.3}
 .cf-organizer .reasons{color:#8d1515;background:#fff0ec;border-radius:10px;padding:12px 12px 12px 32px;margin:14px 0 0;line-height:1.5}
+.cf-person-engagement{margin-top:14px;padding:14px 16px;border-radius:12px;background:#f5f0e6;border:1px solid var(--line)}
+.cf-engagement-badges{display:flex;gap:6px;flex-wrap:wrap}
+.cf-organizer .badge.opened,.cf-organizer .badge.explored,.cf-organizer .badge.added{background:#d6eddf;color:#123d2c}
+.cf-organizer .badge.not-opened{background:#eee7dc;color:#6b625a}
+.cf-engagement-meta{margin:10px 0 0;color:var(--muted);font-size:.78rem;line-height:1.55}
+.cf-self-reported{margin-top:12px;padding-top:12px;border-top:1px solid #d8ccb9}
+.cf-self-reported .eyebrow{margin:0;color:var(--green);font-size:.65rem}
+.cf-self-reported .profile-chips{margin-top:8px}
+.cf-self-reported .profile-chips span{background:#fffdf8;color:var(--green-dark)}
+.cf-gift-ideas{margin:10px 0 0;color:var(--ink);font-size:.82rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
 .cf-org-retry{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
 .cf-org-aside{position:sticky;top:20px;display:grid;gap:16px}
 .cf-org-add{background:var(--tissue);border-color:#cdbfa8}

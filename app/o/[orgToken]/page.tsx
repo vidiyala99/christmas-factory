@@ -4,11 +4,14 @@ import { approveAction, hideAction, rebuildBlockedAction } from '@/app/actions';
 import familyLinkStyles from '@/app/family-link.module.css';
 import { getFamilyByOrgToken, getFamilyClaim, storeKind } from '@/lib/store';
 import { hasGatewayCredentials } from '@/lib/generate';
+import { engagementSummary } from '@/lib/engagement';
+import { currentLead } from '@/lib/personalization';
 import { stationById } from '@/lib/stations';
 import type { PersonStatus } from '@/lib/types';
 import { ORGANIZER_STYLES } from '../organizer-styles';
 import { AddPersonForm } from './add-person-form';
 import { CopyLink } from './copy-link';
+import { PersonEngagement } from './person-engagement';
 import { resetClaimAction } from './reset-claim-action';
 
 export const dynamic = 'force-dynamic';
@@ -28,6 +31,8 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
   const claimed = new Set((await Promise.all(family.people.map(async (p) =>
     (await getFamilyClaim(family.id, p.id)) ? p.id : null,
   ))).filter(Boolean));
+  const openedCount = family.people.filter((p) => engagementSummary(p).openedAt).length;
+  const addedCount = family.people.filter((p) => p.selfReported).length;
   const counts = family.people.reduce(
     (acc, p) => ({ ...acc, [p.status]: (acc[p.status] ?? 0) + 1 }),
     {} as Partial<Record<PersonStatus, number>>,
@@ -99,8 +104,8 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
       <div className="cf-org-layout">
         <section className="cf-org-panel organizer-roster" aria-labelledby="family-heading">
           <div className="cf-org-panel-heading">
-            <h2 id="family-heading">Family</h2>
-            <p>{family.people.length} {family.people.length === 1 ? 'person' : 'people'}</p>
+            <h2 id="family-heading">Family engagement</h2>
+            <p>{openedCount}/{family.people.length} opened · {addedCount} added</p>
           </div>
           <ul className="people">
             {family.people.map((p) => (
@@ -112,8 +117,8 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                     {rebuilt.has(p.id) && <span className="badge rebuilt">rebuilt</span>}
                     {p.rsvp === 'yes' && <span className="badge rsvp">coming</span>}
                     {claimed.has(p.id) && <span className={`badge ${familyLinkStyles.claimedBadge}`}>claimed</span>}
-                    {p.lead && stationById(p.lead) && (
-                      <span className="badge lead">opens with {stationById(p.lead)!.title}</span>
+                    {currentLead(family, p) && stationById(currentLead(family, p)!) && (
+                      <span className="badge lead">opens with {stationById(currentLead(family, p)!)!.title}</span>
                     )}
                   </div>
                   <div className="cf-person-actions">
@@ -133,6 +138,7 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
                       .map((x) => <span key={x}>{x}</span>)}
                   </div>
                 )}
+                <PersonEngagement person={p} />
                 {p.status === 'blocked' && p.blockReasons && (
                   <ul className="reasons">
                     {p.blockReasons.map((r) => <li key={r}>{r}</li>)}

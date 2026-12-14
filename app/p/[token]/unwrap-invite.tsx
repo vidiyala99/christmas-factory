@@ -9,6 +9,7 @@ import './themes/match.css';
 import './themes/quest.css';
 import './themes/parcel.css';
 import type { InviteTheme } from './theme';
+import { EngagementTracker } from './engagement-tracker';
 
 const TEAR_DURATION = 1000;
 const STREAM_TIMEOUT = 2000;
@@ -38,6 +39,7 @@ const THEME_COPY: Record<InviteTheme, { eyebrow: string; note: string; tagFrom: 
 
 export function UnwrapInvite({
   name,
+  token,
   theme,
   streamUrl,
   stationIds,
@@ -47,6 +49,7 @@ export function UnwrapInvite({
   tail,
 }: {
   name: string;
+  token: string;
   theme: InviteTheme;
   streamUrl: string;
   stationIds: string[];
@@ -107,6 +110,7 @@ export function UnwrapInvite({
 
   return (
     <div className={`invite ${questFonts} ${matchFontClassName}`} data-theme={theme}>
+      {stage === 'open' && <EngagementTracker token={token} section="invite" />}
       <header className="parcel-stage invite-stage" data-parcel-stage={stage}>
         <p className="eyebrow">Christmas Factory · Parcel for one</p>
         {stage !== 'open' && <h1 className="sr-only">A Christmas parcel for {name}</h1>}

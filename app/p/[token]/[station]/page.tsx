@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { stationById } from '@/lib/stations';
 import { StationIcon } from '../station-icons';
 import { getByPersonToken } from '@/lib/store';
+import { EngagementTracker } from '../engagement-tracker';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,6 +19,7 @@ export default async function StationPage({ params }: { params: Promise<{ token:
 
   return (
     <>
+      <EngagementTracker token={token} section={station.id} />
       <header className="hero editorial-hero">
         <p className="eyebrow">
           <Link href={`/p/${token}?open=1#invite-contents`}>← {person.name}&apos;s invite</Link>
