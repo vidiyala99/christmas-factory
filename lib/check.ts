@@ -39,14 +39,6 @@ function escapeRe(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function nameRegex(name: string): RegExp {
-  return new RegExp(`(^|[^\\p{L}])${escapeRe(name)}(?![\\p{L}])`, 'iu');
-}
-
-function mentions(text: string, name: string): boolean {
-  return nameRegex(name).test(text);
-}
-
 function sentences(text: string): string[] {
   return text
     .split(/(?<=[.!?…])\s+|\n+/)
@@ -121,7 +113,18 @@ export function checkPage(page: Page, { family, personId }: PageContext): CheckR
   if (reasons.length) return { ok: false, reasons };
 
   const texts = pageTexts(page);
-  const others = family.people.filter((p) => p.id !== me.id && p.id !== giftee.id);
+  const allowedIds = new Set([me.id, giftee.id]);
+  const idsByName = new Map(family.people.map((person) => [person.name.toLowerCase(), person.id]));
+  // Longest-first keeps a numbered role distinct from its shorter role name.
+  const namePattern = [...idsByName.keys()].sort((a, b) => b.length - a.length).map(escapeRe).join('|');
+  const familyNameRe = new RegExp(`(^|[^\\p{L}])(${namePattern})(?![\\p{L}])`, 'giu');
+  const mentionsOther = (text: string): boolean => {
+    for (const match of text.matchAll(familyNameRe)) {
+      const id = idsByName.get(match[2].toLowerCase());
+      if (id !== undefined && !allowedIds.has(id)) return true;
+    }
+    return false;
+  };
 
   // 1. Secrecy
   if (page.gifteeName.trim().toLowerCase() !== giftee.name.toLowerCase()) {
@@ -130,7 +133,7 @@ export function checkPage(page: Page, { family, personId }: PageContext): CheckR
   for (const { where, text } of texts) {
     for (const s of sentences(text)) {
       if (!PAIRING_WORDS.test(s)) continue;
-      if (others.some((o) => mentions(s, o.name))) {
+      if (mentionsOther(s)) {
         reasons.push(`Secrecy: ${where} puts another family member next to Secret Santa wording.`);
         break;
       }
@@ -138,7 +141,7 @@ export function checkPage(page: Page, { family, personId }: PageContext): CheckR
   }
   // Greeting and gift ideas are about this person's own pair, so no one else may appear there.
   for (const { where, text } of texts.filter((t) => t.kind !== 'memory')) {
-    if (others.some((o) => mentions(text, o.name))) {
+    if (mentionsOther(text)) {
       reasons.push(`Secrecy: ${where} mentions a family member other than the giftee.`);
     }
   }
