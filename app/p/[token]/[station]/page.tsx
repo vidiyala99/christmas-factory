@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { stationById } from '@/lib/stations';
+import { StationIcon } from '../station-icons';
 import { getByPersonToken } from '@/lib/store';
 
 export const dynamic = 'force-dynamic';
@@ -17,15 +18,16 @@ export default async function StationPage({ params }: { params: Promise<{ token:
 
   return (
     <>
-      <header className="hero">
+      <header className="hero editorial-hero">
         <p className="eyebrow">
-          <Link href={`/p/${token}`}>← {person.name}&apos;s invite</Link>
+          <Link href={`/p/${token}?open=1#invite-contents`}>← {person.name}&apos;s invite</Link>
         </p>
         <h1>
-          <span aria-hidden="true">{station.emoji}</span> {station.title}
+          <StationIcon id={station.id} /> {station.title}
         </h1>
+        <p className="lede">A little more from your Christmas parcel.</p>
       </header>
-      <section className="card station festive">
+      <section className="invite-station station station-detail">
         <Card output={result.output} family={family} person={person} full />
       </section>
     </>

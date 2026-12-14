@@ -1,8 +1,12 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { rsvpAction } from '@/app/actions';
-import { STATIONS } from '@/lib/stations';
 import { getByPersonToken } from '@/lib/store';
+import { readyInviteStations } from './ready-stations';
+import { inviteTheme } from './theme';
+import { FamilyStrip } from './family-strip';
+import { StationIcon } from './station-icons';
+import { UnwrapInvite } from './unwrap-invite';
 
 export const dynamic = 'force-dynamic';
 
@@ -11,20 +15,20 @@ export default async function PersonPage({
   searchParams,
 }: {
   params: Promise<{ token: string }>;
-  searchParams: Promise<{ thanks?: string }>;
+  searchParams: Promise<{ thanks?: string; open?: string }>;
 }) {
   const { token } = await params;
-  const { thanks } = await searchParams;
+  const { thanks, open } = await searchParams;
   const found = await getByPersonToken(token);
   if (!found) notFound();
   const { family, person } = found;
   const results = person.stations ?? {};
-  const ready = STATIONS.filter((s) => results[s.id]?.status === 'ready');
+  const ordered = readyInviteStations(family, person);
 
-  if (!family.approved || person.status !== 'ready' || ready.length === 0) {
+  if (ordered.length === 0) {
     return (
       <>
-        <header className="hero">
+        <header className="hero editorial-hero">
           <p className="eyebrow">Christmas Factory</p>
           <h1>Hi {person.name}!</h1>
         </header>
@@ -33,16 +37,19 @@ export default async function PersonPage({
             Thanks, your answers are in.
           </p>
         )}
-        <section className="card festive stack">
+        <section className="card festive stack parcel-note">
+          <div>
+            <p className="eyebrow">Parcel status</p>
+            <h2>Your invite is still being wrapped</h2>
+          </div>
           {person.answers ? (
             <p>
-              Your invite is being wrapped. It shows up here once the organizer approves everyone&apos;s invites, so
-              check back soon.
+              It shows up here once the organizer approves everyone&apos;s invites, so check back soon.
             </p>
           ) : (
             <p>Answer 3 quick questions so your Secret Santa knows what to get you. It takes under 30 seconds.</p>
           )}
-          <Link className="btn primary" href={`/p/${token}/answer`} style={{ textAlign: 'center', textDecoration: 'none' }}>
+          <Link className="btn primary" href={`/p/${token}/answer`}>
             {person.answers ? 'Change my answers' : 'Answer 3 questions'}
           </Link>
         </section>
@@ -50,53 +57,53 @@ export default async function PersonPage({
     );
   }
 
-  const ordered = [...ready.filter((s) => s.id === person.lead), ...ready.filter((s) => s.id !== person.lead)];
   const rsvp = rsvpAction.bind(null, token);
 
   return (
-    <>
-      <header className="hero">
-        <p className="eyebrow">Christmas Factory</p>
-        <h1>{person.name}, you&apos;re coming home.</h1>
-        <p className="lede">Your invite was made just for you. Open each part below.</p>
-      </header>
-
-      <section className="card festive spread" aria-label="RSVP">
-        {person.rsvp === 'yes' ? (
-          <strong className="ok">You&apos;re in. See you at Christmas!</strong>
-        ) : (
-          <>
-            <span>Are you coming?</span>
-            <form action={rsvp}>
-              <button className="btn primary" type="submit">
-                I&apos;m in
-              </button>
-            </form>
-          </>
-        )}
-      </section>
-
-      {ordered.map((s) => {
+    <UnwrapInvite
+      name={person.name}
+      theme={inviteTheme(family, person)}
+      initialOpen={open === '1'}
+      stationIds={ordered.map((station) => station.id)}
+      streamUrl={`/p/${token}/unwrap`}
+      aside={
+        <>
+          <section className="card festive invite-rsvp" aria-label="RSVP">
+            {person.rsvp === 'yes' ? (
+              <strong className="ok" role="status">You&apos;re in. See you at Christmas!</strong>
+            ) : (
+              <>
+                <div>
+                  <p className="eyebrow">RSVP</p>
+                  <h2>Are you coming?</h2>
+                </div>
+                <form action={rsvp}>
+                  <button className="btn primary" type="submit">I&apos;m in</button>
+                </form>
+              </>
+            )}
+          </section>
+          <FamilyStrip family={family} currentId={person.id} />
+        </>
+      }
+      tail={<p className="footer"><Link href={`/p/${token}/answer`}>Change my answers</Link></p>}
+    >
+      {ordered.map((s, index) => {
         const Card = s.Card;
         return (
-          <section className={`card station${s.id === person.lead ? ' lead' : ''}`} key={s.id} aria-label={s.title}>
-            <div className="spread">
-              <h2>
-                <span aria-hidden="true">{s.emoji}</span> {s.title}
-              </h2>
-              {s.id === person.lead && ready.length > 1 && <span className="badge lead">Picked for you</span>}
+          <section className={s.id === person.lead ? 'invite-station station lead' : 'invite-station station'} key={s.id} aria-labelledby={`station-${s.id}`}>
+            <div className="invite-kicker">
+              <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <p>{s.id === person.lead ? 'Picked for you' : 'More in your parcel'}</p>
             </div>
+            <h2 id={`station-${s.id}`}>
+              <StationIcon id={s.id} /> {s.title}
+            </h2>
             <Card output={results[s.id].output} family={family} person={person} full={false} />
-            <p style={{ marginBottom: 0 }}>
-              <Link href={`/p/${token}/${s.id}`}>Open {s.title.toLowerCase()} →</Link>
-            </p>
+            <Link className="station-link" href={`/p/${token}/${s.id}`} prefetch={false}>Open {s.title.toLowerCase()} →</Link>
           </section>
         );
       })}
-
-      <p className="footer">
-        <Link href={`/p/${token}/answer`}>Change my answers</Link>
-      </p>
-    </>
+    </UnwrapInvite>
   );
 }

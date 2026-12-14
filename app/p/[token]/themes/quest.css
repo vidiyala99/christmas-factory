@@ -1,0 +1,770 @@
+.invite[data-theme='adventure'] {
+  --cream: #070c18;
+  --tissue: #10192b;
+  --ink: #f1f3f7;
+  --muted: #bdc8d8;
+  --line: #35445d;
+  --red: #f3cf72;
+  --red-dark: #d6aa4b;
+  --green: #8fc5ca;
+  --green-dark: #467f88;
+  --gold: #f3cf72;
+  --display: var(--font-quest-display), Georgia, serif;
+  --body: var(--font-quest-body), system-ui, sans-serif;
+  --hand: var(--font-hand), 'Segoe Print', Georgia, serif;
+  --radius: 14px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --dur: 560ms;
+  --stagger: 70ms;
+  --th-accent: #f3cf72;
+  --th-accent-2: #9fcbd0;
+  --th-accent-2-deep: #467f88;
+  --th-paper: #10192b;
+  --th-paper-deep: #0a1221;
+  --th-rule: #35445d;
+  --th-margin: #78622e;
+  --th-twine: #b18a3c;
+  --th-ink: #f1f3f7;
+  --th-heading: #fff2c2;
+  --th-on-dark: #fff8e5;
+  --th-muted: #bdc8d8;
+  --th-ok: #a7dab7;
+  --th-gift-rule: #3b4a61;
+  --th-font-display: var(--display);
+  --th-font-body: var(--body);
+  --th-radius: 14px;
+  --th-shadow: 0 22px 48px -24px rgb(0 0 0 / .8);
+  --th-motion: 560ms;
+  --th-ease: cubic-bezier(.16, 1, .3, 1);
+  --quest-night: #070c18;
+  --quest-panel: #10192b;
+  --quest-gold: #f3cf72;
+  --quest-gold-ink: #362809;
+  color: var(--th-ink);
+  background: var(--quest-night);
+  color-scheme: dark;
+  font-family: var(--th-font-body);
+  scrollbar-color: var(--quest-gold) var(--quest-night);
+}
+
+.invite[data-theme='adventure'] ::selection {
+  color: var(--quest-gold-ink);
+  background: var(--quest-gold);
+}
+
+.invite[data-theme='adventure'] :where(a, button, input, textarea, select) {
+  caret-color: var(--quest-gold);
+}
+
+.invite[data-theme='adventure'] :where(a, button, input, textarea, select):focus-visible {
+  outline-color: var(--quest-gold);
+}
+
+.invite[data-theme='adventure'] .invite-stage {
+  position: relative;
+  min-height: 100svh;
+  align-content: center;
+  padding: clamp(28px, 5vw, 72px) clamp(18px, 4vw, 64px) 36px;
+  background:
+    radial-gradient(circle at 18% 12%, rgb(243 207 114 / .09), transparent 26%),
+    var(--quest-night);
+}
+
+.invite[data-theme='adventure'] .invite-stage > .eyebrow {
+  width: min(1180px, 100%);
+  margin: 0 0 24px;
+  color: var(--quest-gold);
+  text-align: left;
+  letter-spacing: .18em;
+}
+
+.invite[data-theme='adventure'] .invite-parcel {
+  width: min(1180px, 100%);
+  min-height: clamp(540px, 66vh, 680px);
+  filter: drop-shadow(0 30px 38px rgb(0 0 0 / .48));
+}
+
+.invite[data-theme='adventure'] .parcel-paper {
+  filter: none;
+}
+
+.invite[data-theme='adventure'] .parcel-half {
+  background:
+    linear-gradient(105deg, rgb(4 8 18 / .34), transparent 45%, rgb(4 8 18 / .16)),
+    url('./quest/quest-scene.svg') center / cover no-repeat;
+}
+
+.invite[data-theme='adventure'] .parcel-ribbon-down {
+  inset-inline: 47%;
+  background: linear-gradient(90deg, #84621f, #f3cf72 24%, #fff0b0 50%, #d8aa46 76%, #765519);
+}
+
+.invite[data-theme='adventure'] .parcel-ribbon-across {
+  inset-block: 55% 37%;
+  background: linear-gradient(#84621f, #f3cf72 24%, #fff0b0 50%, #d8aa46 76%, #765519);
+}
+
+.invite[data-theme='adventure'] .parcel-tag {
+  top: 8%;
+  right: 5%;
+  max-width: 44%;
+  padding: 14px 20px;
+  color: var(--quest-gold-ink);
+  background: #fff0bd;
+  clip-path: none;
+  border-radius: 4px;
+  font-family: var(--th-font-display);
+  font-size: clamp(1.25rem, 3vw, 1.8rem);
+  transform: rotate(3deg);
+}
+
+.invite[data-theme='adventure'] .parcel-tag::before {
+  background: #806224;
+}
+
+.invite[data-theme='adventure'] .parcel-tag small {
+  color: #6c5019;
+}
+
+.invite[data-theme='adventure'] .parcel-inside {
+  isolation: isolate;
+  justify-items: start;
+  align-content: center;
+  padding: clamp(34px, 6vw, 88px);
+  color: var(--th-on-dark);
+  text-align: left;
+  background:
+    linear-gradient(90deg, rgb(5 9 20 / .96) 0%, rgb(5 9 20 / .84) 35%, rgb(5 9 20 / .16) 73%, transparent 100%),
+    url('./quest/quest-scene.svg') center / cover no-repeat;
+  border-radius: 12px;
+  box-shadow: 0 30px 80px -30px #000;
+}
+
+.invite[data-theme='adventure'] .parcel-inside > :not(.theme-motif) {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.invite[data-theme='adventure'] .theme-motif {
+  position: absolute;
+  top: clamp(24px, 4vw, 48px);
+  left: clamp(28px, 5vw, 72px);
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  color: var(--quest-gold);
+}
+
+.invite[data-theme='adventure'] .parcel-inside .eyebrow {
+  margin: 0 0 20px;
+  color: var(--quest-gold);
+  font-size: .76rem;
+  letter-spacing: .2em;
+}
+
+.invite[data-theme='adventure'] .parcel-inside h1 {
+  max-width: 10ch;
+  margin: 0;
+  color: #fff9e9;
+  font-family: var(--th-font-display);
+  font-size: clamp(3.4rem, 7.1vw, 5.75rem);
+  font-weight: 650;
+  letter-spacing: -.035em;
+  line-height: .94;
+  text-wrap: balance;
+}
+
+.invite[data-theme='adventure'] .parcel-inside h1 em {
+  margin-top: .12em;
+  color: var(--quest-gold);
+  font-size: .84em;
+  font-style: italic;
+  line-height: 1;
+}
+
+.invite[data-theme='adventure'] .parcel-inside p:last-child {
+  max-width: 34ch;
+  margin: 24px 0 0;
+  color: #d2dceb;
+  font-size: clamp(1rem, 1.5vw, 1.16rem);
+  line-height: 1.65;
+}
+
+.invite[data-theme='adventure'] .unwrap-form {
+  margin-top: 4px;
+}
+
+.invite[data-theme='adventure'] .btn.parcel-cta {
+  min-width: 190px;
+  color: var(--quest-gold-ink);
+  background: var(--quest-gold);
+  border-color: var(--quest-gold);
+  border-radius: 999px;
+  box-shadow: 0 10px 28px -12px rgb(243 207 114 / .58);
+  font-family: var(--th-font-display);
+  font-size: 1.35rem;
+  font-style: normal;
+  font-weight: 700;
+  transition: transform 150ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease-out, box-shadow 150ms ease-out;
+}
+
+.invite[data-theme='adventure'] .btn.parcel-cta:active {
+  transform: scale(.97);
+}
+
+.invite[data-theme='adventure'] .parcel-next {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: #d8e2ef;
+  text-underline-offset: .35em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invite[data-theme='adventure'] [data-parcel-stage='open'] .parcel-inside {
+    animation: quest-arrive var(--th-motion) var(--th-ease) both;
+  }
+}
+
+.invite[data-theme='adventure'] .parcel-burst {
+  background:
+    radial-gradient(circle at 15% 25%, var(--quest-gold) 0 4px, transparent 5px),
+    radial-gradient(circle at 85% 30%, #fff8dc 0 3px, transparent 4px),
+    radial-gradient(circle at 20% 80%, #fff8dc 0 3px, transparent 4px),
+    radial-gradient(circle at 80% 75%, var(--quest-gold) 0 4px, transparent 5px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invite[data-theme='adventure'] [data-parcel-stage='opening'] .parcel-burst {
+    animation: quest-burst 800ms cubic-bezier(.16, 1, .3, 1) 260ms both;
+  }
+}
+
+.invite[data-theme='adventure'] .invite-contents {
+  max-width: 1240px;
+  padding-block: clamp(30px, 5vw, 72px) 64px;
+  color: var(--th-ink);
+  background: var(--quest-night);
+}
+
+.invite[data-theme='adventure'] .invite-station {
+  position: relative;
+  margin: 0;
+  padding: clamp(30px, 5vw, 58px) 0;
+  color: var(--th-ink);
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.invite[data-theme='adventure'] .invite-kicker {
+  gap: 10px;
+  color: var(--quest-gold);
+}
+
+.invite[data-theme='adventure'] .invite-kicker span {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  color: var(--quest-gold);
+  background: #172238;
+  border: 1px solid #5c5133;
+  border-radius: 50%;
+  font-family: var(--th-font-body);
+  font-size: .76rem;
+  font-style: normal;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.invite[data-theme='adventure'] .invite-kicker p {
+  color: #d8e1ed;
+  letter-spacing: .14em;
+}
+
+.invite[data-theme='adventure'] .invite-kicker::after {
+  background: linear-gradient(90deg, #5c5133, transparent);
+}
+
+.invite[data-theme='adventure'] .invite-station > h2 {
+  margin: 14px 0 28px;
+  color: var(--th-heading);
+  font-family: var(--th-font-display);
+  font-size: clamp(2rem, 4.6vw, 3.7rem);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.invite[data-theme='adventure'] .invite-station h3 {
+  color: #f5f6f8;
+  font-family: var(--th-font-display);
+  font-weight: 600;
+}
+
+.invite[data-theme='adventure'] .invite-station p {
+  color: var(--th-muted);
+}
+
+.invite[data-theme='adventure'] .invite-station :where(.hint, .cite) {
+  color: var(--th-muted);
+}
+
+.invite[data-theme='adventure'] .station-slot + .station-slot {
+  border-color: var(--th-rule);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invite[data-theme='adventure'] .station-reveal {
+    animation: quest-log-unlock var(--th-motion) var(--th-ease) both;
+  }
+
+  .invite[data-theme='adventure'] .station-reveal:nth-child(2) { animation-delay: var(--stagger); }
+  .invite[data-theme='adventure'] .station-reveal:nth-child(3) { animation-delay: calc(var(--stagger) * 2); }
+  .invite[data-theme='adventure'] .station-reveal:nth-child(n+4) { animation-delay: calc(var(--stagger) * 3); }
+}
+
+.invite[data-theme='adventure'] .giftee {
+  position: relative;
+  margin: 0 0 34px;
+  padding: clamp(24px, 4vw, 40px);
+  overflow: hidden;
+  color: var(--th-ink);
+  text-align: left;
+  background:
+    radial-gradient(circle at 88% 24%, rgb(243 207 114 / .18), transparent 26%),
+    #131e33;
+  border: 1px solid #5c5133;
+  border-radius: var(--th-radius);
+}
+
+.invite[data-theme='adventure'] .giftee::after {
+  content: '';
+  position: absolute;
+  right: clamp(22px, 5vw, 64px);
+  top: 50%;
+  width: 64px;
+  aspect-ratio: 1;
+  background: var(--quest-gold);
+  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 62%, 50% 100%, 40% 62%, 0 50%, 40% 38%);
+  opacity: .72;
+  transform: translateY(-50%);
+}
+
+.invite[data-theme='adventure'] .giftee p {
+  max-width: calc(100% - 100px);
+  margin: 0;
+  color: #d5deeb;
+}
+
+.invite[data-theme='adventure'] .giftee .name {
+  max-width: calc(100% - 100px);
+  margin: 8px 0 12px;
+  color: var(--quest-gold);
+  font-family: var(--th-font-display);
+  font-size: clamp(2.6rem, 6vw, 4.6rem);
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  line-height: 1;
+}
+
+.invite[data-theme='adventure'] .invite-station:has(> .gift) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.invite[data-theme='adventure'] .invite-station:has(> .gift) > :not(.gift) {
+  grid-column: 1 / -1;
+}
+
+.invite[data-theme='adventure'] .gift {
+  min-width: 0;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  margin: 0;
+  padding: 22px;
+  color: var(--th-ink);
+  background: var(--quest-panel);
+  border: 1px solid var(--th-gift-rule);
+  border-radius: var(--th-radius);
+  transition: transform 180ms cubic-bezier(.23, 1, .32, 1), border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.invite[data-theme='adventure'] .gift::before {
+  content: '';
+  width: 28px;
+  height: 28px;
+  flex: 0 0 auto;
+  background: var(--quest-gold);
+  clip-path: polygon(50% 0, 62% 34%, 100% 50%, 62% 66%, 50% 100%, 38% 66%, 0 50%, 38% 34%);
+}
+
+.invite[data-theme='adventure'] .gift h3 {
+  margin-bottom: 10px;
+  color: #fff3c9;
+  font-size: 1.3rem;
+  line-height: 1.15;
+}
+
+.invite[data-theme='adventure'] .gift p {
+  margin: 0;
+  color: #c6d0df;
+  font-size: .94rem;
+  line-height: 1.6;
+}
+
+.invite[data-theme='adventure'] .price {
+  margin-top: auto;
+  color: var(--quest-gold);
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.invite[data-theme='adventure'] .memory-card {
+  margin: 12px 0;
+  padding: 20px 22px;
+  color: var(--th-ink);
+  background: #0d1728;
+  border: 1px solid var(--th-rule);
+  border-radius: var(--th-radius);
+  box-shadow: none;
+}
+
+.invite[data-theme='adventure'] .memory-card .quote {
+  color: #e8edf4;
+  font-family: var(--th-font-display);
+  font-size: 1.18rem;
+  font-style: italic;
+}
+
+.invite[data-theme='adventure'] :where(.station-link, .footer a) {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--quest-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: .35em;
+}
+
+.invite[data-theme='adventure'] .station-link {
+  margin-top: 20px;
+}
+
+.invite[data-theme='adventure'] .invite-rsvp {
+  margin-top: 32px;
+  padding: clamp(24px, 4vw, 38px);
+  color: var(--quest-gold-ink);
+  background: var(--quest-gold);
+  border: 0;
+  border-radius: var(--th-radius);
+  box-shadow: 0 18px 42px -26px rgb(243 207 114 / .5);
+}
+
+.invite[data-theme='adventure'] .invite-rsvp h2,
+.invite[data-theme='adventure'] .invite-rsvp .eyebrow,
+.invite[data-theme='adventure'] .invite-rsvp .ok {
+  color: var(--quest-gold-ink);
+}
+
+.invite[data-theme='adventure'] .invite-rsvp .eyebrow {
+  letter-spacing: .14em;
+}
+
+.invite[data-theme='adventure'] .invite-rsvp .btn.primary {
+  color: var(--quest-gold);
+  background: #111a2b;
+  border-color: #111a2b;
+  transition: transform 150ms cubic-bezier(.23, 1, .32, 1), background-color 150ms ease-out;
+}
+
+.invite[data-theme='adventure'] .invite-rsvp .btn.primary:active {
+  transform: scale(.97);
+}
+
+.invite[data-theme='adventure'] :where(.family-strip, .guest-list) {
+  color: var(--th-ink);
+  background: var(--quest-panel);
+  border: 1px solid var(--th-rule);
+  border-radius: var(--th-radius);
+}
+
+.invite[data-theme='adventure'] :where(.family-strip, .guest-list) :where(h2, h3) {
+  color: var(--th-heading);
+  font-family: var(--th-font-display);
+}
+
+.invite[data-theme='adventure'] :where(.family-strip, .guest-list) :where(p, li) {
+  color: var(--th-muted);
+}
+
+.invite[data-theme='adventure'] :where(.family-strip, .guest-list) .people > li {
+  border-color: var(--th-rule);
+}
+
+.invite[data-theme='adventure'] :where(.family-strip, .guest-list) .badge.rsvp,
+.invite[data-theme='adventure'] .badge.rsvp {
+  color: #dcebd8;
+  background: #264837;
+}
+
+.invite[data-theme='adventure'] .footer {
+  color: var(--th-muted);
+}
+
+.invite[data-theme='adventure'] .shopping-receipt {
+  --receipt-paper: #10192b;
+  --receipt-red: #f3cf72;
+  --receipt-pine: #9fcbd0;
+  --receipt-ink: #f1f3f7;
+  --receipt-muted: #bdc8d8;
+  --receipt-rule: #35445d;
+  margin: 0;
+  background: var(--quest-panel);
+  border: 1px solid #5c5133;
+  border-radius: var(--th-radius);
+  box-shadow: none;
+}
+
+.invite[data-theme='adventure'] .shopping-receipt::after {
+  display: none;
+}
+
+.invite[data-theme='adventure'] .shopping-receipt-stamp {
+  color: var(--quest-gold);
+  transform: none;
+}
+
+.invite[data-theme='adventure'] .shopping-receipt-summary span {
+  color: #dcebd8;
+  background: #264837;
+}
+
+/* Inline station illustration styles require scoped, explicit theme overrides. */
+.invite[data-theme='adventure'] .invite-station > article,
+.invite[data-theme='adventure'] .invite-station > figure {
+  color: var(--th-ink) !important;
+  background: var(--quest-panel) !important;
+  border: 1px solid var(--th-rule) !important;
+  border-radius: var(--th-radius) !important;
+  box-shadow: none !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article {
+  margin-block: 0 !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article h3 {
+  color: var(--quest-gold) !important;
+  font-family: var(--th-font-display) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article header p {
+  color: var(--th-muted) !important;
+  border-color: var(--th-rule) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article header p:first-child,
+.invite[data-theme='adventure'] .invite-station > article h4 {
+  color: var(--quest-gold) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article li,
+.invite[data-theme='adventure'] .invite-station > article li span {
+  color: #c6d0df !important;
+  border-color: var(--th-rule) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article li strong {
+  color: var(--th-accent-2) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > article > p:last-child {
+  color: #dcebd8 !important;
+  background: #17372f !important;
+  border: 1px solid #37634c !important;
+  border-radius: 8px;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure {
+  margin-block: 0 !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure figcaption,
+.invite[data-theme='adventure'] .invite-station > figure small {
+  color: var(--th-muted) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure strong {
+  color: #fff2c2 !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure > div > strong {
+  color: var(--quest-gold) !important;
+}
+
+.invite[data-theme='adventure'] .invite-station > figure ul,
+.invite[data-theme='adventure'] .invite-station > figure span[aria-hidden='true'] {
+  border-color: #5c5133 !important;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .invite[data-theme='adventure'] .btn.parcel-cta:hover {
+    background: #ffe29a;
+    box-shadow: 0 14px 32px -12px rgb(243 207 114 / .68);
+    transform: translateY(-2px);
+  }
+
+  .invite[data-theme='adventure'] .gift:hover {
+    background: #142038;
+    border-color: #8b773f;
+    transform: translateY(-2px);
+  }
+
+  .invite[data-theme='adventure'] .invite-rsvp .btn.primary:hover {
+    background: #1c2a42;
+    transform: translateY(-2px);
+  }
+
+  .invite[data-theme='adventure'] :where(.station-link, .footer a, .parcel-next):hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@media (max-width: 900px) {
+  .invite[data-theme='adventure'] .invite-station:has(> .gift) {
+    grid-template-columns: 1fr;
+  }
+
+  .invite[data-theme='adventure'] .gift {
+    min-height: 0;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: start;
+  }
+
+  .invite[data-theme='adventure'] .gift::before {
+    margin-top: 2px;
+  }
+
+  .invite[data-theme='adventure'] .price {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .invite[data-theme='adventure'] .invite-stage {
+    min-height: 100svh;
+    padding: 22px 16px 26px;
+  }
+
+  .invite[data-theme='adventure'] .invite-stage > .eyebrow {
+    margin-bottom: 16px;
+    font-size: .68rem;
+  }
+
+  .invite[data-theme='adventure'] .invite-parcel {
+    min-height: min(650px, 72svh);
+  }
+
+  .invite[data-theme='adventure'] .parcel-inside {
+    align-content: end;
+    padding: 28px 24px 38px;
+    background:
+      linear-gradient(0deg, rgb(5 9 20 / .98) 0%, rgb(5 9 20 / .86) 48%, rgb(5 9 20 / .16) 100%),
+      url('./quest/quest-scene.svg') 65% center / cover no-repeat;
+  }
+
+  .invite[data-theme='adventure'] .theme-motif {
+    top: 24px;
+    left: 24px;
+  }
+
+  .invite[data-theme='adventure'] .parcel-inside h1 {
+    max-width: 9ch;
+    font-size: clamp(2.8rem, 14vw, 4rem);
+  }
+
+  .invite[data-theme='adventure'] .parcel-inside .eyebrow {
+    margin-bottom: 12px;
+    font-size: .68rem;
+  }
+
+  .invite[data-theme='adventure'] .parcel-inside p:last-child {
+    margin-top: 16px;
+    font-size: .98rem;
+  }
+
+  .invite[data-theme='adventure'] .parcel-tag {
+    right: 7%;
+    max-width: 60%;
+    padding: 10px 14px 10px 22px;
+  }
+
+  .invite[data-theme='adventure'] .giftee::after {
+    right: 24px;
+    width: 40px;
+  }
+
+  .invite[data-theme='adventure'] .giftee :where(p, .name) {
+    max-width: calc(100% - 58px);
+  }
+
+  .invite[data-theme='adventure'] .giftee .name {
+    font-size: clamp(1.8rem, 8.5vw, 2.6rem);
+    overflow-wrap: break-word;
+  }
+
+  .invite[data-theme='adventure'] .gift {
+    display: flex;
+    padding: 20px;
+  }
+
+  .invite[data-theme='adventure'] .gift .price {
+    margin-top: 2px;
+  }
+
+  .invite[data-theme='adventure'] .invite-rsvp {
+    align-items: flex-start;
+  }
+
+  .invite[data-theme='adventure'] .invite-rsvp form,
+  .invite[data-theme='adventure'] .invite-rsvp .btn {
+    width: 100%;
+  }
+}
+
+@keyframes quest-arrive {
+  from { opacity: .35; clip-path: inset(0 0 16% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+
+@keyframes quest-log-unlock {
+  from { opacity: 0; transform: translateY(16px); clip-path: inset(0 0 18% 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(0); }
+}
+
+@keyframes quest-burst {
+  0% { opacity: 0; transform: scale(.85); }
+  30% { opacity: .9; }
+  100% { opacity: 0; transform: scale(1.16); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .invite[data-theme='adventure'] [data-parcel-stage='open'] .parcel-inside,
+  .invite[data-theme='adventure'] .station-reveal,
+  .invite[data-theme='adventure'] [data-parcel-stage='opening'] .parcel-burst {
+    animation: none;
+  }
+
+  .invite[data-theme='adventure'] :where(.gift, .btn, .parcel-cta) {
+    transition-duration: 0ms;
+  }
+}

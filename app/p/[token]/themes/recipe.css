@@ -1,0 +1,781 @@
+/* A family recipe book: ruled index cards, stamped steps, and baker's twine. */
+.invite[data-theme='recipe'] {
+  --cream: #f5eddf;
+  --tissue: #fffaf0;
+  --ink: #38251b;
+  --muted: #715748;
+  --line: #d7c4a9;
+  --red: #a3342d;
+  --red-dark: #76231f;
+  --green: #385c45;
+  --green-dark: #233e2e;
+  --gold: #c48a38;
+  --display: var(--font-display), Georgia, serif;
+  --body: var(--font-body), system-ui, sans-serif;
+  --hand: var(--font-hand), 'Segoe Print', Georgia, serif;
+  --radius: 5px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --dur: 240ms;
+  --stagger: 60ms;
+  --recipe-rule: #c6d7df;
+  --recipe-twine: #b4453b;
+  min-height: 100vh;
+  color: var(--ink);
+  background: var(--cream);
+  accent-color: var(--red);
+  caret-color: var(--red);
+}
+
+.invite[data-theme='recipe'] ::selection {
+  color: var(--tissue);
+  background: var(--red);
+}
+
+.invite[data-theme='recipe'] :where(a, button, input, select, textarea):focus-visible {
+  outline-color: var(--red-dark);
+  text-decoration-thickness: 2px;
+}
+
+.invite[data-theme='recipe'] .invite-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  align-content: center;
+  gap: clamp(20px, 3vw, 30px);
+  padding: clamp(28px, 5vw, 64px) clamp(18px, 6vw, 88px) clamp(36px, 5vw, 64px);
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, transparent 0 clamp(22px, 5vw, 72px), rgba(163, 52, 45, 0.2) clamp(22px, 5vw, 72px) calc(clamp(22px, 5vw, 72px) + 2px), transparent calc(clamp(22px, 5vw, 72px) + 2px)),
+    repeating-linear-gradient(0deg, transparent 0 33px, rgba(116, 151, 165, 0.13) 33px 34px),
+    var(--cream);
+}
+
+.invite[data-theme='recipe'] .invite-stage::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto 0 0;
+  width: clamp(10px, 1.4vw, 20px);
+  background: repeating-linear-gradient(135deg, var(--recipe-twine) 0 4px, var(--tissue) 4px 8px);
+  opacity: 0.82;
+}
+
+.invite[data-theme='recipe'] .invite-stage > .eyebrow {
+  margin: 0 0 clamp(4px, 2vw, 18px);
+  color: var(--green);
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+}
+
+.invite[data-theme='recipe'] .invite-parcel {
+  width: min(100%, 740px);
+  min-height: clamp(320px, 42vw, 470px);
+}
+
+.invite[data-theme='recipe'] .parcel-paper {
+  filter: drop-shadow(0 26px 24px rgba(56, 37, 27, 0.34));
+}
+
+.invite[data-theme='recipe'] .parcel-half {
+  background:
+    repeating-linear-gradient(0deg, rgba(163, 52, 45, 0.2) 0 18px, transparent 18px 36px),
+    repeating-linear-gradient(90deg, rgba(163, 52, 45, 0.2) 0 18px, transparent 18px 36px),
+    repeating-linear-gradient(0deg, transparent 0 18px, rgba(163, 52, 45, 0.12) 18px 36px),
+    #f9efdd;
+}
+
+.invite[data-theme='recipe'] .parcel-ribbon-down {
+  inset: 0 47.5%;
+  background: repeating-linear-gradient(135deg, var(--recipe-twine) 0 4px, var(--tissue) 4px 8px);
+}
+
+.invite[data-theme='recipe'] .parcel-ribbon-across {
+  inset: 56% 0 38%;
+  background: repeating-linear-gradient(45deg, var(--recipe-twine) 0 4px, var(--tissue) 4px 8px);
+}
+
+.invite[data-theme='recipe'] .parcel-bow {
+  filter: sepia(0.4) saturate(0.65) drop-shadow(0 7px 8px rgba(56, 37, 27, 0.32));
+}
+
+.invite[data-theme='recipe'] .parcel-tag {
+  max-width: 52%;
+  padding: 12px 18px 13px 38px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  clip-path: none;
+  color: var(--ink);
+  background:
+    linear-gradient(90deg, transparent 0 26px, rgba(163, 52, 45, 0.46) 26px 28px, transparent 28px),
+    repeating-linear-gradient(0deg, var(--tissue) 0 25px, var(--recipe-rule) 25px 26px);
+  box-shadow: 0 10px 18px -12px rgba(56, 37, 27, 0.65);
+}
+
+.invite[data-theme='recipe'] .parcel-tag::before {
+  display: none;
+}
+
+.invite[data-theme='recipe'] .parcel-tag small {
+  color: var(--green);
+}
+
+.invite[data-theme='recipe'] .parcel-inside {
+  justify-items: start;
+  align-content: center;
+  padding: clamp(40px, 7vw, 72px) clamp(30px, 7vw, 74px) clamp(40px, 7vw, 72px) clamp(58px, 9vw, 96px);
+  overflow: hidden;
+  border-radius: 4px;
+  text-align: left;
+  background:
+    linear-gradient(90deg, transparent 0 clamp(36px, 6vw, 62px), rgba(163, 52, 45, 0.48) clamp(36px, 6vw, 62px) calc(clamp(36px, 6vw, 62px) + 2px), transparent calc(clamp(36px, 6vw, 62px) + 2px)),
+    repeating-linear-gradient(0deg, var(--tissue) 0 33px, var(--recipe-rule) 33px 34px);
+  box-shadow: 0 24px 48px -24px rgba(56, 37, 27, 0.62);
+}
+
+.invite[data-theme='recipe'] .parcel-inside::after {
+  content: '¼  ·  ½  ·  1';
+  position: absolute;
+  top: 22px;
+  right: 24px;
+  padding: 5px 8px;
+  border: 2px solid rgba(56, 92, 69, 0.68);
+  border-radius: 3px;
+  color: var(--green);
+  font: 700 0.76rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.12em;
+  opacity: 0.78;
+}
+
+.invite[data-theme='recipe'] .theme-motif {
+  width: 54px;
+  height: 64px;
+  margin: 0 0 14px;
+  color: var(--red);
+}
+
+.invite[data-theme='recipe'] .parcel-inside .eyebrow {
+  margin-bottom: 12px;
+  color: var(--green);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+}
+
+.invite[data-theme='recipe'] .parcel-inside h1 {
+  max-width: 15ch;
+  color: var(--ink);
+  font-size: clamp(2.15rem, 5.6vw, 4.5rem);
+  font-variation-settings: 'SOFT' 80;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+
+.invite[data-theme='recipe'] .parcel-inside h1 em {
+  margin-top: 8px;
+  color: var(--red);
+  font-size: 1.12em;
+  font-weight: 620;
+}
+
+.invite[data-theme='recipe'] .parcel-inside p:last-child {
+  max-width: 32ch;
+  margin: 18px 0 0;
+  color: var(--muted);
+  font: 500 clamp(1.35rem, 2.4vw, 1.75rem)/1.2 var(--hand);
+  text-wrap: balance;
+}
+
+.invite[data-theme='recipe'] .btn {
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  color: var(--red-dark);
+  font-family: var(--body);
+  font-weight: 700;
+  box-shadow: 0 8px 16px -12px rgba(56, 37, 27, 0.75);
+}
+
+.invite[data-theme='recipe'] .btn.primary,
+.invite[data-theme='recipe'] .btn.parcel-cta {
+  border-color: var(--red);
+  color: var(--tissue);
+  background: var(--red);
+}
+
+.invite[data-theme='recipe'] .unwrap-form .parcel-cta {
+  min-width: 168px;
+  font: 650 1.05rem var(--body);
+  letter-spacing: 0.02em;
+}
+
+.invite[data-theme='recipe'] .parcel-next {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 16px;
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  color: var(--red-dark);
+  background: var(--tissue);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.invite[data-theme='recipe'] .invite-contents {
+  max-width: 1220px;
+  padding-block: clamp(38px, 6vw, 76px) clamp(48px, 7vw, 84px);
+}
+
+.invite[data-theme='recipe'] .station-slot {
+  position: relative;
+  min-width: 0;
+}
+
+.invite[data-theme='recipe'] .station-slot + .station-slot {
+  border-top: 0;
+}
+
+.invite[data-theme='recipe'] .invite-station {
+  position: relative;
+  counter-reset: recipe-gift;
+  margin-top: 28px;
+  padding: clamp(26px, 4vw, 42px) clamp(20px, 3vw, 34px) clamp(32px, 5vw, 48px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 33px, rgba(198, 215, 223, 0.45) 33px 34px),
+    var(--tissue);
+}
+
+.invite[data-theme='recipe'] .invite-station::before {
+  content: '';
+  position: absolute;
+  top: -13px;
+  left: 24px;
+  width: 116px;
+  height: 13px;
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: var(--tissue);
+  clip-path: polygon(0 100%, 8px 0, 82% 0, 100% 100%);
+}
+
+.invite[data-theme='recipe'] .invite-kicker {
+  gap: 12px;
+  color: var(--green);
+}
+
+.invite[data-theme='recipe'] .invite-kicker::after {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 11px);
+}
+
+.invite[data-theme='recipe'] .invite-kicker span {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  font: 750 0.84rem/1 var(--body);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 3px var(--cream);
+  background: var(--tissue);
+}
+
+.invite[data-theme='recipe'] .invite-kicker p {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+}
+
+.invite[data-theme='recipe'] .invite-station > h2 {
+  max-width: 22ch;
+  margin: 16px 0 28px;
+  color: var(--red-dark);
+  font-size: clamp(2.15rem, 5vw, 3.75rem);
+  font-style: normal;
+  font-variation-settings: 'SOFT' 70;
+  font-weight: 580;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.invite[data-theme='recipe'] .invite-station > h2 > span {
+  display: none;
+}
+
+.invite[data-theme='recipe'] .invite-station h3 {
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-variation-settings: 'SOFT' 70;
+}
+
+.invite[data-theme='recipe'] .hint,
+.invite[data-theme='recipe'] .cite {
+  color: var(--muted);
+}
+
+.invite[data-theme='recipe'] .invite-station > .hint {
+  margin: -8px 0 20px;
+  font: 500 1.35rem/1.15 var(--hand);
+}
+
+.invite[data-theme='recipe'] .giftee {
+  margin: 0 0 30px;
+  padding: clamp(24px, 5vw, 38px) 0;
+  border: 0;
+  border-block: 1px dashed var(--line);
+  border-radius: 0;
+  color: var(--ink);
+  background: transparent;
+  box-shadow: none;
+}
+
+.invite[data-theme='recipe'] .giftee .name {
+  margin: 8px 0 12px;
+  color: var(--red);
+  font: italic 620 clamp(2.8rem, 7vw, 5rem)/0.98 var(--display);
+  letter-spacing: -0.035em;
+}
+
+.invite[data-theme='recipe'] .giftee p:last-child {
+  margin-top: 12px;
+  color: var(--green);
+  font: 500 1.35rem/1.1 var(--hand);
+}
+
+.invite[data-theme='recipe'] .gift {
+  counter-increment: recipe-gift;
+  position: relative;
+  gap: 16px;
+  padding: 20px 0 20px 58px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.invite[data-theme='recipe'] .gift::before {
+  content: counter(recipe-gift, decimal-leading-zero);
+  position: absolute;
+  top: 20px;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--green);
+  border-radius: 50%;
+  color: var(--green);
+  font-size: 0.72rem;
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+}
+
+.invite[data-theme='recipe'] .gift h3 {
+  margin-bottom: 5px;
+  font-family: var(--body);
+  font-size: 1rem;
+  font-weight: 750;
+}
+
+.invite[data-theme='recipe'] .gift p {
+  max-width: 62ch;
+  color: var(--muted);
+}
+
+.invite[data-theme='recipe'] .price {
+  align-self: flex-start;
+  margin-top: 1px;
+  padding: 6px 8px;
+  border: 1px dashed var(--green);
+  border-radius: 3px;
+  color: var(--green-dark);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.invite[data-theme='recipe'] .memory-card {
+  position: relative;
+  margin: 0;
+  padding: 22px 0;
+  border: 0;
+  border-top: 1px dashed var(--line);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.invite[data-theme='recipe'] .memory-card::before {
+  content: 'Kitchen note';
+  display: block;
+  margin-bottom: 8px;
+  color: var(--red);
+  font: 600 1.3rem/1 var(--hand);
+}
+
+.invite[data-theme='recipe'] .memory-card .quote {
+  max-width: 34ch;
+  color: var(--ink);
+  font: 500 1.55rem/1.12 var(--hand);
+}
+
+.invite[data-theme='recipe'] .station-link {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 20px;
+  border-bottom: 2px solid var(--red);
+  color: var(--red-dark);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.invite[data-theme='recipe'] .card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--tissue);
+  box-shadow: none;
+}
+
+.invite[data-theme='recipe'] .invite-station > article,
+.invite[data-theme='recipe'] .invite-station > figure,
+.invite[data-theme='recipe'] .invite-station > div[class*='receipt'] {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.invite[data-theme='recipe'] .invite-rsvp {
+  position: relative;
+  align-self: start;
+  margin: 0;
+  padding: clamp(26px, 4vw, 38px);
+  border: 1px solid var(--line);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 33px, rgba(198, 215, 223, 0.5) 33px 34px),
+    var(--tissue);
+}
+
+.invite[data-theme='recipe'] .invite-rsvp::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  inset: 8px;
+  border: 1px dashed rgba(163, 52, 45, 0.45);
+  border-radius: 2px;
+}
+
+.invite[data-theme='recipe'] .invite-rsvp > * {
+  position: relative;
+  z-index: 1;
+}
+
+.invite[data-theme='recipe'] .invite-rsvp .eyebrow {
+  color: var(--green);
+}
+
+.invite[data-theme='recipe'] .invite-rsvp h2 {
+  color: var(--red-dark);
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  font-variation-settings: 'SOFT' 70;
+  letter-spacing: -0.025em;
+}
+
+.invite[data-theme='recipe'] .invite-rsvp form {
+  margin-top: 22px;
+}
+
+.invite[data-theme='recipe'] .invite-rsvp .btn {
+  min-width: 120px;
+}
+
+.invite[data-theme='recipe'] .footer {
+  margin-top: 32px;
+  color: var(--muted);
+}
+
+.invite[data-theme='recipe'] .footer a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  color: var(--green-dark);
+  text-underline-offset: 0.3em;
+}
+
+.invite[data-theme='recipe'] .guest-list {
+  border-color: var(--line);
+  background: var(--tissue);
+}
+
+.invite[data-theme='recipe'] .badge.ready,
+.invite[data-theme='recipe'] .badge.rsvp {
+  color: var(--green-dark);
+  background: #dce7d8;
+}
+
+.invite[data-theme='recipe'] .chip span {
+  border-color: var(--line);
+  color: var(--ink);
+  background: var(--tissue);
+}
+
+@media (min-width: 960px) {
+  .invite[data-theme='recipe'] .invite-stage {
+    grid-template-columns: minmax(0, 700px) minmax(280px, 380px);
+    justify-content: center;
+    column-gap: clamp(24px, 3vw, 48px);
+    padding-inline: clamp(36px, 4vw, 64px);
+  }
+
+  .invite[data-theme='recipe'] .invite-stage::before {
+    z-index: 3;
+    inset: 9% auto 9% calc(50% + clamp(140px, 11vw, 160px));
+    width: 12px;
+    transform: translateX(-50%);
+    box-shadow: 0 4px 12px rgba(56, 37, 27, 0.24);
+    opacity: 1;
+  }
+
+  .invite[data-theme='recipe'] .invite-stage::after {
+    content: '¼\A ½';
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: stretch;
+    width: 100%;
+    min-height: 470px;
+    display: grid;
+    place-items: center;
+    padding-top: 82px;
+    border-radius: 0 5px 5px 0;
+    color: rgba(163, 52, 45, 0.68);
+    background:
+      radial-gradient(circle at 50% 58%, transparent 0 54px, rgba(163, 52, 45, 0.48) 54px 57px, transparent 57px 64px, rgba(163, 52, 45, 0.25) 64px 66px, transparent 66px),
+      linear-gradient(90deg, transparent 0 calc(100% - 10px), #d5c1a2 calc(100% - 10px) calc(100% - 6px), #b39a78 calc(100% - 6px)),
+      linear-gradient(90deg, transparent 0 38px, rgba(163, 52, 45, 0.34) 38px 40px, transparent 40px),
+      repeating-linear-gradient(0deg, var(--tissue) 0 33px, var(--recipe-rule) 33px 34px);
+    box-shadow: 0 24px 48px -26px rgba(56, 37, 27, 0.55);
+    font: 650 2rem/1.05 var(--display);
+    letter-spacing: 0.12em;
+    text-align: center;
+    white-space: pre;
+  }
+
+  .invite[data-theme='recipe'] .invite-parcel {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .invite[data-theme='recipe'] .invite-stage > .eyebrow {
+    z-index: 1;
+    grid-column: 2;
+    grid-row: 2;
+    align-self: start;
+    justify-self: center;
+    margin-top: 34px;
+    padding: 6px 10px;
+    background: var(--tissue);
+  }
+
+  .invite[data-theme='recipe'] .unwrap-form,
+  .invite[data-theme='recipe'] .parcel-next {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: center;
+  }
+
+  .invite[data-theme='recipe'] .memory-card {
+    padding-left: 138px;
+  }
+
+  .invite[data-theme='recipe'] .memory-card::before {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    width: 116px;
+    margin: 0;
+  }
+
+  .invite[data-theme='recipe'] .invite-grid {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: clamp(30px, 3.5vw, 52px);
+  }
+
+  .invite[data-theme='recipe'] .invite-rsvp {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 620px) {
+  .invite[data-theme='recipe'] .invite-stage {
+    min-height: 100svh;
+    padding-inline: 16px;
+  }
+
+  .invite[data-theme='recipe'] .invite-stage::before {
+    width: 8px;
+  }
+
+  .invite[data-theme='recipe'] .invite-parcel {
+    min-height: 360px;
+  }
+
+  .invite[data-theme='recipe'] .invite-station {
+    padding-inline: 18px;
+  }
+
+  .invite[data-theme='recipe'] .parcel-inside {
+    padding: 54px 24px 42px 52px;
+    background:
+      linear-gradient(90deg, transparent 0 34px, rgba(163, 52, 45, 0.48) 34px 36px, transparent 36px),
+      repeating-linear-gradient(0deg, var(--tissue) 0 33px, var(--recipe-rule) 33px 34px);
+  }
+
+  .invite[data-theme='recipe'] .parcel-inside::after {
+    top: 16px;
+    right: 14px;
+    font-size: 0.66rem;
+  }
+
+  .invite[data-theme='recipe'] .parcel-inside h1 {
+    max-width: 13ch;
+    font-size: clamp(2rem, 10vw, 2.75rem);
+  }
+
+  .invite[data-theme='recipe'] .theme-motif {
+    width: 42px;
+    height: 48px;
+    margin-bottom: 10px;
+  }
+
+  .invite[data-theme='recipe'] .parcel-tag {
+    right: 4%;
+    max-width: 60%;
+    padding-left: 34px;
+  }
+
+  .invite[data-theme='recipe'] .gift {
+    gap: 10px;
+    padding-left: 44px;
+  }
+
+  .invite[data-theme='recipe'] .gift::before {
+    width: 32px;
+    height: 32px;
+  }
+
+  .invite[data-theme='recipe'] .gift .price {
+    padding: 5px 6px;
+  }
+
+  .invite[data-theme='recipe'] .invite-rsvp .btn {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .invite[data-theme='recipe'] [data-parcel-stage='open'] .parcel-inside {
+    animation: recipe-card-arrival 620ms var(--ease-out) both;
+  }
+
+  .invite[data-theme='recipe'] [data-parcel-stage='open'] .theme-motif {
+    animation: recipe-ink-arrival 400ms var(--ease-out) 140ms both;
+  }
+
+  .invite[data-theme='recipe'] [data-parcel-stage='open'] .parcel-inside h1 {
+    animation: recipe-ink-arrival 460ms var(--ease-out) 80ms both;
+  }
+
+  .invite[data-theme='recipe'] [data-parcel-stage='open'] .parcel-inside p:last-child {
+    animation: recipe-ink-arrival 400ms var(--ease-out) 190ms both;
+  }
+
+  .invite[data-theme='recipe'] .station-reveal {
+    animation: recipe-station-deal 440ms var(--ease-out) both;
+  }
+
+  .invite[data-theme='recipe'] .station-reveal:nth-child(2) {
+    animation-delay: var(--stagger);
+  }
+
+  .invite[data-theme='recipe'] .station-reveal:nth-child(3) {
+    animation-delay: calc(var(--stagger) * 2);
+  }
+
+  .invite[data-theme='recipe'] .station-reveal:nth-child(n + 4) {
+    animation-delay: calc(var(--stagger) * 3);
+  }
+
+  .invite[data-theme='recipe'] .btn {
+    transition: transform 150ms var(--ease-out), background-color 150ms ease, box-shadow 150ms var(--ease-out);
+  }
+
+  .invite[data-theme='recipe'] .btn:active {
+    transform: scale(0.97);
+    box-shadow: 0 3px 8px -8px rgba(56, 37, 27, 0.8);
+  }
+
+  .invite[data-theme='recipe'] .station-link {
+    transition: color 150ms ease, border-color 150ms ease, transform 150ms var(--ease-out);
+  }
+
+  .invite[data-theme='recipe'] .station-link:active,
+  .invite[data-theme='recipe'] .parcel-next:active {
+    transform: translateY(1px);
+  }
+
+  @keyframes recipe-card-arrival {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 16% 0);
+      transform: translateY(22px) rotate(-1deg);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: translateY(0) rotate(0);
+    }
+  }
+
+  @keyframes recipe-ink-arrival {
+    from {
+      opacity: 0;
+      transform: translateY(9px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes recipe-station-deal {
+    from {
+      opacity: 0;
+      clip-path: inset(0 0 10% 0);
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0);
+      transform: translateY(0);
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .invite[data-theme='recipe'] .btn:hover {
+    background: var(--red-dark);
+    box-shadow: 0 12px 22px -14px rgba(56, 37, 27, 0.85);
+  }
+
+  .invite[data-theme='recipe'] .station-link:hover {
+    border-color: var(--green);
+    color: var(--green-dark);
+  }
+}

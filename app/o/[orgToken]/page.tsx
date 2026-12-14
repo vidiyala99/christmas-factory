@@ -6,6 +6,7 @@ import { getFamilyByOrgToken, getFamilyClaim, storeKind } from '@/lib/store';
 import { hasGatewayCredentials } from '@/lib/generate';
 import { stationById } from '@/lib/stations';
 import type { PersonStatus } from '@/lib/types';
+import { ORGANIZER_STYLES } from '../organizer-styles';
 import { AddPersonForm } from './add-person-form';
 import { CopyLink } from './copy-link';
 import { resetClaimAction } from './reset-claim-action';
@@ -38,40 +39,43 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
   const retry = rebuildBlockedAction.bind(null, orgToken);
 
   return (
-    <>
-      <header className="hero">
-        <p className="eyebrow">Organizer view</p>
-        <h1>{family.people.length} people coming home</h1>
-        <p className="lede">
-          Share one family link so everyone can claim their own invite. Pages stay hidden until you approve them.
-          You can&apos;t see who drew whom here either.
-        </p>
-      </header>
-
-      <section className="card festive">
-        <div className="spread">
-          <div>
-            <strong>{family.approved ? 'Pages are revealed.' : 'Pages are hidden.'}</strong>
-            <p className="hint" style={{ margin: 0 }}>
-              {counts.ready ?? 0} ready · {counts.answered ?? 0} answered · {counts.waiting ?? 0} waiting ·{' '}
-              {counts.blocked ?? 0} blocked
-            </p>
+    <div className="cf-organizer">
+      <style>{ORGANIZER_STYLES}</style>
+      <header className="cf-org-hero">
+        <div className="cf-org-heading">
+          <div className="cf-org-topline">
+            <Link href="/">Christmas Factory</Link>
+            <span>Organizer view</span>
+          </div>
+          <h1>{family.people.length} people coming home</h1>
+          <p className="lede">
+            Share one family link so everyone can claim their own invite. Pages stay hidden until you approve them.
+            You can&apos;t see who drew whom here either.
+          </p>
+        </div>
+        <section className="cf-dispatch" aria-labelledby="dispatch-heading">
+          <div className="cf-dispatch-main">
+            <div>
+              <h2 id="dispatch-heading">{family.approved ? 'Pages are revealed.' : 'Pages are hidden.'}</h2>
+              <p className="hint">{family.approved ? 'The family link is ready to send.' : 'Review the invites, then reveal them when you’re ready.'}</p>
+            </div>
+            <ul className="cf-org-counts" aria-label="Invite status counts">
+              {(['ready', 'answered', 'waiting', 'blocked'] as const).map((status) => (
+                <li key={status}><strong>{counts[status] ?? 0}</strong><span>{status}</span></li>
+              ))}
+            </ul>
           </div>
           {family.approved ? (
             <form action={hide}>
-              <button className="btn small" type="submit">
-                Hide pages
-              </button>
+              <button className="btn small" type="submit">Hide pages</button>
             </form>
           ) : (
             <form action={approve}>
-              <button className="btn primary" type="submit">
-                Approve and reveal
-              </button>
+              <button className="btn primary" type="submit">Approve and reveal</button>
             </form>
           )}
-        </div>
-      </section>
+        </section>
+      </header>
 
       {family.approved && (
         <section className="card festive spread">
@@ -84,7 +88,7 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
       )}
 
       {family.lastRebuild && (
-        <section className="notice" aria-live="polite">
+        <section className="cf-org-notice" aria-live="polite">
           <strong>{family.lastRebuild.reason}.</strong>{' '}
           {family.lastRebuild.rebuilt.length
             ? `Rebuilt ${family.lastRebuild.rebuilt.length} page${family.lastRebuild.rebuilt.length === 1 ? '' : 's'}: ${family.lastRebuild.rebuilt.map(nameOf).join(', ')}. Everyone else's page was left alone.`
@@ -92,74 +96,75 @@ export default async function OrganizerPage({ params }: { params: Promise<{ orgT
         </section>
       )}
 
-      <section className="card">
-        <h2>Family</h2>
-        <ul className="people">
-          {family.people.map((p) => (
-            <li key={p.id}>
-              <div className="spread">
-                <div className="row">
-                  <strong>{p.name}</strong>
-                  <span className={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
-                  {rebuilt.has(p.id) && <span className="badge rebuilt">rebuilt</span>}
-                  {p.rsvp === 'yes' && <span className="badge rsvp">coming</span>}
-                  {claimed.has(p.id) && <span className={`badge ${familyLinkStyles.claimedBadge}`}>claimed</span>}
-                  {p.lead && stationById(p.lead) && (
-                    <span className="badge lead">
-                      opens with {stationById(p.lead)!.emoji} {stationById(p.lead)!.title}
-                    </span>
-                  )}
+      <div className="cf-org-layout">
+        <section className="cf-org-panel organizer-roster" aria-labelledby="family-heading">
+          <div className="cf-org-panel-heading">
+            <h2 id="family-heading">Family</h2>
+            <p>{family.people.length} {family.people.length === 1 ? 'person' : 'people'}</p>
+          </div>
+          <ul className="people">
+            {family.people.map((p) => (
+              <li key={p.id}>
+                <div className="cf-person-head">
+                  <div className="cf-person-identity">
+                    <strong className="guest-name">{p.name}</strong>
+                    <span className={`badge ${p.status}`}>{STATUS_LABEL[p.status]}</span>
+                    {rebuilt.has(p.id) && <span className="badge rebuilt">rebuilt</span>}
+                    {p.rsvp === 'yes' && <span className="badge rsvp">coming</span>}
+                    {claimed.has(p.id) && <span className={`badge ${familyLinkStyles.claimedBadge}`}>claimed</span>}
+                    {p.lead && stationById(p.lead) && (
+                      <span className="badge lead">opens with {stationById(p.lead)!.title}</span>
+                    )}
+                  </div>
+                  <div className="cf-person-actions">
+                    <Link className="btn small" href={`/o/${orgToken}/preview/${p.id}`}>Preview</Link>
+                    <CopyLink path={`/p/${p.token}`} />
+                    {claimed.has(p.id) && (
+                      <form action={resetClaimAction.bind(null, orgToken, p.id)}>
+                        <button type="submit" className={`btn small ${familyLinkStyles.resetButton}`} aria-label={`Reset claim for ${p.name}`}>Reset claim</button>
+                      </form>
+                    )}
+                  </div>
                 </div>
-                <div className="row">
-                  <Link className="btn small" href={`/o/${orgToken}/preview/${p.id}`}>
-                    Preview
-                  </Link>
-                  <CopyLink path={`/p/${p.token}`} />
-                  {claimed.has(p.id) && (
-                    <form action={resetClaimAction.bind(null, orgToken, p.id)}>
-                      <button type="submit" className={`btn small ${familyLinkStyles.resetButton}`} aria-label={`Reset claim for ${p.name}`}>Reset claim</button>
-                    </form>
-                  )}
-                </div>
-              </div>
-              {p.profile && (
-                <div className="profile-chips" aria-label={`What you told us about ${p.name}`}>
-                  {[...p.profile.interests, ...p.profile.diet, p.profile.relation, p.profile.dish, `$${p.profile.budget}`]
-                    .filter(Boolean)
-                    .map((x) => (
-                      <span key={x}>{x}</span>
-                    ))}
-                </div>
-              )}
-              {p.status === 'blocked' && p.blockReasons && (
-                <ul className="reasons">
-                  {p.blockReasons.map((r) => (
-                    <li key={r}>{r}</li>
-                  ))}
-                </ul>
-              )}
-            </li>
-          ))}
-        </ul>
-        {(counts.blocked ?? 0) > 0 && (
-          <form action={retry} style={{ marginTop: 12 }}>
-            <button className="btn small" type="submit">
-              Retry blocked pages
-            </button>
-          </form>
-        )}
-      </section>
+                {p.profile && (
+                  <div className="profile-chips" aria-label={`What you told us about ${p.name}`}>
+                    {[...p.profile.interests, ...p.profile.diet, p.profile.relation, p.profile.dish, `$${p.profile.budget}`]
+                      .filter(Boolean)
+                      .map((x) => <span key={x}>{x}</span>)}
+                  </div>
+                )}
+                {p.status === 'blocked' && p.blockReasons && (
+                  <ul className="reasons">
+                    {p.blockReasons.map((r) => <li key={r}>{r}</li>)}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          {(counts.blocked ?? 0) > 0 && (
+            <form action={retry} className="cf-org-retry">
+              <button className="btn small" type="submit">Retry blocked pages</button>
+            </form>
+          )}
+        </section>
 
-      <section className="card">
-        <h2>Add someone</h2>
-        <p className="hint">A late cousin? They slot into the draw and only one other page changes.</p>
-        <AddPersonForm orgToken={orgToken} />
-      </section>
+        <aside className="cf-org-aside">
+          <section className="cf-org-panel cf-org-add organizer-add" aria-labelledby="add-heading">
+            <h2 id="add-heading">Add someone</h2>
+            <p className="hint">A late cousin? They slot into the draw and only one other page changes.</p>
+            <AddPersonForm orgToken={orgToken} />
+          </section>
+          <p className="cf-org-privacy">
+            <strong>Keep this link private.</strong>
+            It is the organizer key. Secret Santa assignments stay hidden here, too.
+          </p>
+        </aside>
+      </div>
 
-      <p className="footer">
-        Keep this link private: it is the organizer key. Storage: {storeKind() === 'blob' ? 'Vercel Blob' : 'local file'}
+      <p className="cf-org-footer">
+        Storage: {storeKind() === 'blob' ? 'Vercel Blob' : 'local file'}
         {' · '}Writer: {hasGatewayCredentials() ? 'AI Gateway' : 'offline template'}
       </p>
-    </>
+    </div>
   );
 }

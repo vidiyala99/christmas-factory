@@ -2,115 +2,43 @@ import type { CardProps } from '../types';
 import { activities } from './activities';
 import type { PlansOutput } from './generate';
 
-// Styles live in a <style> tag, not a CSS module: scripts/seed.ts imports the station registry
-// through tsx, which cannot parse CSS imports.
+// Styles live in a <style> tag so the seed script can import the station registry through tsx.
 const css = `
-.plans-itinerary {
-  --plans-red: #a3172b;
-  --plans-pine: #1d4a37;
-  --plans-ink: #2b1b15;
-  --plans-muted: #5f4a3e;
-  --plans-serif: var(--display, Georgia, serif);
-  container-type: inline-size;
-  overflow-wrap: anywhere;
-  margin-block: 1rem;
+.plans-itinerary { color: var(--ink); font-family: var(--body); overflow-wrap: anywhere; container-type: inline-size; }
+.plans-itinerary .plans-title { margin: 0; max-width: 18ch; color: var(--red); font: italic 650 clamp(2.25rem, 6vw, 4.5rem)/1 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.plans-itinerary .plans-intro { margin: .85rem 0 1.75rem; color: var(--muted); font-size: .94rem; }
+.plans-itinerary .plans-tickets { display: grid; list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+.plans-itinerary .plans-ticket { --ticket-accent: var(--red); display: grid; grid-template-columns: clamp(3.5rem, 9vw, 5rem) minmax(0, 1fr); border-top: 1px solid var(--line); }
+.plans-itinerary .plans-ticket:nth-child(even) { --ticket-accent: var(--green); }
+.plans-itinerary .plans-stub { display: grid; align-content: start; justify-items: start; gap: .2rem; padding: 1.2rem .75rem 1.2rem 0; color: var(--ticket-accent); font-size: .75rem; font-weight: 700; letter-spacing: .1em; }
+.plans-itinerary .plans-stub strong { font: 650 clamp(2rem, 5vw, 3rem)/1 var(--display); letter-spacing: -.02em; }
+.plans-itinerary .plans-details { padding: 1.2rem 0 1.2rem clamp(1rem, 3vw, 1.75rem); border-left: 1px solid var(--line); }
+.plans-itinerary .plans-details h4 { margin: 0 0 .5rem; color: var(--ink); font: 650 clamp(1.15rem, 2.5vw, 1.5rem)/1.2 var(--display); }
+.plans-itinerary .plans-details h4 em { color: var(--ticket-accent); }
+.plans-itinerary .plans-details p { margin: 0; max-width: 48ch; color: var(--muted); font-size: .9rem; line-height: 1.5; }
+.plans-itinerary .plans-details .plans-invite { margin-top: .75rem; padding-top: .65rem; border-top: 1px solid var(--line); color: var(--green); font-size: .84rem; }
+@container (min-width: 50rem) {
+  .plans-itinerary .plans-tickets { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); border-bottom: 0; }
+  .plans-itinerary .plans-ticket { grid-template-columns: 3.75rem minmax(0, 1fr); border-bottom: 1px solid var(--line); }
+  .plans-itinerary .plans-ticket + .plans-ticket { border-left: 1px solid var(--line); }
+  .plans-itinerary .plans-ticket + .plans-ticket .plans-stub { padding-left: 1rem; }
 }
-.plans-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 0.3rem;
-  color: var(--plans-red);
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.17em;
-  text-transform: uppercase;
+@media (prefers-reduced-motion: no-preference) {
+  .plans-itinerary .plans-title { animation: plans-title-in calc(var(--dur, 320ms) + 100ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)) both; }
+  .plans-itinerary .plans-ticket { animation: plans-row-in var(--dur, 320ms) var(--ease-out, cubic-bezier(.23, 1, .32, 1)) both; }
+  .plans-itinerary .plans-ticket:nth-child(2) { animation-delay: var(--stagger, 60ms); }
+  .plans-itinerary .plans-ticket:nth-child(n+3) { animation-delay: calc(var(--stagger, 60ms) + 40ms); }
 }
-.plans-kicker::after {
-  content: '';
-  flex: 1;
-  border-top: 1px solid #d8b9a4;
+@keyframes plans-title-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes plans-row-in { from { opacity: 0; transform: translateY(9px); } to { opacity: 1; transform: translateY(0); } }
+.invite-station:has(.plans-itinerary) .station-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--red); text-decoration-color: color-mix(in srgb, var(--red) 35%, transparent); }
+.invite-station:has(.plans-itinerary) .station-link:active { color: var(--red-dark); }
+@media (hover: hover) and (pointer: fine) {
+  .invite-station:has(.plans-itinerary) .station-link:hover { color: var(--red-dark); text-decoration-color: currentColor; }
 }
-.plans-intro {
-  color: var(--plans-muted);
-  margin: 0 0 1rem;
-  font-size: 0.96rem;
-}
-.plans-tickets {
-  display: grid;
-  gap: 0.85rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.plans-ticket {
-  --ticket-accent: var(--plans-red);
-  --stub-paper: #f5e6d3;
-  display: grid;
-  grid-template-columns: clamp(3.1rem, 12vw, 4.4rem) minmax(0, 1fr);
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  border: 1px solid #d6c2a9;
-  border-radius: 0.6rem;
-  background: #fbf5ea;
-  color: var(--plans-ink);
-  box-shadow: 0 0.35rem 0.8rem -0.65rem #593221;
-}
-.plans-ticket:nth-child(even) {
-  --ticket-accent: var(--plans-pine);
-  --stub-paper: #e7eddb;
-}
-.plans-stub {
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 0.18rem;
-  padding: 0.75rem 0.25rem;
-  border-right: 1px dashed #ae957a;
-  color: var(--ticket-accent);
-  background: radial-gradient(circle, #cdb592 0.65px, transparent 0.95px) 0 0 / 9px 9px, var(--stub-paper);
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-}
-.plans-stub strong {
-  font: 700 clamp(1.3rem, 5vw, 2rem)/1 var(--plans-serif);
-  letter-spacing: 0;
-}
-.plans-star {
-  font-size: 0.8rem;
-}
-.plans-details {
-  padding: clamp(0.8rem, 3.6vw, 1.3rem);
-}
-.plans-details h3 {
-  font: 700 clamp(1.08rem, 4.2vw, 1.45rem)/1.2 var(--plans-serif);
-  margin: 0 0 0.35rem;
-}
-.plans-details h3 em {
-  color: var(--ticket-accent);
-}
-.plans-details p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.45;
-  color: var(--plans-muted);
-}
-.plans-details .plans-invite {
-  margin-top: 0.65rem;
-  padding-top: 0.55rem;
-  border-top: 1px dashed #c9b198;
-  color: var(--plans-pine);
-  font-size: 0.8rem;
-}
-@container (min-width: 32rem) {
-  .plans-tickets {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .plans-ticket:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
+@media (prefers-reduced-motion: no-preference) {
+  .invite-station:has(.plans-itinerary) .station-link { transition: color 140ms ease, transform 140ms var(--ease-out, cubic-bezier(.23, 1, .32, 1)); }
+  .invite-station:has(.plans-itinerary) .station-link:active { transform: scale(.97); }
 }
 `;
 
@@ -118,23 +46,17 @@ export function PlansCard({ output, family }: CardProps<PlansOutput>) {
   const names = new Map(family.people.map(({ id, name }) => [id, name]));
   return (
     <div className="plans-itinerary">
-      <style>{css}</style>
-      <p className="plans-kicker">Christmas visit itinerary</p>
+      <style href="plans-card" precedence="default">{css}</style>
+      <h3 className="plans-title">Christmas visit itinerary</h3>
       <p className="plans-intro">A few ideas for your time together.</p>
       <ol className="plans-tickets" role="list">
         {output.plans.map(({ activity, interest, companionIds }, i) => (
           <li className="plans-ticket" data-plans-ticket key={activity}>
-            <div className="plans-stub" aria-hidden="true">
-              <span>STOP</span>
-              <strong>{String(i + 1).padStart(2, '0')}</strong>
-              <span className="plans-star">✦</span>
-            </div>
+            <div className="plans-stub" aria-hidden="true"><span>STOP</span><strong>{String(i + 1).padStart(2, '0')}</strong></div>
             <div className="plans-details">
-              <h3>{activities[activity].title}: <em>{interest}</em></h3>
+              <h4>{activities[activity].title}: <em>{interest}</em></h4>
               <p>{activities[activity].detail}</p>
-              <p className="plans-invite" data-plans-companions>
-                <strong>Invite:</strong> {companionIds.map((id) => names.get(id)).join(', ')}
-              </p>
+              <p className="plans-invite" data-plans-companions><strong>Invite:</strong> {companionIds.map((id) => names.get(id)).join(', ')}</p>
             </div>
           </li>
         ))}

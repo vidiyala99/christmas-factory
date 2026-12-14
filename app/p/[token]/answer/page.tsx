@@ -15,7 +15,7 @@ export default async function AnswerPage({ params }: { params: Promise<{ token: 
 
   return (
     <>
-      <header className="hero">
+      <header className="hero editorial-hero">
         <p className="eyebrow">3 quick questions</p>
         <h1>Hi {person.name}!</h1>
         <p className="lede">Your answers help your Secret Santa. Your memory shows up on the pages of the people in it.</p>
