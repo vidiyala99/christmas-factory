@@ -7,6 +7,7 @@ import { affectedBy, rebuild } from '@/lib/factory';
 import { parseAdditions } from '@/lib/additions';
 import { appendEngagement } from '@/lib/engagement';
 import { applyProfile, parseEntries } from '@/lib/profile';
+import { stationById } from '@/lib/stations';
 import { createFamily, getByPersonToken, getFamilyByOrgToken, registerToken, updateFamily } from '@/lib/store';
 import { BUDGETS, LIKES, MAX_MEMORY_CHARS, MAX_PEOPLE, type Budget, type Like } from '@/lib/types';
 
@@ -110,6 +111,23 @@ export async function addPersonAction(orgToken: string, _prev: FormState, formDa
   await rebuild(family.id, [giverId, newId], `${name} joined`);
   revalidatePath(`/o/${orgToken}`);
   return { ok: `${name} is in. Only the invites their arrival touches were rebuilt; everyone else keeps theirs.` };
+}
+
+/** Server Actions queue behind additions and RSVP per client, preventing stale open-event overwrites. */
+export async function recordEngagementAction(token: string, section: string): Promise<void> {
+  const found = await getByPersonToken(token);
+  if (!found) return;
+  const { family, person } = found;
+  if (section !== 'invite' && section !== 'answer') {
+    const station = stationById(section);
+    if (!station || !family.approved || person.stations?.[section]?.status !== 'ready') return;
+  }
+  if (section === 'invite' && (!family.approved || person.status !== 'ready')) return;
+
+  await updateFamily(family.id, (current) => {
+    const me = current.people.find((p) => p.id === person.id);
+    if (me) appendEngagement(me, { kind: 'open', section, at: new Date().toISOString() });
+  });
 }
 
 export async function addToInviteAction(token: string, _prev: FormState, formData: FormData): Promise<FormState> {
