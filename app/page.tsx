@@ -1,7 +1,7 @@
 import { CreateFamilyForm } from './create-form';
 
 const STEPS = [
-  ['Write one line per person', 'A name and a little about them is enough.'],
+  ['Tap your family together', 'Roles, interests and budgets come as chips.'],
   ['The factory builds and checks each invite', 'Review the invites and approve them when you’re ready.'],
   ['Everyone unwraps theirs', 'Send each person their own link. They unwrap it and RSVP in one tap.'],
 ];
@@ -150,15 +150,41 @@ const LANDING_STYLES = String.raw`
 .cf-compose-detail{margin-top:40px;padding-top:20px;border-top:1px solid #fbf5ea45;display:flex;gap:14px;align-items:center;color:var(--tissue);font-size:.85rem}
 .cf-compose-detail svg{flex:none;color:var(--gold)}
 .cf-form-wrap{min-width:0}
-.cf-form.stack{gap:16px}
-.cf-form .label{color:var(--cream);font:600 1.35rem var(--display)}
-.cf-form .hint{color:var(--tissue);max-width:60ch;line-height:1.55;margin:0}
-.cf-form .sample-line{margin:0;color:var(--tissue);font-size:.92rem;line-height:1.55;max-width:60ch}.cf-form .sample-line strong{color:var(--gold)}
-.cf-form textarea{background:var(--cream);border:2px solid transparent;border-radius:14px;min-height:220px;padding:18px;line-height:1.65;caret-color:var(--red);resize:vertical;box-shadow:0 18px 36px -26px #10291f}
-.cf-form textarea::placeholder{color:#6f5c50;opacity:1}
-.cf-form textarea:focus{border-color:var(--gold);outline-color:var(--gold)}
-.cf-form .btn.primary{align-self:flex-start;display:inline-flex;align-items:center;gap:12px;background:var(--gold);border-color:var(--gold);color:var(--green-dark);padding:14px 24px}
-.cf-form .error{background:var(--cream);border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin:0}
+.cf-entry{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:start}
+.cf-chat{display:flex;flex-direction:column;gap:14px;min-width:0}
+.cf-chat-log{display:flex;flex-direction:column;gap:12px;max-height:540px;overflow-y:auto;padding:6px;scrollbar-width:thin}
+.cf-msg{max-width:88%;padding:14px 18px;border-radius:18px;line-height:1.55;font-size:.98rem}
+.cf-msg p{margin:0}
+.cf-msg-assistant{align-self:flex-start;background:var(--cream);color:var(--ink);border-bottom-left-radius:6px}
+.cf-msg-user{align-self:flex-end;background:var(--green);color:var(--cream);border-bottom-right-radius:6px}
+.cf-chip-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cf-chip{border:1.5px solid var(--green);background:#fffdf8;color:var(--green-dark);border-radius:999px;padding:9px 16px;font:600 .92rem var(--body);cursor:pointer;min-height:44px}
+.cf-chip[aria-pressed="true"]{background:var(--green);color:var(--cream)}
+.cf-chip:disabled{opacity:.55;cursor:default}
+.cf-chip-action{background:var(--gold);border-color:var(--gold);color:var(--green-dark);font-weight:700}
+.cf-chip-group{margin-top:14px}
+.cf-chip-group>span{display:block;font:700 .72rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.cf-chip-actions{margin-top:16px}
+.cf-chat-input{display:flex;gap:10px}
+.cf-chat-input input{flex:1;min-width:0;background:var(--cream);border:2px solid transparent;border-radius:999px;padding:13px 20px;font:400 1rem var(--body);color:var(--ink);caret-color:var(--red)}
+.cf-chat-input input::placeholder{color:#6f5c50;opacity:1}
+.cf-chat-input input:focus{border-color:var(--gold);outline-color:var(--gold)}
+.cf-send{flex:none;width:48px;height:48px;border-radius:50%;background:var(--gold);border:1.5px solid var(--gold);color:var(--green-dark);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.cf-send:disabled{opacity:.55;cursor:default}
+.cf-summary{background:#fbf5ea14;border:1px solid #fbf5ea33;border-radius:18px;padding:20px;position:sticky;top:36px}
+.cf-summary h3{margin:0 0 12px;color:var(--cream);font:600 1.3rem var(--display)}
+.cf-summary-empty{margin:0;color:var(--tissue);font-size:.92rem}
+.cf-summary-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.cf-summary-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;align-items:center;background:#fbf5ea10;border-radius:12px;padding:8px 10px}
+.cf-summary-name{grid-column:1;background:transparent;border:none;border-bottom:1px dashed #fbf5ea55;color:var(--cream);font:600 1rem var(--display);padding:2px 4px;min-width:0}
+.cf-summary-name:focus{outline-color:var(--gold);border-bottom-style:solid}
+.cf-summary-meta{grid-column:1;font-size:.8rem;color:var(--tissue)}
+.cf-summary-remove{grid-column:2;grid-row:1/span 2;background:none;border:none;color:var(--gold);font-size:1.25rem;line-height:1;cursor:pointer;min-width:44px;min-height:44px}
+.cf-summary-count{margin:14px 0 10px;color:var(--tissue);font-size:.85rem}
+.cf-build{width:100%;justify-content:center;display:inline-flex;align-items:center;gap:12px;background:var(--gold);border-color:var(--gold);color:var(--green-dark);padding:14px 24px}
+.cf-summary-mobile{display:none}
+.cf-seed{grid-column:1/-1;justify-self:start;background:none;border:1.5px dashed #f5ead766;color:var(--tissue);border-radius:999px;padding:12px 20px;font:600 .92rem var(--body);cursor:pointer;min-height:44px}
+.cf-seed:disabled{opacity:.55;cursor:default}
 .cf-footer{display:flex;justify-content:space-between;gap:20px;max-width:1280px;padding-block:26px;color:var(--muted);font-size:.78rem}
 .cf-footer p{margin:0}
 @media (prefers-reduced-motion:no-preference){
@@ -168,12 +194,16 @@ const LANDING_STYLES = String.raw`
   .cf-ticket{transform-box:fill-box;transform-origin:center;animation:cf-deal .55s var(--cf-ease) both}
   .cf-ticket-one{animation-delay:.85s}.cf-ticket-two{animation-delay:.93s}.cf-ticket-three{animation-delay:1.01s}
   .cf-landing .btn{transition:transform 160ms var(--cf-ease),background-color 160ms ease,color 160ms ease,border-color 160ms ease}
+  .cf-msg{animation:cf-deal .45s var(--cf-ease) both}
+  .cf-chip,.cf-send,.cf-seed{transition:transform 160ms var(--cf-ease),background-color 160ms var(--cf-ease),color 160ms var(--cf-ease)}
   .cf-landing .btn:active{transform:scale(.97)}
 }
 @media (hover:hover) and (pointer:fine){
   .cf-hero .btn.parcel-cta:hover{background:#f5e2b6}
   .cf-hero .btn.parcel-cta:hover svg{transform:translateX(3px)}
-  .cf-form .btn.primary:hover{background:var(--cream);border-color:var(--cream)}
+  .cf-chip:hover{transform:translateY(-2px)}
+  .cf-send:hover{transform:translateY(-2px)}
+  .cf-seed:hover{color:var(--cream);border-color:var(--cream)}
   .cf-wordmark:hover{text-decoration:underline;text-underline-offset:5px}
 }
 @media (prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){.cf-hero .btn.parcel-cta svg{transition:transform 160ms var(--cf-ease)}}
@@ -194,7 +224,13 @@ const LANDING_STYLES = String.raw`
   .cf-section-heading{grid-template-columns:1fr;gap:20px;margin-bottom:38px}.cf-section-heading p{justify-self:start}
   .cf-steps{grid-template-columns:1fr;gap:30px}.cf-steps li:not(:last-child)::after{display:none}
   .cf-compose-grid{grid-template-columns:1fr;gap:36px}.cf-compose-intro{position:static}.cf-compose-detail{margin-top:24px}
-  .cf-compose h2{max-width:9ch}.cf-form .btn.primary{width:100%;justify-content:center}
+  .cf-compose h2{max-width:9ch}
+  .cf-entry{grid-template-columns:1fr}
+  .cf-summary{display:none}
+  .cf-summary-mobile{display:block;position:static;padding:6px 16px}
+  .cf-summary-mobile summary{cursor:pointer;color:var(--cream);font:600 1.05rem var(--display);padding:12px 0;min-height:44px}
+  .cf-summary-mobile[open]{padding-bottom:16px}
+  .cf-seed{justify-self:stretch;text-align:center}
   .cf-footer{flex-direction:column;gap:8px}
 }
 @media (max-width:390px){.cf-hero h1{font-size:3.4rem}.cf-hero .btn.parcel-cta{width:100%;justify-content:center}.cf-factory{margin-inline:-12px;width:calc(100% + 24px)}}
@@ -221,7 +257,7 @@ export default function Home() {
             <p className="lede">Make Christmas invites that feel like opening a present. Each one starts with something that person loves.</p>
             <div className="cf-hero-actions">
               <a className="btn parcel-cta" href="#guest-list">Start your guest list <Arrow /></a>
-              <span className="cf-hero-fact">3–20 people · one line each</span>
+              <span className="cf-hero-fact">3–20 people · taps, not typing</span>
             </div>
           </div>
           <InvitationFactory />
@@ -248,7 +284,7 @@ export default function Home() {
         <div className="content-wrap cf-compose-grid">
           <div className="cf-compose-intro">
             <h2 id="guest-list-heading">Who&apos;s coming home?</h2>
-            <p>Start with the details only you would know. A favourite thing, a diet, a budget, an old family story.</p>
+            <p>A short chat builds the list. Tap who’s coming, pick what they love — no forms, no typing unless you want it.</p>
             <div className="cf-compose-detail">
               <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false">
                 <path d="M12 3 5 6v5c0 4.6 2.8 8 7 10 4.2-2 7-5.4 7-10V6Z" fill="none" stroke="currentColor" strokeWidth="1.8" />
