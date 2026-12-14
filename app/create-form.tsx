@@ -1,6 +1,6 @@
 'use client';
 
-import { useActionState } from 'react';
+import { useActionState, useEffect } from 'react';
 import { createFamilyAction, type FormState } from './actions';
 
 const SAMPLE = 'Mum: loves baking, vegetarian, makes the best apple pie, $50';
@@ -10,6 +10,18 @@ Uncle Ray: football and hiking, remember when he got lost on the ski trip, $100`
 
 export function CreateFamilyForm() {
   const [state, action, pending] = useActionState<FormState, FormData>(createFamilyAction, {});
+  useEffect(() => {
+    // Hero and section CTAs target #guest-list; land keyboard and screen-reader
+    // users in the one form field rather than at the top of the section.
+    const focusField = () => {
+      if (window.location.hash === '#guest-list' || window.location.hash === '#names') {
+        document.getElementById('names')?.focus({ preventScroll: true });
+      }
+    };
+    focusField();
+    window.addEventListener('hashchange', focusField);
+    return () => window.removeEventListener('hashchange', focusField);
+  }, []);
   return (
     <form action={action} className="stack cf-form" aria-busy={pending}>
       <label htmlFor="names" className="label">Family one-liners</label>

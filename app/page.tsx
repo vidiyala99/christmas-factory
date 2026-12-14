@@ -153,7 +153,7 @@ const LANDING_STYLES = String.raw`
 .cf-form.stack{gap:16px}
 .cf-form .label{color:var(--cream);font:600 1.35rem var(--display)}
 .cf-form .hint{color:var(--tissue);max-width:60ch;line-height:1.55;margin:0}
-.cf-form .sample-line{margin:0;background:var(--tissue);color:var(--ink);border:1px solid var(--gold);border-radius:12px;padding:13px 16px;font-size:.88rem;line-height:1.5}
+.cf-form .sample-line{margin:0;color:var(--tissue);font-size:.92rem;line-height:1.55;max-width:60ch}.cf-form .sample-line strong{color:var(--gold)}
 .cf-form textarea{background:var(--cream);border:2px solid transparent;border-radius:14px;min-height:220px;padding:18px;line-height:1.65;caret-color:var(--red);resize:vertical;box-shadow:0 18px 36px -26px #10291f}
 .cf-form textarea::placeholder{color:#6f5c50;opacity:1}
 .cf-form textarea:focus{border-color:var(--gold);outline-color:var(--gold)}
