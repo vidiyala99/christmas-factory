@@ -8,6 +8,8 @@ export type DraftPerson = {
   interests: string[];
   diet: string | null;
   budget: number;
+  /** Role chip that added this person, when one did; survives renaming. */
+  role?: string;
 };
 
 export const ROLES = [
@@ -26,6 +28,11 @@ export const DIET_OPTIONS = [
 
 export const BUDGET_OPTIONS = [20, 50, 100] as const;
 
+/** Roles a family can have several of; the rest select exactly one person. */
+export const REPEATABLE_ROLES: ReadonlySet<string> = new Set([
+  'Grandma', 'Grandpa', 'Aunt', 'Uncle', 'Cousin', 'Brother', 'Sister', 'Kids',
+]);
+
 export const DEFAULT_INTERESTS = ['Cozy stuff'];
 export const DEFAULT_BUDGET = 50;
 
@@ -37,6 +44,7 @@ export function makePerson(name: string, over: Partial<Omit<DraftPerson, 'id' | 
     interests: [...(over.interests ?? DEFAULT_INTERESTS)],
     diet: over.diet ?? null,
     budget: over.budget ?? DEFAULT_BUDGET,
+    ...(over.role ? { role: over.role } : {}),
   };
 }
 
@@ -48,6 +56,33 @@ export function nextRoleName(role: string, existing: string[]): string {
     const candidate = `${role} ${i}`;
     if (!taken.has(candidate.toLowerCase())) return candidate;
   }
+}
+
+/** How many people on the list a role chip currently accounts for. */
+export function roleCount(role: string, people: DraftPerson[]): number {
+  return people.reduce((n, p) => n + (p.role === role ? 1 : 0), 0);
+}
+
+/**
+ * Compact label for the selection, in first-tap order:
+ * "Mum, Dad, Cousin ×2". People with no role (free replies) list under
+ * their own name.
+ */
+export function selectionSummary(people: DraftPerson[]): string {
+  const order: string[] = [];
+  const counts = new Map<string, number>();
+  for (const p of people) {
+    const key = p.role ?? p.name.replace(/\s+/g, ' ').trim();
+    if (!key) continue;
+    if (!counts.has(key)) order.push(key);
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  return order
+    .map((key) => {
+      const n = counts.get(key) ?? 0;
+      return n > 1 ? `${key} ×${n}` : key;
+    })
+    .join(', ');
 }
 
 /** One line per person, matching the format parseEntries accepts. */

@@ -6,12 +6,15 @@ import {
   BUDGET_OPTIONS,
   DIET_OPTIONS,
   INTEREST_OPTIONS,
+  REPEATABLE_ROLES,
   ROLES,
   composeOneLiners,
   makePerson,
   nextRoleName,
   parseFreeReply,
+  roleCount,
   seedFamily,
+  selectionSummary,
   type DraftPerson,
 } from './compose-payload';
 
@@ -37,7 +40,7 @@ export function CreateFamilyForm() {
     {
       id: nextMsgId(),
       from: 'assistant',
-      text: 'Who’s coming home this Christmas? Tap a role for each person — tap again for repeats.',
+      text: 'Who’s coming home this Christmas? Tap roles to select them — tap again to take one off, and use − + for repeats.',
       kind: 'roles',
     },
   ]);
@@ -79,16 +82,35 @@ export function CreateFamilyForm() {
     startTransition(() => dispatch(fd));
   };
 
-  const addRole = (role: string) => {
-    if (pending || people.length >= 20) return;
-    const person = makePerson(nextRoleName(role, people.map((p) => p.name)));
-    setPeople([...people, person]);
-    say({ from: 'user', text: `+ ${person.name}` });
+  const addRolePerson = (role: string) =>
+    makePerson(nextRoleName(role, people.map((p) => p.name)), { role });
+
+  const toggleRole = (role: string) => {
+    if (pending) return;
+    if (roleCount(role, people) > 0) {
+      setPeople(people.filter((p) => p.role !== role));
+      return;
+    }
+    if (people.length >= 20) return;
+    setPeople([...people, addRolePerson(role)]);
+  };
+
+  const changeRoleCount = (role: string, delta: 1 | -1) => {
+    if (pending) return;
+    if (delta > 0) {
+      if (people.length >= 20) return;
+      setPeople([...people, addRolePerson(role)]);
+      return;
+    }
+    const lastIdx = people.reduce((acc, p, i) => (p.role === role ? i : acc), -1);
+    if (lastIdx === -1) return;
+    setPeople(people.filter((_, i) => i !== lastIdx));
   };
 
   const finishRoles = () => {
     if (pending) return;
-    say({ from: 'user', text: 'That’s everyone' });
+    const picked = selectionSummary(people);
+    say({ from: 'user', text: picked ? `That’s everyone — ${picked}` : 'That’s everyone' });
     if (people.length < 3) {
       say({
         from: 'assistant',
@@ -256,19 +278,50 @@ export function CreateFamilyForm() {
               <p>{m.text}</p>
               {m.kind === 'roles' && stage === 'roles' && (
                 <div className="cf-chip-row" role="group" aria-label="Family roles">
-                  {ROLES.map((role, i) => (
-                    <button
-                      key={role}
-                      type="button"
-                      id={i === 0 ? 'cf-first-chip' : undefined}
-                      className="cf-chip"
-                      aria-label={`Add ${role}`}
-                      disabled={pending}
-                      onClick={() => addRole(role)}
-                    >
-                      {role}
-                    </button>
-                  ))}
+                  {ROLES.map((role, i) => {
+                    const count = roleCount(role, people);
+                    const selected = count > 0;
+                    return (
+                      <span className="cf-role" key={role}>
+                        <button
+                          type="button"
+                          id={i === 0 ? 'cf-first-chip' : undefined}
+                          className="cf-chip cf-role-toggle"
+                          aria-pressed={selected}
+                          disabled={pending || (!selected && people.length >= 20)}
+                          onClick={() => toggleRole(role)}
+                        >
+                          {role}
+                          {selected && (
+                            <span className="sr-only">
+                              {` (${count} on the list — activate to remove)`}
+                            </span>
+                          )}
+                        </button>
+                        {selected && REPEATABLE_ROLES.has(role) && (
+                          <span className="cf-role-count" role="group" aria-label={`How many: ${role}`}>
+                            <button
+                              type="button"
+                              aria-label={`One fewer ${role}`}
+                              disabled={pending}
+                              onClick={() => changeRoleCount(role, -1)}
+                            >
+                              −
+                            </button>
+                            <span className="cf-role-n" aria-hidden="true">×{count}</span>
+                            <button
+                              type="button"
+                              aria-label={`One more ${role}`}
+                              disabled={pending || people.length >= 20}
+                              onClick={() => changeRoleCount(role, 1)}
+                            >
+                              +
+                            </button>
+                          </span>
+                        )}
+                      </span>
+                    );
+                  })}
                   <button type="button" className="cf-chip cf-chip-action" disabled={pending} onClick={finishRoles}>
                     That’s everyone
                   </button>
