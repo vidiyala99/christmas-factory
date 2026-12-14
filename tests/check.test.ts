@@ -1,8 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { checkPage, keyWords } from '../lib/check';
-import { drawCycle, insertIntoCycle, makePerson, parseNames } from '../lib/family';
+import { composeOneLiners, makePerson as makeDraftPerson } from '../app/compose-payload';
+import { drawCycle, insertIntoCycle, makePerson, newFamily, parseNames } from '../lib/family';
 import { inputFor } from '../lib/factory';
 import { templatePage } from '../lib/generate';
+import { applyProfile, parseEntries } from '../lib/profile';
 import type { Family, Page } from '../lib/types';
 
 // Made-up family. Cycle: Ada -> Bram -> Cleo -> Dov -> Ada.
@@ -33,6 +35,29 @@ function fakeFamily(): Family {
       { id: 'm-d', authorId: 'd', withId: 'c', text: 'Cleo and I sang karaoke until the neighbors knocked.' },
     ],
   };
+}
+
+// The default-chip chat payload, with the cycle from the reproduced Grandma block.
+function chatRoleFamily(): Family {
+  const drafts = [
+    makeDraftPerson('Mum', { role: 'Mum' }),
+    makeDraftPerson('Cousin', { role: 'Cousin' }),
+    makeDraftPerson('Cousin 2', { role: 'Cousin' }),
+    makeDraftPerson('Grandma', { role: 'Grandma' }),
+  ];
+  const parsed = parseEntries(composeOneLiners(drafts));
+  if ('error' in parsed) throw new Error(parsed.error);
+  const family = newFamily(parsed.entries.map((entry) => entry.name), () => 0);
+  family.people.forEach((person, index) => applyProfile(family, person, parsed.entries[index].line));
+  const id = (name: string) => family.people.find((person) => person.name === name)!.id;
+  const pairs: Record<string, string> = {
+    Mum: 'Grandma',
+    Cousin: 'Mum',
+    'Cousin 2': 'Cousin',
+    Grandma: 'Cousin 2',
+  };
+  for (const person of family.people) person.gifteeId = id(pairs[person.name]);
+  return family;
 }
 
 // A page for Ada that should pass every rule.
@@ -95,6 +120,30 @@ describe('checkPage', () => {
       const page = goodAdaPage();
       page.gifts[0].why = 'Bram and Dov both love games.';
       expect(reasonsOf(page).some((r) => r.includes('gift 1 mentions a family member other than the giftee'))).toBe(true);
+    });
+
+    it('accepts correct numbered-role pages from the default chat payload', () => {
+      const family = chatRoleFamily();
+      for (const person of family.people) {
+        const page = templatePage(inputFor(family, person)!);
+        expect(checkPage(page, ctx(family, person.id)), person.name).toEqual({ ok: true });
+      }
+    });
+
+    it('still fails a real pair leak involving the shorter role', () => {
+      const family = chatRoleFamily();
+      const grandma = family.people.find((person) => person.name === 'Grandma')!;
+      const page = templatePage(inputFor(family, grandma)!);
+      page.gifts[0].why = 'Cousin is buying for Mum, so choose something cozy.';
+      expect(reasonsOf(page, family, grandma.id).some((reason) => reason.startsWith('Secrecy'))).toBe(true);
+    });
+
+    it('still fails a real pair leak involving the numbered role', () => {
+      const family = chatRoleFamily();
+      const mum = family.people.find((person) => person.name === 'Mum')!;
+      const page = templatePage(inputFor(family, mum)!);
+      page.gifts[0].why = 'Cousin 2 is buying for Grandma, so choose something cozy.';
+      expect(reasonsOf(page, family, mum.id).some((reason) => reason.startsWith('Secrecy'))).toBe(true);
     });
   });
 
