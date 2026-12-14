@@ -1,0 +1,33 @@
+.additions {
+  scroll-margin-top: 24px;
+  margin-bottom: 32px;
+  padding: clamp(18px, 4vw, 32px);
+  border: 2px solid var(--green);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--tissue) 72%, #fff);
+}
+
+.heading {
+  max-width: 62ch;
+  margin-bottom: 24px;
+}
+
+.heading h2 {
+  margin: 4px 0 10px;
+  color: var(--green-dark);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.heading p:last-child {
+  line-height: 1.6;
+}
+
+.optional {
+  font: 400 0.75rem var(--body);
+  color: var(--muted);
+}
+
+.visibility {
+  margin: 0;
+  line-height: 1.5;
+}

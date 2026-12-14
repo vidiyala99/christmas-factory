@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og';
 import { getByPersonToken } from '@/lib/store';
+import { currentLead } from '@/lib/personalization';
 
 export const dynamic = 'force-dynamic';
 export const alt = 'A wrapped Christmas Factory invitation';
@@ -21,7 +22,7 @@ export default async function OpenGraphImage({ params }: { params: Promise<{ tok
   if (!found) return new Response(null, { status: 404, headers: { 'Cache-Control': 'private, no-store' } });
 
   const { family, person } = found;
-  const lead = person.lead;
+  const lead = currentLead(family, person);
   const ready = family.approved && person.status === 'ready' && lead && person.stations?.[lead]?.status === 'ready';
   const name = ready ? person.name : undefined;
   const hint = ready ? hints.get(lead) ?? 'A surprise is waiting' : 'An invitation is being wrapped';

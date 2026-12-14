@@ -4,6 +4,7 @@ import { personById } from '@/lib/family';
 import { previewSections } from '@/lib/preview';
 import { STATIONS } from '@/lib/stations';
 import { getFamilyByOrgToken } from '@/lib/store';
+import { currentLead } from '@/lib/personalization';
 import { ORGANIZER_STYLES } from '../../../organizer-styles';
 
 export const dynamic = 'force-dynamic';
@@ -13,7 +14,7 @@ export default async function PreviewPage({ params }: { params: Promise<{ orgTok
   const family = await getFamilyByOrgToken(orgToken);
   const person = family && personById(family, personId);
   if (!family || !person) notFound();
-  const sections = person.status === 'ready' ? previewSections(person, STATIONS) : [];
+  const sections = person.status === 'ready' ? previewSections({ ...person, lead: currentLead(family, person) }, STATIONS) : [];
 
   return (
     <div className="cf-organizer cf-org-preview">

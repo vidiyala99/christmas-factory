@@ -49,6 +49,9 @@ export type Person = {
   /** Station id the invite opens with. */
   lead?: string;
   rsvp?: 'yes';
+  /** Recipient-supplied additions, kept separate from the organizer's profile. */
+  selfReported?: SelfReportedProfile;
+  engagement?: EngagementEvent[];
   blockReasons?: string[];
   generator?: GeneratorKind;
   builtAt?: string;
@@ -99,3 +102,16 @@ export type StationResult = {
   reasons?: string[];
   attempts: number;
 };
+
+export type SelfReportedProfile = {
+  likes: Like[];
+  /** The recipient's own words, normalized only for whitespace. */
+  interests: string;
+  diet: Diet[];
+  giftIdeas: string;
+  updatedAt: string;
+};
+
+export type EngagementEvent =
+  | { kind: 'open'; section: string; at: string }
+  | { kind: 'addition' | 'rsvp'; at: string };
